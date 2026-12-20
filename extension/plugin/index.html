@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./index.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="title">Multitrack Switcher</div>
+      <div class="spacer"></div>
+      <span id="version" class="muted"></span>
+      <sp-action-button id="check-update" quiet title="Check for updates">Updates</sp-action-button>
+    </header>
+
+    <div id="update-banner" class="banner hidden">
+      <div id="update-text"></div>
+      <div class="row">
+        <sp-button id="update-install" variant="cta">Install update</sp-button>
+        <sp-button id="update-notes" variant="secondary" quiet>What is new</sp-button>
+      </div>
+    </div>
+
+    <main id="content">
+      <section>
+        <div class="section-head">
+          <h2>Sequence</h2>
+          <div class="spacer"></div>
+          <sp-action-button id="refresh" quiet title="Read the open sequence again">Refresh</sp-action-button>
+        </div>
+        <div id="sequence-info" class="muted">Open a sequence and press Refresh.</div>
+        <div id="mode-row" class="field hidden">
+          <label for="mode">Cut</label>
+          <select id="mode"></select>
+        </div>
+        <div id="clip-row" class="field hidden">
+          <label for="clip">Multicam clip</label>
+          <select id="clip"></select>
+        </div>
+        <div id="mode-hint" class="hint hidden"></div>
+      </section>
+
+      <section id="mapping" class="hidden">
+        <h2>Microphones</h2>
+        <div class="hint">Tick every audio track that carries one person's microphone.</div>
+        <div id="microphones"></div>
+        <h2>Cameras</h2>
+        <div class="hint">Say who is in each camera's picture.</div>
+        <div id="cameras"></div>
+      </section>
+
+      <section id="style" class="hidden">
+        <h2>Style</h2>
+        <div class="field">
+          <label for="pace">Pace</label>
+          <select id="pace">
+            <option value="calm">Calm</option>
+            <option value="balanced">Balanced</option>
+            <option value="lively">Lively</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cutawaySource">Cutaways</label>
+          <select id="cutawaySource">
+            <option value="off">Off</option>
+            <option value="mixed">Listener and wide shot</option>
+            <option value="listener">Listener</option>
+            <option value="wide">Wide shot</option>
+          </select>
+        </div>
+        <div class="disclosure" id="advanced-toggle">▸ Fine tuning</div>
+        <div id="advanced" class="hidden">
+          <div class="field"><label for="minShotSec">Shortest shot</label><input id="minShotSec" type="number" min="0.5" max="20" step="0.1" /><span class="unit">s</span></div>
+          <div class="field"><label for="minTalkSec">Ignore remarks shorter than</label><input id="minTalkSec" type="number" min="0.2" max="10" step="0.1" /><span class="unit">s</span></div>
+          <div class="field"><label for="cutLeadMs">Cut ahead of the first word</label><input id="cutLeadMs" type="number" min="0" max="1000" step="10" /><span class="unit">ms</span></div>
+          <div class="field"><label for="overlapMinSec">Wide shot when people talk over each other for</label><input id="overlapMinSec" type="number" min="0" max="20" step="0.1" /><span class="unit">s (0 = never)</span></div>
+          <div class="field"><label for="maxShotSec">Cutaway when a shot is longer than</label><input id="maxShotSec" type="number" min="5" max="600" step="1" /><span class="unit">s</span></div>
+          <div class="field"><label for="cutawaySec">Cutaway length</label><input id="cutawaySec" type="number" min="1" max="40" step="0.1" /><span class="unit">s</span></div>
+          <div class="field"><label for="sensitivityDb">Speech sensitivity</label><input id="sensitivityDb" type="number" min="-20" max="20" step="1" /><span class="unit">dB (0 = automatic)</span></div>
+          <div class="field"><label for="bleedMarginDb">Microphone bleed rejection</label><input id="bleedMarginDb" type="number" min="0" max="20" step="1" /><span class="unit">dB</span></div>
+          <div class="row"><sp-button id="reset-settings" variant="secondary" quiet>Reset to defaults</sp-button></div>
+        </div>
+      </section>
+
+      <section id="run" class="hidden">
+        <div class="row">
+          <sp-button id="analyze" variant="cta">Analyze</sp-button>
+          <sp-button id="cancel" variant="secondary" class="hidden">Cancel</sp-button>
+          <sp-action-button id="remeasure" quiet class="hidden" title="Render and measure the audio again">Measure audio again</sp-action-button>
+        </div>
+        <div id="status" class="status"></div>
+        <div id="progress" class="progress hidden"><div id="progress-bar"></div></div>
+      </section>
+
+      <section id="preview" class="hidden">
+        <h2>Plan</h2>
+        <div id="stats" class="muted"></div>
+        <div id="timeline"></div>
+        <div id="speakers" class="muted"></div>
+
+        <div id="output-multicam" class="field hidden">
+          <label for="multicamOutput">Result</label>
+          <select id="multicamOutput">
+            <option value="import">New sequence in this project</option>
+            <option value="file">Separate project file</option>
+          </select>
+        </div>
+        <div id="output-tracks" class="hidden">
+          <div class="field">
+            <label for="offScreen">Unused angles</label>
+            <select id="offScreen">
+              <option value="disable">Disable</option>
+              <option value="delete">Delete</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duplicate">Work on a copy of the sequence</label>
+            <input id="duplicate" type="checkbox" />
+          </div>
+        </div>
+        <div class="row">
+          <sp-button id="apply" variant="cta">Cut it</sp-button>
+          <sp-button id="markers" variant="secondary">Markers only</sp-button>
+        </div>
+        <div id="apply-hint" class="hint"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Log</h2>
+          <div class="spacer"></div>
+          <sp-action-button id="copy-log" quiet>Copy</sp-action-button>
+        </div>
+        <div id="log"></div>
+      </section>
+    </main>
+  </body>
+</html>

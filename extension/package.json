@@ -1,0 +1,29 @@
+{
+  "name": "multitrack-switcher-extension",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Premiere Pro UXP panel that cuts multi-camera podcasts and interviews by who is speaking",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "plugin:install": "node scripts/install.mjs",
+    "plugin:remove": "node scripts/install.mjs --remove",
+    "selftest": "node scripts/selftest.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@adobe/cc-ext-uxp-types": "^7.3.1",
+    "@adobe/premierepro": "27.0.0",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "com.itbeard.multitrackswitcher",
+  "name": "Multitrack Switcher",
+  "version": "2.0.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": {
+    "app": "premierepro",
+    "minVersion": "27.0.0"
+  },
+  "requiredPermissions": {
+    "localFileSystem": "fullAccess",
+    "clipboard": "readAndWrite",
+    "network": {
+      "domains": ["https://api.github.com", "https://github.com", "https://*.githubusercontent.com"]
+    },
+    "launchProcess": {
+      "schemes": ["https"],
+      "extensions": [".ccx"]
+    }
+  },
+  "entrypoints": [
+    {
+      "id": "multitrackSwitcher",
+      "type": "panel",
+      "label": {
+        "default": "Multitrack Switcher"
+      },
+      "minimumSize": {
+        "width": 300,
+        "height": 320
+      },
+      "maximumSize": {
+        "width": 2000,
+        "height": 4000
+      },
+      "preferredDockedSize": {
+        "width": 360,
+        "height": 640
+      },
+      "preferredFloatingSize": {
+        "width": 420,
+        "height": 720
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/dark.svg",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium"]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/light.svg",
+          "scale": [1, 2],
+          "theme": ["lightest", "light"]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/plugin-icon.svg",
+      "scale": [1, 2],
+      "theme": ["darkest", "dark", "medium", "lightest", "light", "all"],
+      "species": ["pluginList"]
+    }
+  ]
+}
