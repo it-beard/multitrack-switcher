@@ -1,4 +1,4 @@
-/* The look of the website: docs/index.html and its translations (docs/be/index.html). */
+/* The look of the website: docs/index.html and its translations (docs/be/, docs/be-latn/, docs/pl/). */
 
 :root {
   --bg: #121419; --bg-2: #171a21; --card: #1c1f27; --line: #2a2f3a; --line-2: #394050;
@@ -34,10 +34,28 @@ section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border
 .top nav { display: flex; align-items: center; flex: 0 0 auto; white-space: nowrap; }
 .brand img { width: 26px; height: 26px; margin-right: 10px; }
 .brand:hover { text-decoration: none; }
-.top nav a { color: var(--muted); font-size: 15px; margin-left: 26px; }
-.top nav a:hover { color: var(--text); text-decoration: none; }
-.top nav a.gh { color: var(--text); border: 1px solid var(--line-2); padding: 7px 14px; border-radius: 8px; }
-.top nav a.gh:hover { border-color: var(--dim); }
+.top nav > a { color: var(--muted); font-size: 15px; margin-left: 26px; }
+.top nav > a:hover { color: var(--text); text-decoration: none; }
+.top nav > a.gh { color: var(--text); border: 1px solid var(--line-2); padding: 7px 14px; border-radius: 8px; }
+.top nav > a.gh:hover { border-color: var(--dim); }
+
+/* Language switcher: a globe with the code of the language in use; the list opens under it. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lang { position: relative; margin-left: 12px; }
+.lang-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 11px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: var(--text); font: inherit; cursor: pointer; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(255, 255, 255, 0.13); }
+.lang-btn svg { flex: none; width: 18px; height: 18px; margin-right: 7px; }
+.lang-code { font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; line-height: 1; }
+.lang-list { display: none; position: absolute; top: calc(100% + 10px); right: 0; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.8); }
+.lang-list.is-open { display: block; }
+/* Without the script the list opens while the button, or a link in it, has the keyboard focus. */
+html:not(.js) .lang:focus-within .lang-list { display: block; }
+.lang-list li + li { margin-top: 2px; }
+.lang-list a { display: flex; align-items: center; min-height: 42px; padding: 0 12px; border-radius: 9px; color: var(--text); font-size: 15.5px; font-weight: 600; white-space: nowrap; }
+.lang-list a:hover { background: rgba(255, 255, 255, 0.08); text-decoration: none; }
+.lang-list .lang-code { min-width: 2.2em; margin-right: 10px; color: var(--dim); }
+.lang-list a[aria-current="true"] { background: var(--text); color: var(--bg); }
+.lang-list a[aria-current="true"] .lang-code { color: inherit; }
 
 /* Hero */
 .hero { padding: 72px 0 0 0; position: relative; overflow: hidden; }
@@ -168,7 +186,7 @@ table.compact td { color: var(--muted); }
   .split { flex-direction: column; }
   .steps { padding-right: 0; }
   .figure { flex: 0 0 auto; width: 100%; }
-  .top nav a:not(.gh):not(.lang) { display: none; }
+  .top nav > a:not(.gh) { display: none; }
 }
 /* Phones: no sideways scrolling. A two-column table simply fits; a wider one
    turns each row into a short block, with the column names written in. */
@@ -187,19 +205,27 @@ table.compact td { color: var(--muted); }
   .stack td.them::before { content: "AutoPod"; }
   .stack table.compact td:nth-child(2)::before { content: "Default: "; color: var(--dim); }
   .stack table.compact td:nth-child(2):lang(be)::before { content: "Па змаўчанні: "; }
+  /* After the rule above: ":lang(be)" also matches a page in "be-Latn". */
+  .stack table.compact td:nth-child(2):lang(be-Latn)::before { content: "Pa zmaŭčańni: "; }
+  .stack table.compact td:nth-child(2):lang(pl)::before { content: "Domyślnie: "; }
 }
-/* Small phones: the top bar holds the name, the other language as a short code, and GitHub. */
+/* Small phones: the top bar holds the name, GitHub and the language switcher. */
 @media (max-width: 480px) {
-  .top nav a { margin-left: 14px; }
-  .top nav a.gh { padding: 6px 11px; }
-  .top nav a.lang span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .top nav a.lang::after { content: attr(data-short); letter-spacing: 0.04em; }
+  /* The name, the GitHub button and the language button share one line of a phone. */
+  .brand { font-size: 15.5px; }
+  .brand img { margin-right: 8px; }
+  .top nav > a { margin-left: 14px; }
+  .top nav > a.gh { padding: 6px 11px; }
+  .lang { margin-left: 10px; }
+  .lang-btn { padding: 0 9px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .top .wrap { padding: 0 18px; }
   .brand { font-size: 15px; }
   .brand img { margin-right: 8px; }
-  .top nav a { margin-left: 10px; }
+  .top nav > a { margin-left: 10px; }
+  .lang { margin-left: 8px; }
 }
-@media (max-width: 340px) { .top nav a.gh { display: none; } }
+/* Narrower than that, the GitHub button goes: the same link is in the hero and in the footer. */
+@media (max-width: 374px) { .top nav > a.gh { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

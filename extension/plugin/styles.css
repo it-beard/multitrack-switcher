@@ -231,7 +231,8 @@ h2 {
 }
 
 /* "57 % · 35 планаў" is wider than "57 % · 35 shots" and must stay on one line. */
-.lang-be .lane .unit {
+.lang-be .lane .unit,
+.lang-be-Latn .lane .unit {
   width: 118px;
 }
 

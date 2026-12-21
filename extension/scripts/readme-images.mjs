@@ -21,13 +21,29 @@ const work = mkdtempSync(join(tmpdir(), "mts-readme-"));
 const chrome = process.env.CHROME ?? (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
 const PANEL_WIDTH = 430;
 
-/** Screenshot of a page at twice the CSS size. */
-function capture(page, query, width, height, file) {
+/**
+ * The languages besides English: the code the panel and the banner know, the
+ * ending of the picture files, and the height of a frame of the animation,
+ * which is enough for the plan and the line under "Cut it" in that language.
+ * The page in łacinka is made from the Belarusian one, so the two share a height.
+ */
+const TRANSLATIONS = [
+  ["be", ".be", 980],
+  ["be-Latn", ".be-latn", 980],
+  ["pl", ".pl", 980],
+];
+
+/**
+ * Screenshot of a page at twice the CSS size. `spare` makes the window that much taller than the picture:
+ * headless Chrome now and then leaves the last strip of a window unpainted, and this way the strip is cut off.
+ * Only for a page whose layout does not depend on the height of the window.
+ */
+function capture(page, query, width, height, file, spare = 0) {
   const url = `${pathToFileURL(join(work, page)).href}${query ? `?${query}` : ""}`;
   const raw = join(work, "raw.png");
   // Chrome will not open a window narrower than 500 px, so the page is cropped afterwards.
   const args = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${join(work, "profile")}`, "--force-device-scale-factor=2"];
-  execFileSync(chrome, [...args, `--window-size=${Math.max(width, 600)},${height}`, "--virtual-time-budget=40000", `--screenshot=${raw}`, url], { stdio: "ignore" });
+  execFileSync(chrome, [...args, `--window-size=${Math.max(width, 600)},${height + spare}`, "--virtual-time-budget=40000", `--screenshot=${raw}`, url], { stdio: "ignore" });
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", raw, "-vf", `crop=${width * 2}:${height * 2}:0:0`, file]);
 }
 
@@ -45,26 +61,30 @@ try {
   if (!markup.includes("host.js") || !markup.includes("demo.css")) throw new Error("plugin/index.html no longer has the tags this script replaces.");
   writeFileSync(join(work, "panel.html"), markup);
 
-  capture("hero.html", "", 1280, 520, join(out, "hero.png"));
+  // The banner and the diagram have a fixed size, so they can be taken with room to spare below.
+  const SPARE = 80;
+  capture("hero.html", "", 1280, 520, join(out, "hero.png"), SPARE);
   console.log("hero.png");
 
   // The card for link previews, at the size GitHub asks for. It is uploaded by hand under Settings > Social preview.
-  capture("hero.html", "social", 1280, 640, join(work, "social.png"));
+  capture("hero.html", "social", 1280, 640, join(work, "social.png"), SPARE);
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(work, "social.png"), "-vf", "scale=1280:640:flags=lanczos", join(out, "social-preview.png")]);
   console.log("social-preview.png");
 
   // The diagram alone, for the website in ../docs/index.html.
-  capture("hero.html", "art", 588, 360, join(out, "cut-diagram.png"));
+  capture("hero.html", "art", 588, 360, join(out, "cut-diagram.png"), SPARE);
   console.log("cut-diagram.png");
 
-  // The banner and the diagram once more, in Belarusian, for README.be.md and docs/be.
-  capture("hero.html", "lang=be", 1280, 520, join(out, "hero.be.png"));
-  capture("hero.html", "art&lang=be", 588, 360, join(out, "cut-diagram.be.png"));
-  console.log("hero.be.png, cut-diagram.be.png");
+  // The banner and the diagram once more in every other language of the README and of the website.
+  for (const [lang, suffix] of TRANSLATIONS) {
+    capture("hero.html", `lang=${lang}`, 1280, 520, join(out, `hero${suffix}.png`), SPARE);
+    capture("hero.html", `art&lang=${lang}`, 588, 360, join(out, `cut-diagram${suffix}.png`), SPARE);
+    console.log(`hero${suffix}.png, cut-diagram${suffix}.png`);
+  }
 
-  // The panel in each of its languages: English for README.md, Belarusian for README.be.md and docs/be.
-  // The last value is the height of a frame of the animation: enough for the plan and the line under "Cut it" in that language.
-  for (const [lang, suffix, frameHeight] of [["", "", 930], ["lang=be", ".be", 980]]) {
+  // The panel in each of its languages: English for README.md, the others for their own README and page.
+  for (const [code, suffix, frameHeight] of [["", "", 930], ...TRANSLATIONS]) {
+    const lang = code ? `lang=${code}` : "";
     const state = (query) => [query, lang].filter(Boolean).join("&");
 
     // The fine tuning, opened.

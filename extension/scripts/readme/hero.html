@@ -54,24 +54,46 @@
   if (location.search.includes("social")) document.documentElement.classList.add("social");
   if (location.search.includes("art")) document.documentElement.classList.add("art");
 
-  // The same pictures in Belarusian, for README.be.md and docs/be: add lang=be to the address.
-  const BE = new URLSearchParams(location.search).get("lang") === "be";
-  const WORDS = BE
-    ? {
-        host: "Вядоўца", guest: "Госць", wide: "Агульны", mic: "МІК", cut: "МАНТАЖ",
-        legend: ["Камера 1 · вядоўца", "Камера 2 · госць", "Камера 3 · агульны план"],
-        notes: [["Гаворыць адзін:", "яго камера"], ["Гавораць абое:", "агульны план"], ["Доўгі план: кароткая", "перабіўка на слухача"]],
-      }
-    : {
-        host: "Host", guest: "Guest", wide: "Wide", mic: "MIC", cut: "THE CUT",
-        legend: ["Camera 1 · host", "Camera 2 · guest", "Camera 3 · wide"],
-        notes: [["Speaker talks:", "their camera"], ["Both talk:", "the wide shot"], ["Long take: a short", "cutaway to the listener"]],
-      };
-  if (BE) {
-    document.documentElement.lang = "be";
-    document.querySelector(".chips").innerHTML = '<span class="chip free">БЯСПЛАТНА</span><span class="chip">АДКРЫТЫ КОД</span><span class="chip">ПЛАГІН ДЛЯ PREMIERE PRO</span>';
-    document.querySelector("p.sub").innerHTML = "Аўтаматычны шматкамерны мантаж падкастаў. <b>Слухае кожны мікрафон</b> і <b>пераключае камеру на таго, хто гаворыць</b>.";
-    document.querySelector(".foot").innerHTML = "<b>Бясплатная альтэрнатыва AutoPod</b> · github.com/it-beard/multitrack-switcher";
+  // The same pictures in the other languages of the README and of the website: add lang=be, lang=be-Latn or lang=pl to the address.
+  // The Latin Belarusian words are the Cyrillic ones turned by the rules of src/i18n/lacinka.ts.
+  const LANGS = {
+    en: {
+      host: "Host", guest: "Guest", wide: "Wide", mic: "MIC", cut: "THE CUT",
+      legend: ["Camera 1 · host", "Camera 2 · guest", "Camera 3 · wide"],
+      notes: [["Speaker talks:", "their camera"], ["Both talk:", "the wide shot"], ["Long take: a short", "cutaway to the listener"]],
+    },
+    be: {
+      host: "Вядоўца", guest: "Госць", wide: "Агульны", mic: "МІК", cut: "МАНТАЖ",
+      legend: ["Камера 1 · вядоўца", "Камера 2 · госць", "Камера 3 · агульны план"],
+      notes: [["Гаворыць адзін:", "яго камера"], ["Гавораць абое:", "агульны план"], ["Доўгі план: кароткая", "перабіўка на слухача"]],
+      chips: ["БЯСПЛАТНА", "АДКРЫТЫ КОД", "ПЛАГІН ДЛЯ PREMIERE PRO"],
+      sub: "Аўтаматычны шматкамерны мантаж падкастаў. <b>Слухае кожны мікрафон</b> і <b>пераключае камеру на таго, хто гаворыць</b>.",
+      foot: "Бясплатная альтэрнатыва AutoPod",
+    },
+    "be-Latn": {
+      host: "Viadoŭca", guest: "Hość", wide: "Ahulny", mic: "MIK", cut: "MANTAŽ",
+      legend: ["Kamiera 1 · viadoŭca", "Kamiera 2 · hość", "Kamiera 3 · ahulny płan"],
+      notes: [["Havoryć adzin:", "jaho kamiera"], ["Havorać aboje:", "ahulny płan"], ["Doŭhi płan: karotkaja", "pierabiŭka na słuchača"]],
+      chips: ["BIASPŁATNA", "ADKRYTY KOD", "PŁAHIN DLA PREMIERE PRO"],
+      sub: "Aŭtamatyčny šmatkamierny mantaž padkastaŭ. <b>Słuchaje kožny mikrafon</b> i <b>pieraklučaje kamieru na taho, chto havoryć</b>.",
+      foot: "Biaspłatnaja alternatyva AutoPod",
+    },
+    pl: {
+      host: "Gospodarz", guest: "Gość", wide: "Ogólny", mic: "MIK", cut: "MONTAŻ",
+      legend: ["Kamera 1 · gospodarz", "Kamera 2 · gość", "Kamera 3 · plan ogólny"],
+      notes: [["Mówi jedna osoba:", "jej kamera"], ["Mówią oboje:", "plan ogólny"], ["Długie ujęcie: krótka", "przebitka na słuchacza"]],
+      chips: ["ZA DARMO", "OPEN SOURCE", "WTYCZKA DO PREMIERE PRO"],
+      sub: "Automatyczny montaż wielokamerowy podcastów. <b>Słucha każdego mikrofonu</b> i <b>przełącza kamerę na tego, kto mówi</b>.",
+      foot: "Darmowa alternatywa dla AutoPod",
+    },
+  };
+  const LANG = new URLSearchParams(location.search).get("lang") ?? "en";
+  const WORDS = LANGS[LANG] ?? LANGS.en;
+  if (WORDS.chips) {
+    document.documentElement.lang = LANG;
+    document.querySelector(".chips").innerHTML = WORDS.chips.map((chip, i) => `<span class="chip${i === 0 ? " free" : ""}">${chip}</span>`).join("");
+    document.querySelector("p.sub").innerHTML = WORDS.sub;
+    document.querySelector(".foot").innerHTML = `<b>${WORDS.foot}</b> · github.com/it-beard/multitrack-switcher`;
   }
   const NS = "http://www.w3.org/2000/svg";
   const art = document.getElementById("art");
@@ -119,9 +141,9 @@
     const w = x(b) - x(a) - 2;
     el("rect", { x: (x(a) + 1).toFixed(2), y: 228, width: w.toFixed(2), height: 36, rx: 4, fill: c });
     if (!label) continue;
-    // A name is written only on a shot that is long enough to hold it.
+    // A name is written only on a shot that is long enough to hold it: 9 px before the word, at least 3 px after it.
     const name = el("text", { x: (x(a) + 9).toFixed(2), y: 250.5, class: "t-shot" }, label);
-    if (name.getComputedTextLength() + 14 > w) name.remove();
+    if (name.getComputedTextLength() + 12 > w) name.remove();
   }
   // Cut lines up through the lanes, faint
   for (const [a] of shots.slice(1)) el("line", { x1: x(a).toFixed(2), y1: 70, x2: x(a).toFixed(2), y2: 226, stroke: "rgba(255,255,255,0.09)" });

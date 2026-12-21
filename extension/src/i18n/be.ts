@@ -70,7 +70,7 @@ export const be: Messages = {
 
   plan: "План",
   result: "Вынік",
-  multicamOutputs: { import: "Новая секвенцыя ў праекце", file: "Асобны файл праекта" },
+  multicamOutputs: { import: "Секвенцыя ў праекце", file: "Асобны файл праекта" },
   offScreen: "Камеры па-за кадрам",
   offScreenChoices: { disable: "Адключаць", delete: "Выдаляць" },
   duplicate: "Працаваць з копіяй секвенцыі",

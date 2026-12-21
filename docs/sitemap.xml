@@ -5,6 +5,8 @@
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/"/>
     <xhtml:link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/"/>
+    <xhtml:link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/"/>
   </url>
   <url>
@@ -12,6 +14,26 @@
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/"/>
     <xhtml:link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/"/>
+    <xhtml:link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/"/>
+  </url>
+  <url>
+    <loc>https://it-beard.github.io/multitrack-switcher/be-latn/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/"/>
+    <xhtml:link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/"/>
+  </url>
+  <url>
+    <loc>https://it-beard.github.io/multitrack-switcher/pl/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/"/>
+    <xhtml:link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/"/>
   </url>
 </urlset>

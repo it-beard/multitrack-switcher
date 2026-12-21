@@ -68,7 +68,7 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 
 `npm run release -- --dry-run` shows what would be published. The repository that is checked for updates is set in `src/config.ts`.
 
-The version is also written in two places that people read: the "At a glance" table of the main README, by hand, and the website, with `npm run site:sync`. Both carry the release date too, and both exist in English and in Belarusian (see [Translations](#translations)). The tests fail until the version matches, so `npm run release` will not publish with an old one.
+The version is also written in two places that people read: the "At a glance" table of the main README, by hand, and the website, with `npm run site:sync`. Both carry the release date too, and both exist in several languages (see [Translations](#translations)). The tests fail until the version matches, so `npm run release` will not publish with an old one.
 
 ## Website
 
@@ -77,22 +77,24 @@ The version is also written in two places that people read: the "At a glance" ta
 | File | What it is | How it changes |
 | --- | --- | --- |
 | `docs/index.html` | The page. All of its text is in the markup, so it reads the same with scripts off | By hand |
-| `docs/be/index.html` | The same page in Belarusian | By hand, together with the English one |
+| `docs/be/index.html`, `docs/pl/index.html` | The same page in Belarusian and in Polish | By hand, together with the English one |
+| `docs/be-latn/index.html` | The Belarusian page in Latin script (łacinka) | `npm run site:sync`, from `docs/be/index.html` |
+| The blocks between `<!-- alternates -->`, `<!-- languages -->`, `<!-- language-links -->` and `<!-- auto-language -->` comments of each page | What every language shares: the `hreflang` links, the language switcher of the top bar, the language links of the footer, and on the main page the script that opens the visitor's own language | `npm run site:sync` |
 | `docs/site.css`, `docs/site.js` | The look of the page and its small script, shared by every language | By hand |
 | `FAQPage` and `HowTo` data inside each `index.html` | The questions and the five steps again, as Schema.org JSON-LD for search engines | `npm run site:sync` |
-| `docs/llms-full.txt`, `docs/be/llms-full.txt` | The whole page as Markdown, for language models, once per language | `npm run site:sync` |
+| `docs/llms-full.txt`, `docs/<language>/llms-full.txt` | The whole page as Markdown, for language models, once per language | `npm run site:sync` |
 | `docs/llms.txt` | A short summary with links, in the [llms.txt](https://llmstxt.org/) format | By hand; `site:sync` only sets the version |
 | `docs/sitemap.xml` | The address of each language's page and the day it last changed | By hand |
 | `docs/google3d1a670e8adfb24a.html` | Proof of ownership for Google Search Console | Never: Google checks it again from time to time, and removing it loses the verification |
 
 ```sh
-npm run site:sync             # after any change to a page (docs/index.html, docs/be/index.html), and after a version bump
+npm run site:sync             # after any change to a page or to README.be.md, and after a version bump
 npm run site:sync -- --check  # says whether anything is out of date, changes nothing
 ```
 
-`site:sync` (`scripts/site-sync.ts`) reads each visible page and writes the derived forms from it, so the three cannot say different things. It also puts the version from `package.json` wherever a page shows one. `test/site.test.ts` fails when any of this is out of date, when a link inside a page leads nowhere, or when a file a page uses is missing.
+`site:sync` (`scripts/site-sync.ts`) reads each visible page and writes the derived forms from it, so the three cannot say different things. The same run fills in what the pages share and makes everything that exists in Belarusian Latin script. It also puts the version from `package.json` wherever a page shows one. `test/site.test.ts` fails when any of this is out of date, when a link inside a page leads nowhere, or when a file a page uses is missing.
 
-Still by hand, in both `index.html` files, `llms.txt` and `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
+Still by hand, in every hand-written `index.html`, in `llms.txt` and in `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
 
 ### Telling search engines about a change
 
@@ -103,38 +105,41 @@ Bing, Yandex and the other engines behind [IndexNow](https://www.indexnow.org/) 
 ```sh
 curl -sS -o /dev/null -w '%{http_code}\n' https://api.indexnow.org/indexnow \
   -H 'Content-Type: application/json; charset=utf-8' \
-  -d '{"host":"it-beard.github.io","key":"2d2c730e2f1b648d25f1de7affa39038","keyLocation":"https://it-beard.github.io/multitrack-switcher/2d2c730e2f1b648d25f1de7affa39038.txt","urlList":["https://it-beard.github.io/multitrack-switcher/","https://it-beard.github.io/multitrack-switcher/be/"]}'
+  -d '{"host":"it-beard.github.io","key":"2d2c730e2f1b648d25f1de7affa39038","keyLocation":"https://it-beard.github.io/multitrack-switcher/2d2c730e2f1b648d25f1de7affa39038.txt","urlList":["https://it-beard.github.io/multitrack-switcher/","https://it-beard.github.io/multitrack-switcher/be/","https://it-beard.github.io/multitrack-switcher/be-latn/","https://it-beard.github.io/multitrack-switcher/pl/"]}'
 ```
 
 `200` or `202` means it was accepted. Send it only when the page really changed.
 
 ## Translations
 
-The main README and the website exist in English and in Belarusian. English is the original; the Belarusian text is a translation of it and is changed in the same commit.
+The main README, the website and the panel exist in English, in Belarusian and in Polish, and the Belarusian text exists in two alphabets. English is the original; a translation is changed in the same commit as the English text.
 
-| English | Belarusian |
-| --- | --- |
-| `README.md` | `README.be.md` |
-| `docs/index.html` | `docs/be/index.html` |
-| `docs/images/hero.png`, `cut-diagram.png` | `docs/images/hero.be.png`, `cut-diagram.be.png` |
-| `docs/images/panel-demo.gif`, `panel-settings.png` | `docs/images/panel-demo.be.gif`, `panel-settings.be.png` |
-| `src/i18n/en.ts` (the panel) | `src/i18n/be.ts` |
+| | English | Belarusian | Belarusian in Latin script (łacinka) | Polish |
+| --- | --- | --- | --- | --- |
+| Language tag | `en` | `be` | `be-Latn` | `pl` |
+| README | `README.md` | `README.be.md` | `README.be-latn.md` (generated) | `README.pl.md` |
+| Page | `docs/index.html` | `docs/be/index.html` | `docs/be-latn/index.html` (generated) | `docs/pl/index.html` |
+| Pictures in `docs/images/` | `hero.png`, `cut-diagram.png`, `panel-demo.gif`, `panel-settings.png` | the same with `.be` before the ending | with `.be-latn` | with `.pl` |
+| Panel | `src/i18n/en.ts` | `src/i18n/be.ts` | `src/i18n/be-latn.ts` (made from `be.ts` when the panel starts) | `src/i18n/pl.ts` |
 
 - The Belarusian text follows the official orthography (the 2008 rules, "наркамаўка"), not the classical one.
-- The panel speaks both languages too, so the Belarusian README and page name its buttons and settings as the Belarusian panel shows them. Premiere's own menus stay in English: Premiere has no Belarusian interface.
-- Each page lists every language in `<link rel="alternate" hreflang>` and offers the other one in its top bar; each README links to the other at the top. A language is named by its own name there ("Беларуская", "English"), not shown as a flag.
-- `test/site.test.ts` and `test/readme.test.ts` compare the translation with the English original and fail when the two no longer have the same sections, questions, table rows, pictures, prices or version numbers. They cannot tell whether the words still mean the same, so read the translated paragraph again when you change the English one.
-- To add another language to the README and the website: copy `docs/be/` and `README.be.md`, translate them, add the language to `LOCALES` in `scripts/site-sync.ts`, to `EXPECTED` in `test/site.test.ts` and to `READMES` in `test/readme.test.ts`, list its page in `docs/sitemap.xml`, and add its `hreflang` link to every page.
+- **Nothing in łacinka is written by hand.** `src/i18n/lacinka.ts` turns the Cyrillic text into the traditional Latin alphabet by rule, bringing back the softness the official spelling leaves out (снег → śnieh, з імі → ź imi). `npm run site:sync` makes `docs/be-latn/` and `README.be-latn.md` with it, and the panel makes its dictionary the same way. To change a word there, change the Cyrillic text; to change how a letter comes out, change the rules and their tests (`test/lacinka.test.ts`). The only words written twice are those inside the banner and the diagram (`scripts/readme/hero.html`), and a test compares them with the rules.
+- The panel speaks every one of these languages, so each translated README and page names the buttons and settings as the panel shows them in that language. Premiere's own menus stay in English.
+- **The language switcher.** Each page lists every language in `<link rel="alternate" hreflang>`, has the switcher in its top bar (a globe with the code of the language, and the list under it) and repeats the choice as plain links in the footer. A language is named by its own name ("Беларуская", "Polski"), never shown as a flag. The list is not a `<details>` element: every `<details>` of a page is read as a question of the FAQ.
+- **The visitor's own language.** The main page, and only it, sends a visitor on to the page in the first language of their browser that the site has: `be` opens the Cyrillic page, and the Latin one only if the browser asks for `be-Latn`. A language picked in the switcher or in the footer is remembered (`localStorage`, key `mts.site.language`, written by `docs/site.js`) and wins from then on, English included. A page in a given language is an address of its own and never moves the visitor, so a link to it and a search engine always get that language. The script is `autoLanguage()` in `scripts/site-sync.ts`; `test/site.test.ts` runs it for different browsers.
+- `test/site.test.ts` and `test/readme.test.ts` compare each translation with the English original and fail when they no longer have the same sections, questions, table rows, pictures, prices or version numbers, and when a generated file is not what the rules make of its source. They cannot tell whether the words still mean the same, so read the translated paragraph again when you change the English one.
+- To add another language to the README and the website: copy `docs/pl/` and `README.pl.md`, translate them, add the language to `LOCALES` in `scripts/site-sync.ts` (the switcher, the `hreflang` links and the automatic choice follow from that list), to `EXPECTED` in `test/site.test.ts` and to `READMES` in `test/readme.test.ts`, to the language line at the top of every README, to `docs/sitemap.xml` and `docs/llms.txt`, and to the pictures (`TRANSLATIONS` in `scripts/readme-images.mjs`, `LANGS` in `scripts/readme/hero.html`).
 
 ### The languages of the panel
 
-Every sentence the panel can show lives in `src/i18n/`: `en.ts` is the original, `be.ts` its translation, `index.ts` holds the language in use. Code never writes a sentence itself, it reads `msg.something` at the moment it shows the text.
+Every sentence the panel can show lives in `src/i18n/`: `en.ts` is the original, `be.ts` and `pl.ts` are its translations, `be-latn.ts` is `be.ts` in Latin letters, `index.ts` holds the language in use. Code never writes a sentence itself, it reads `msg.something` at the moment it shows the text.
 
-- The panel opens in English, whatever the language of Premiere or of the computer. The field "Language · Мова" at the bottom of the panel switches it; the choice is kept in `localStorage` under `mts.language`, apart from the settings, so "Reset to defaults" leaves it alone.
-- A sentence with a number or a name in it is a function, so each language orders the words and picks the plural its own way (Belarusian has three plural forms, see `plural()` in `be.ts`).
+- The panel opens in English, whatever the language of Premiere or of the computer. The field "Language · Мова · Język" at the bottom of the panel switches it; the choice is kept in `localStorage` under `mts.language`, apart from the settings, so "Reset to defaults" leaves it alone.
+- A sentence with a number or a name in it is a function, so each language orders the words and picks the plural its own way (Belarusian and Polish have three plural forms each, and not the same ones: see `plural()` in `be.ts` and in `pl.ts`).
+- In łacinka only the panel's own words change alphabet. A name that comes from the project (a sequence, a track, a file) is shown as it is written, Cyrillic or not.
 - The fixed words of `plugin/index.html` are English in the page itself; `src/ui/labels.ts` says which element carries which sentence, and they are rewritten only when another language is chosen. An element with words on it needs an `id` and a line in `labels.ts`: `test/i18n.test.ts` fails otherwise.
 - Not translated on purpose: the names of the sequences and files the panel creates (`<name> - cut`, `<name> - multicam cut`), so that documentation and scripts find them in any language, and the self-test build.
-- To add a language to the panel: copy `en.ts`, translate it, type it as `Messages` (the compiler then names every sentence that is still missing), list it in `LANGUAGES` in `index.ts` and add its `<option>` to the language field in `plugin/index.html`.
+- To add a language to the panel: copy `en.ts`, translate it, type it as `Messages` (the compiler then names every sentence that is still missing), list it in `LANGUAGES` in `index.ts`, add its `<option>` to the language field in `plugin/index.html` and its letters to `TRANSLATIONS` in `test/i18n.test.ts`.
 
 ## Pictures in the main README and on the website
 
@@ -142,7 +147,7 @@ Every sentence the panel can show lives in `src/i18n/`: `en.ts` is the original,
 npm run readme:images    # needs Google Chrome and ffmpeg
 ```
 
-This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`, and the banner, the diagram and the panel pictures once more in Belarusian (`hero.be.png`, `cut-diagram.be.png`, `panel-settings.be.png`, `panel-demo.be.gif`; the words of the first two are in `scripts/readme/hero.html`, the panel is opened with `?lang=be`). The version shown in the panel comes from `package.json`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
+This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`, and the banner, the diagram and the panel pictures once more in every other language (`hero.be.png`, `hero.be-latn.png`, `hero.pl.png` and so on; the words of the banner and the diagram are in `scripts/readme/hero.html`, the panel is opened with `?lang=be`, `?lang=be-Latn` or `?lang=pl`). The version shown in the panel comes from `package.json`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
 
 `../docs/images/premiere-timeline.png` is a screenshot from Premiere and is not generated.
 

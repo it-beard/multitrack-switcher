@@ -4,7 +4,7 @@
 
 Multitrack Switcher is a free plugin for Adobe Premiere Pro that edits multicam podcasts automatically. It **listens to every microphone** and **cuts the cameras to whoever is talking**. No subscription, no licence key, and every decision is yours to tune.
 
-Version 2.1.0 · Free · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) or newer
+Version 2.2.0 · Free · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) or newer
 
 - **90 s** to analyse a 2 h 25 min two-camera episode
 - **≈ 1 s** to make its 960 razor cuts in Premiere Pro
@@ -24,13 +24,13 @@ Multitrack Switcher is made for video podcasts, interviews, round tables and rem
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), open source |
-| Current version | 2.1.0, released 21 December 2026 |
+| Current version | 2.2.0, released 21 December 2026 |
 | Works with | Adobe Premiere Pro 27.0 (2027) or newer |
 | Platforms | macOS (tested), Windows (not yet tested) |
 | Kind of plugin | [UXP](https://developer.adobe.com/premiere-pro/uxp/) panel, under Window > UXP Plugins |
 | Speed | 90 s to analyse a 2 h 25 min episode |
 | Controls | 3 pace presets and 9 settings |
-| Languages | English and Belarusian, switched inside the panel |
+| Languages | English, Belarusian (Cyrillic or Latin script) and Polish, switched inside the panel |
 | Internet | Only to check for updates; audio stays on your computer |
 
 ## Why use Multitrack Switcher?
@@ -123,7 +123,7 @@ Multitrack Switcher has three pace presets, Calm, Balanced and Lively, and nine 
 | Speech sensitivity | 0 dB (automatic) | Raise it if quiet speech is missed |
 | Microphone bleed rejection | 6 dB | How much louder a voice must be on its own microphone |
 
-The Calm preset sets the shortest shot to 3.5 s and a cutaway after 50 s; Balanced sets 2 s and 35 s; Lively sets 1.2 s and 20 s. The panel speaks English and Belarusian: it opens in English, and the Language · Мова field at its bottom switches it.
+The Calm preset sets the shortest shot to 3.5 s and a cutaway after 50 s; Balanced sets 2 s and 35 s; Lively sets 1.2 s and 20 s. The panel speaks English, Belarusian (in Cyrillic or in Latin script) and Polish: it opens in English, and the Language · Мова · Język field at its bottom switches it.
 
 ## How do I install Multitrack Switcher in Premiere Pro?
 
@@ -201,8 +201,8 @@ No. Multitrack Switcher makes the cut in a new sequence, unless you untick Work 
 
 Multitrack Switcher checks GitHub for a new version when it starts and offers to install it. To remove it, open the Creative Cloud desktop app, go to Plugins > Manage plugins and uninstall it there.
 
-Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/)
+Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
 
-This page describes version 2.1.0 and was last updated on 21 December 2026.
+This page describes version 2.2.0 and was last updated on 21 December 2026.
 
 Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by either of them.

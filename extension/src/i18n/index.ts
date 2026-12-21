@@ -5,19 +5,27 @@
  * code reads `msg.something` at the moment it shows the text, so a change of
  * language takes effect on the next sentence without anything being rebuilt.
  *
- * To add a language: copy en.ts, translate it, type it as `Messages` and list
- * it in LANGUAGES. The compiler names every sentence that is still missing.
+ * To add a language: copy en.ts, translate it, type it as `Messages`, list it
+ * in LANGUAGES and add its <option> to the language field of plugin/index.html.
+ * The compiler names every sentence that is still missing.
  */
 
+import { beLatn } from "./be-latn.ts";
 import { be } from "./be.ts";
 import { en, type Messages } from "./en.ts";
+import { pl } from "./pl.ts";
 
 export type { Messages };
 
-/** Each language under its own name, in the order of the dropdown. */
+/**
+ * Each language under its own name, in the order of the dropdown. The codes are
+ * language tags: "be-Latn" is Belarusian in the Latin alphabet (łacinka).
+ */
 export const LANGUAGES = [
   { code: "en", name: "English", messages: en },
   { code: "be", name: "Беларуская", messages: be },
+  { code: "be-Latn", name: "Łacinka", messages: beLatn },
+  { code: "pl", name: "Polski", messages: pl },
 ] as const satisfies ReadonlyArray<{ code: string; name: string; messages: Messages }>;
 
 export type Language = (typeof LANGUAGES)[number]["code"];

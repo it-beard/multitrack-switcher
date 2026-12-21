@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multitrack Switcher: бясплатны аналаг AutoPod для Premiere Pro</title>
-<meta name="description" content="Бясплатны плагін з адкрытым кодам для Premiere Pro: аўтаматычны мантаж шматкамерных падкастаў. Слухае кожны мікрафон і пераключае камеру на таго, хто гаворыць. Без падпіскі.">
+<meta name="description" content="Бясплатны плагін з адкрытым кодам для Premiere Pro: аўтаматычны мантаж шматкамерных падкастаў. Слухае мікрафоны і пераключае камеру на таго, хто гаворыць. Без падпіскі.">
 <link rel="canonical" href="https://it-beard.github.io/multitrack-switcher/be/">
+<!-- alternates -->
 <link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/">
 <link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/">
+<link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/">
+<link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/">
 <link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/">
+<meta property="og:locale" content="be_BY">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<!-- /alternates -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="alternate" type="text/plain" href="llms-full.txt" title="Поўны тэкст старонкі для моўных мадэляў">
@@ -17,8 +24,6 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Multitrack Switcher">
-<meta property="og:locale" content="be_BY">
-<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Multitrack Switcher: бясплатны аналаг AutoPod для Premiere Pro">
 <meta property="og:description" content="Аўтаматычны мантаж шматкамерных падкастаў у Adobe Premiere Pro. Бясплатна і з адкрытым кодам: плагін слухае кожны мікрафон і пераключае камеру на таго, хто гаворыць.">
 <meta property="og:url" content="https://it-beard.github.io/multitrack-switcher/be/">
@@ -41,7 +46,7 @@
   "applicationSubCategory": "Плагін для відэамантажу",
   "operatingSystem": "macOS (праверана), Windows (яшчэ не праверана)",
   "softwareRequirements": "Adobe Premiere Pro 27.0 або навейшы",
-  "softwareVersion": "2.1.0",
+  "softwareVersion": "2.2.0",
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-21",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -270,8 +275,18 @@
       <a href="#compare">Параўнанне з AutoPod</a>
       <a href="#install">Усталяванне</a>
       <a href="#faq">Пытанні</a>
-      <a class="lang" href="../" lang="en" hreflang="en" title="English version" data-short="ENG"><span>English</span></a>
       <a class="gh" href="https://github.com/it-beard/multitrack-switcher">GitHub</a>
+      <!-- languages -->
+      <div class="lang">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="sr-only">Мова: Беларуская,</span> <span class="lang-code">BE</span></button>
+        <ul id="lang-list" class="lang-list" aria-label="Мова">
+          <li><a href="../" lang="en" hreflang="en"><span class="lang-code" aria-hidden="true">EN</span>English</a></li>
+          <li><a href="./" lang="be" hreflang="be" aria-current="true"><span class="lang-code" aria-hidden="true">BE</span>Беларуская</a></li>
+          <li><a href="../be-latn/" lang="be-Latn" hreflang="be-Latn"><span class="lang-code" aria-hidden="true">ŁA</span>Łacinka</a></li>
+          <li><a href="../pl/" lang="pl" hreflang="pl"><span class="lang-code" aria-hidden="true">PL</span>Polski</a></li>
+        </ul>
+      </div>
+      <!-- /languages -->
     </nav>
   </div>
 </header>
@@ -288,7 +303,7 @@
         <a class="btn primary" id="download" href="https://github.com/it-beard/multitrack-switcher/releases/latest">Спампаваць для Premiere Pro</a>
         <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher">Зыходны код на GitHub</a>
       </div>
-      <p class="fine">Версія <span data-version>2.1.0</span> · Бясплатна · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) або навейшы</p>
+      <p class="fine">Версія <span data-version>2.2.0</span> · Бясплатна · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) або навейшы</p>
     </div>
     <figure class="shot">
       <img src="../images/panel-demo.be.gif" width="645" height="1470" fetchpriority="high" alt="Панэль Multitrack Switcher у Adobe Premiere Pro: выбар мікрафонаў і камер, аналіз гуку і прымерка стыляў «Ураўнаважаны», «Жвавы» і «Спакойны» да плана мантажу">
@@ -321,13 +336,13 @@
           <tbody>
             <tr><th scope="row">Цана</th><td>Бясплатна ($0)</td></tr>
             <tr><th scope="row">Ліцэнзія</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, адкрыты зыходны код</td></tr>
-            <tr><th scope="row">Бягучая версія</th><td><span data-version>2.1.0</span>, выйшла <time datetime="2026-12-21">21 снежня 2026 года</time></td></tr>
+            <tr><th scope="row">Бягучая версія</th><td><span data-version>2.2.0</span>, выйшла <time datetime="2026-12-21">21 снежня 2026 года</time></td></tr>
             <tr><th scope="row">Працуе з</th><td>Adobe Premiere Pro 27.0 (2027) або навейшым</td></tr>
             <tr><th scope="row">Платформы</th><td>macOS (праверана), Windows (яшчэ не праверана)</td></tr>
             <tr><th scope="row">Тып плагіна</th><td>Панэль <a href="https://developer.adobe.com/premiere-pro/uxp/">UXP</a>, у меню Window &gt; UXP Plugins</td></tr>
             <tr><th scope="row">Хуткасць</th><td>90 с на аналіз выпуску працягласцю 2 г 25 хв</td></tr>
             <tr><th scope="row">Налады</th><td>3 прэсеты тэмпу і 9 налад</td></tr>
-            <tr><th scope="row">Мовы панэлі</th><td>Англійская і беларуская, пераключаюцца ў самой панэлі</td></tr>
+            <tr><th scope="row">Мовы панэлі</th><td>Англійская, беларуская (кірыліцай або лацінкай) і польская, пераключаюцца ў самой панэлі</td></tr>
             <tr><th scope="row">Інтэрнэт</th><td>Толькі для праверкі абнаўленняў; гук застаецца на вашым камп'ютары</td></tr>
           </tbody>
         </table>
@@ -465,7 +480,7 @@
         </table>
       </div>
     </div>
-    <p class="small">Прэсет «Спакойны» ставіць найкарацейшы план 3,5 с і перабіўку пасля 50 с; «Ураўнаважаны» — 2 с і 35 с; «Жвавы» — 1,2 с і 20 с. Панэль мае дзве мовы, англійскую і беларускую: адкрываецца яна па-англійску, а поле Language · Мова ўнізе панэлі пераключае яе. Назвы кнопак і налад пададзены тут так, як яны напісаны ў беларускай панэлі.</p>
+    <p class="small">Прэсет «Спакойны» ставіць найкарацейшы план 3,5 с і перабіўку пасля 50 с; «Ураўнаважаны» — 2 с і 35 с; «Жвавы» — 1,2 с і 20 с. Панэль размаўляе па-англійску, па-беларуску (кірыліцай або лацінкай) і па-польску: адкрываецца яна па-англійску, а пераключае яе поле Language · Мова · Język унізе панэлі. Назвы кнопак і налад пададзены тут так, як яны напісаны ў беларускай панэлі.</p>
   </div>
 </section>
 
@@ -523,8 +538,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="../llms.txt">llms.txt</a> · <a href="../" lang="en" hreflang="en">English</a></p>
-    <p>Гэтая старонка апісвае версію <span data-version>2.1.0</span> і апошні раз абнаўлялася <time datetime="2026-12-21">21 снежня 2026 года</time>.</p>
+    <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="../pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
+    <p>Гэтая старонка апісвае версію <span data-version>2.2.0</span> і апошні раз абнаўлялася <time datetime="2026-12-21">21 снежня 2026 года</time>.</p>
     <p>Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.</p>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 {
   "id": "com.itbeard.multitrackswitcher",
   "name": "Multitrack Switcher",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "main": "index.html",
   "manifestVersion": 5,
   "host": {

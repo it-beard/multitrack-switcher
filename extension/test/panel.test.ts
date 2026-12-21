@@ -686,3 +686,27 @@ test("language: something unknown in the storage falls back to English", async (
     panel.cleanup();
   }
 });
+
+test("language: Polish and Belarusian in Latin letters open from the storage like the others", async () => {
+  const cases = [
+    { code: "pl", analyze: "Analizuj", info: /Cameras · 25 kl\.\/s/, ready: /^Plan gotowy: \d+ cię/, markers: /^Znaczniki dodane w „Cameras”: \d+\./ },
+    { code: "be-Latn", analyze: "Analizavać", info: /Cameras · 25 kadr\/s/, ready: /^Płan hatovy: \d+ sklej/, markers: /^U «Cameras» dadadziena markieraŭ: \d+\./ },
+  ];
+  for (const wanted of cases) {
+    const panel = await startPanel({}, { "mts.language": JSON.stringify(wanted.code) });
+    try {
+      const { $ } = panel;
+      assert.equal($("language").value, wanted.code);
+      assert.equal($("content").className, `lang-${wanted.code}`);
+      assert.equal($("analyze").textContent, wanted.analyze);
+      assert.match($("sequence-info").textContent, wanted.info);
+      await panel.click("analyze");
+      assert.match($("status").textContent, wanted.ready);
+      await panel.click("markers");
+      assert.match($("status").textContent, wanted.markers);
+      assert.ok(!/[\u0400-\u04ff]/.test($("status").textContent + $("stats").textContent + $("mode-hint").textContent), "no Cyrillic in a Latin language");
+    } finally {
+      panel.cleanup();
+    }
+  }
+});

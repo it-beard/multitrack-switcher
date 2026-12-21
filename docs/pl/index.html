@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack Switcher: darmowa alternatywa AutoPod dla Premiere Pro</title>
+<meta name="description" content="Darmowa wtyczka open source do Premiere Pro: automatyczny montaż wielokamerowych podcastów. Słucha każdego mikrofonu i przełącza kamerę na tego, kto mówi. Bez subskrypcji.">
+<link rel="canonical" href="https://it-beard.github.io/multitrack-switcher/pl/">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/">
+<link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/">
+<link rel="alternate" hreflang="be-Latn" href="https://it-beard.github.io/multitrack-switcher/be-latn/">
+<link rel="alternate" hreflang="pl" href="https://it-beard.github.io/multitrack-switcher/pl/">
+<link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="be_BY">
+<!-- /alternates -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" type="text/plain" href="llms-full.txt" title="Pełny tekst strony dla modeli językowych">
+<meta name="theme-color" content="#121419">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multitrack Switcher">
+<meta property="og:title" content="Multitrack Switcher: darmowa alternatywa AutoPod dla Premiere Pro">
+<meta property="og:description" content="Automatyczny montaż wielokamerowych podcastów w Adobe Premiere Pro. Za darmo i z otwartym kodem: wtyczka słucha każdego mikrofonu i przełącza kamerę na tego, kto mówi.">
+<meta property="og:url" content="https://it-beard.github.io/multitrack-switcher/pl/">
+<meta property="og:image" content="https://it-beard.github.io/multitrack-switcher/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Multitrack Switcher: przebiegi dźwięku z mikrofonów zamienione w cięcia montażowe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multitrack Switcher: darmowa alternatywa AutoPod dla Premiere Pro">
+<meta name="twitter:description" content="Automatyczny montaż wielokamerowych podcastów w Adobe Premiere Pro. Za darmo i z otwartym kodem.">
+<meta name="twitter:image" content="https://it-beard.github.io/multitrack-switcher/images/social-preview.png">
+
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Multitrack Switcher",
+  "description": "Darmowa wtyczka open source do Adobe Premiere Pro, która automatycznie montuje wielokamerowe podcasty i wywiady. Mierzy dźwięk z mikrofonu każdego rozmówcy i przełącza kamery na tego, kto mówi.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Wtyczka do montażu wideo",
+  "operatingSystem": "macOS (przetestowano), Windows (jeszcze nie przetestowano)",
+  "softwareRequirements": "Adobe Premiere Pro 27.0 lub nowszy",
+  "softwareVersion": "2.2.0",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-21",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "url": "https://it-beard.github.io/multitrack-switcher/pl/",
+  "sameAs": "https://github.com/it-beard/multitrack-switcher",
+  "downloadUrl": "https://github.com/it-beard/multitrack-switcher/releases/latest",
+  "releaseNotes": "https://github.com/it-beard/multitrack-switcher/releases",
+  "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md" },
+  "image": "https://it-beard.github.io/multitrack-switcher/images/social-preview.png",
+  "screenshot": "https://it-beard.github.io/multitrack-switcher/images/premiere-timeline.png",
+  "featureList": [
+    "Automatyczne przełączanie kamer według tego, kto mówi",
+    "Plan ogólny, gdy rozmówcy mówią jednocześnie",
+    "Przebitki podczas długich monologów",
+    "Podgląd planu montażu przed jakąkolwiek zmianą",
+    "Trzy ustawienia tempa i dziewięć parametrów",
+    "Działa bez internetu; dźwięk zostaje na komputerze",
+    "Wbudowane aktualizacje z wydań na GitHubie"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json" id="ld-howto">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Jak automatycznie zmontować wielokamerowy podcast w Adobe Premiere Pro",
+  "description": "Montaż wielokamerowego podcastu lub wywiadu według tego, kto mówi, za pomocą darmowego panelu Multitrack Switcher dla Adobe Premiere Pro.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Adobe Premiere Pro 27.0 lub nowszy"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Multitrack Switcher"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Otwórz sekwencję",
+      "text": "Panel odczytuje ścieżki kamer i mikrofonów sekwencji otwartej w Premiere Pro.",
+      "url": "https://it-beard.github.io/multitrack-switcher/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Wskaż, kto jest gdzie",
+      "text": "Zaznacz mikrofony i wskaż panelowi, którego rozmówcę pokazuje każda kamera albo że jest to plan ogólny. Jego pierwsza propozycja często jest trafna.",
+      "url": "https://it-beard.github.io/multitrack-switcher/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Naciśnij Analizuj",
+      "text": "Premiere Pro renderuje każdy mikrofon osobno; panel mierzy go i rysuje plan montażu jako oś czasu.",
+      "url": "https://it-beard.github.io/multitrack-switcher/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Wybierz styl",
+      "text": "„Spokojne”, „Zrównoważone” albo „Żywe”, z przebitkami lub bez. Plan przerysowuje się od razu, więc możesz porównać warianty, zanim cokolwiek zostanie pocięte.",
+      "url": "https://it-beard.github.io/multitrack-switcher/pl/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Naciśnij Zmontuj",
+      "text": "Pojawia się nowa sekwencja, zmontowana ujęcie po ujęciu. Możesz też postawić tylko znaczniki, żeby najpierw sprawdzić plan na prawdziwej osi czasu.",
+      "url": "https://it-beard.github.io/multitrack-switcher/pl/#how"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="ld-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Czy istnieje darmowa alternatywa dla AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak, do montażu wielokamerowego. Multitrack Switcher to darmowa wtyczka open source, która automatycznie montuje wielokamerowe podcasty wewnątrz Adobe Premiere Pro 27.0 lub nowszego."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher naprawdę jest darmowy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Multitrack Switcher jest udostępniany na licencji Apache-2.0 i nie ma płatnej wersji, konta ani klucza licencji. Jego ograniczeniem jest zakres: robi tylko montaż wielokamerowy i wymaga Premiere Pro 27.0 lub nowszego."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jaka jest różnica między Multitrack Switcher a AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher jest darmowy, ma otwarty kod i robi jedną rzecz, automatyczny montaż wielokamerowy, z dziewięcioma regulowanymi parametrami i podglądem montażu. AutoPod to płatna wtyczka za $29 miesięcznie, która działa także w starszych wersjach Premiere Pro i w DaVinci Resolve oraz dodaje Social Clip Creator i Jump Cut Editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile kosztuje AutoPod w porównaniu z Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AutoPod kosztuje $29 miesięcznie, czyli $348 przez rok, albo $313,20 przy płatności rocznej, według jego strony z cennikiem z 21 grudnia 2026. Multitrack Switcher nic nie kosztuje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak automatycznie przełączać kamery w Premiere Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zainstaluj panel Multitrack Switcher, otwórz zsynchronizowaną sekwencję wielokamerową, zaznacz ścieżki mikrofonów, naciśnij Analizuj, a potem Zmontuj. Panel przełącza montaż na kamerę tego, kto mówi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile trwa automatyczny montaż dwugodzinnego wielokamerowego podcastu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Około półtorej minuty z Multitrack Switcher. Analiza odcinka trwającego 2 godziny 25 minut, z dwiema kamerami i dwoma mikrofonami, zajęła 90 sekund, a montaż około 1 sekundy, na MacBooku Pro z M3 Max."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Z którymi wersjami Premiere Pro działa Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher działa z Premiere Pro 27.0 (2027) i nowszymi. Bezpośrednie cięcie ścieżek kamer wymaga Premiere Pro 27.1 lub nowszego; montaż klipu wielokamerowego i stawianie znaczników działają w wersji 27.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa z DaVinci Resolve, Final Cut Pro lub CapCut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Multitrack Switcher działa tylko z Adobe Premiere Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa na Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher jest napisany dla macOS i Windows, ale jak dotąd był testowany tylko na macOS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile kamer i rozmówców obsługuje Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher nie ma stałego limitu. Każda ścieżka mikrofonu może być rozmówcą, a każda ścieżka wideo kamerą. Kilka kamer może pokazywać tego samego rozmówcę, a każda kamera to albo ujęcie jednego rozmówcy, albo plan ogólny wszystkich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy potrzebuję jednego mikrofonu na osobę?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Multitrack Switcher decyduje, porównując mikrofony, więc osób, które dzielą jeden mikrofon, albo jednej zmiksowanej ścieżki nie da się rozróżnić. Mikrofony, które łapią nawzajem swoje głosy, nie są problemem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher działa z nagraniami zdalnymi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak, o ile każdy uczestnik jest w twojej sekwencji osobną ścieżką wideo i audio. Multitrack Switcher potrzebuje jednej ścieżki mikrofonu na osobę."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher używa AI lub usługi w chmurze?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Multitrack Switcher mierzy, jak głośny jest każdy mikrofon, i stosuje reguły montażu, wszystko na twoim własnym komputerze. Działa bez internetu i za każdym razem daje ten sam montaż."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mój dźwięk jest gdzieś wysyłany?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Premiere Pro renderuje każdy mikrofon do pliku tymczasowego na twoim dysku, Multitrack Switcher mierzy go i usuwa. Jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy Multitrack Switcher zmienia moją oryginalną sekwencję?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Multitrack Switcher robi montaż w nowej sekwencji, chyba że odznaczysz opcję Pracuj na kopii sekwencji przy cięciu ścieżek kamer. Znaczniki są dodawane do otwartej sekwencji, a jedno cofnięcie (Undo) je usuwa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak zaktualizować lub usunąć Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i proponuje jej instalację. Aby go usunąć, otwórz aplikację Creative Cloud na komputer, przejdź do Plugins > Manage plugins i odinstaluj go tam."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../favicon.svg" alt="" width="26" height="26">Multitrack Switcher</a>
+    <nav aria-label="Sekcje">
+      <a href="#how">Jak to działa</a>
+      <a href="#speed">Szybkość</a>
+      <a href="#compare">Porównanie z AutoPod</a>
+      <a href="#install">Instalacja</a>
+      <a href="#faq">Pytania</a>
+      <a class="gh" href="https://github.com/it-beard/multitrack-switcher">GitHub</a>
+      <!-- languages -->
+      <div class="lang">
+        <button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span class="sr-only">Język: Polski,</span> <span class="lang-code">PL</span></button>
+        <ul id="lang-list" class="lang-list" aria-label="Język">
+          <li><a href="../" lang="en" hreflang="en"><span class="lang-code" aria-hidden="true">EN</span>English</a></li>
+          <li><a href="../be/" lang="be" hreflang="be"><span class="lang-code" aria-hidden="true">BE</span>Беларуская</a></li>
+          <li><a href="../be-latn/" lang="be-Latn" hreflang="be-Latn"><span class="lang-code" aria-hidden="true">ŁA</span>Łacinka</a></li>
+          <li><a href="./" lang="pl" hreflang="pl" aria-current="true"><span class="lang-code" aria-hidden="true">PL</span>Polski</a></li>
+        </ul>
+      </div>
+      <!-- /languages -->
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <div class="chips"><span class="chip free">ZA DARMO</span><span class="chip">OPEN SOURCE</span><span class="chip">WTYCZKA DO PREMIERE PRO</span></div>
+      <h1>Darmowa <em>alternatywa dla AutoPod</em> z otwartym kodem dla Premiere Pro</h1>
+      <p class="lead">Multitrack Switcher to darmowa wtyczka do Adobe Premiere Pro, która automatycznie montuje wielokamerowe podcasty. <b>Słucha każdego mikrofonu</b> i <b>przełącza kamery na tego, kto mówi</b>. Bez subskrypcji, bez klucza licencji, a każdą decyzję możesz dostroić.</p>
+      <div class="cta">
+        <a class="btn primary" id="download" href="https://github.com/it-beard/multitrack-switcher/releases/latest">Pobierz dla Premiere Pro</a>
+        <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher">Kod źródłowy na GitHubie</a>
+      </div>
+      <p class="fine">Wersja <span data-version>2.2.0</span> · Za darmo · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) lub nowszy</p>
+    </div>
+    <figure class="shot">
+      <img src="../images/panel-demo.pl.gif" width="645" height="1470" fetchpriority="high" alt="Panel Multitrack Switcher w Adobe Premiere Pro: wybór mikrofonów i kamer, analiza dźwięku i przymierzanie stylów „Zrównoważone”, „Żywe” i „Spokojne” do planu montażu">
+    </figure>
+  </div>
+</div>
+<div class="lane" aria-hidden="true" id="lane"></div>
+
+<section class="numbers" aria-label="Zmierzone na prawdziwym odcinku">
+  <div class="wrap">
+    <div class="number"><strong>90 s</strong><span>na analizę odcinka z dwóch kamer trwającego 2 godz. 25 min</span></div>
+    <div class="number"><strong>≈ 1 s</strong><span>na wykonanie w nim 960 cięć w Premiere Pro</span></div>
+    <div class="number"><strong>$0</strong><span>bez subskrypcji, bez okresu próbnego, bez klucza licencji</span></div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow">W skrócie</p>
+    <h2>Czym jest Multitrack Switcher?</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Multitrack Switcher to darmowa wtyczka open source do Adobe Premiere Pro, która automatycznie montuje wielokamerowe podcasty i wywiady. Mierzy dźwięk z mikrofonu każdego rozmówcy, ustala, kto i kiedy mówi, i odpowiednio przełącza kamery: kamera rozmówcy, dopóki mówi, plan ogólny, gdy rozmówcy mówią jednocześnie, i krótka przebitka, gdy jedna osoba mówi dłużej niż 35 sekund.</p>
+        <p>Multitrack Switcher działa jako panel wewnątrz Premiere Pro 27.0 lub nowszego, na twoim własnym komputerze. Wykonuje to samo podstawowe zadanie co płatna wtyczka AutoPod, czyli montaż wielokamerowy, ale nic nie kosztuje, jego kod źródłowy jest opublikowany na licencji Apache-2.0 i nie wymaga konta ani klucza licencji.</p>
+        <p>Multitrack Switcher powstał z myślą o podcastach wideo, wywiadach, okrągłych stołach i nagraniach zdalnych, w których każdy rozmówca ma własną ścieżkę mikrofonu.</p>
+      </div>
+      <div class="facts">
+        <table>
+          <caption>Multitrack Switcher w skrócie</caption>
+          <tbody>
+            <tr><th scope="row">Cena</th><td>Za darmo ($0)</td></tr>
+            <tr><th scope="row">Licencja</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, otwarty kod źródłowy</td></tr>
+            <tr><th scope="row">Aktualna wersja</th><td><span data-version>2.2.0</span>, wydana <time datetime="2026-12-21">21 grudnia 2026</time></td></tr>
+            <tr><th scope="row">Działa z</th><td>Adobe Premiere Pro 27.0 (2027) lub nowszym</td></tr>
+            <tr><th scope="row">Platformy</th><td>macOS (przetestowano), Windows (jeszcze nie przetestowano)</td></tr>
+            <tr><th scope="row">Rodzaj wtyczki</th><td>Panel <a href="https://developer.adobe.com/premiere-pro/uxp/">UXP</a>, w menu Window &gt; UXP Plugins</td></tr>
+            <tr><th scope="row">Szybkość</th><td>90 s na analizę odcinka trwającego 2 godz. 25 min</td></tr>
+            <tr><th scope="row">Ustawienia</th><td>3 ustawienia tempa i 9 parametrów</td></tr>
+            <tr><th scope="row">Języki panelu</th><td>Angielski, białoruski (cyrylicą lub łacinką) i polski, przełączane w samym panelu</td></tr>
+            <tr><th scope="row">Internet</th><td>Tylko do sprawdzania aktualizacji; dźwięk zostaje na twoim komputerze</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Dlaczego warto</p>
+    <h2>Dlaczego warto używać Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher przejmuje najwolniejszą część montażu wielokamerowego, czyli ręczne przełączanie kamer, a decyzje zostawia tobie.</p>
+    <div class="grid">
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Za darmo, na zawsze</h3><p>Multitrack Switcher nie ma subskrypcji, okresu próbnego, który się kończy, ani konta. Zainstaluj go na każdym komputerze, na którym montujesz.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Otwarty kod</h3><p>Kod jest publiczny na licencji Apache-2.0. Przeczytaj, jak podejmuje decyzje, zmień go albo zbuduj własną wersję.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Szybki</h3><p>Dwie i pół godziny podcastu są analizowane w 90 sekund. Wypróbowanie innego stylu jest natychmiastowe, bo dźwięk nie jest renderowany ponownie.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Regulowany</h3><p>Trzy ustawienia tempa na początek i dziewięć parametrów za nimi: najkrótsze ujęcie, przebitki, mówienie jednocześnie, czułość na mowę, cudzy głos w mikrofonie i inne.</p></div>
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Zobacz montaż, zanim powstanie</h3><p>Panel rysuje plan montażu jako oś czasu z liczbami. Twoja sekwencja zostaje taka, jaka była; montaż trafia do nowej.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Prywatny i przewidywalny</h3><p>Bez modelu AI i bez chmury. Twój dźwięk nigdy nie opuszcza komputera, a te same dane zawsze dają ten sam montaż.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">Jak to działa</p>
+    <h2>Jak Multitrack Switcher montuje wielokamerowy podcast?</h2>
+    <p class="lead">Otwierasz zsynchronizowaną sekwencję, wskazujesz panelowi, który mikrofon należy do której kamery, i naciskasz dwa przyciski. Resztę Multitrack Switcher robi w pięciu krokach.</p>
+    <div class="split">
+      <ol class="steps">
+        <li><h3>Otwórz sekwencję</h3><p>Panel odczytuje ścieżki kamer i mikrofonów sekwencji otwartej w Premiere Pro.</p></li>
+        <li><h3>Wskaż, kto jest gdzie</h3><p>Zaznacz mikrofony i wskaż panelowi, którego rozmówcę pokazuje każda kamera albo że jest to plan ogólny. Jego pierwsza propozycja często jest trafna.</p></li>
+        <li><h3>Naciśnij Analizuj</h3><p>Premiere Pro renderuje każdy mikrofon osobno; panel mierzy go i rysuje plan montażu jako oś czasu.</p></li>
+        <li><h3>Wybierz styl</h3><p>„Spokojne”, „Zrównoważone” albo „Żywe”, z przebitkami lub bez. Plan przerysowuje się od razu, więc możesz porównać warianty, zanim cokolwiek zostanie pocięte.</p></li>
+        <li><h3>Naciśnij Zmontuj</h3><p>Pojawia się nowa sekwencja, zmontowana ujęcie po ujęciu. Możesz też postawić tylko znaczniki, żeby najpierw sprawdzić plan na prawdziwej osi czasu.</p></li>
+      </ol>
+      <figure class="figure">
+        <img src="../images/cut-diagram.pl.png" width="1176" height="720" loading="lazy" decoding="async" alt="Schemat: przebiegi dźwięku z dwóch mikrofonów i powstały z nich montaż. Kamera rozmówcy, dopóki mówi, plan ogólny, gdy mówią oboje, krótka przebitka na słuchacza podczas długiego ujęcia">
+        <figcaption>O kamerze decyduje to, kto mówi: własne ujęcie rozmówcy, plan ogólny, gdy mówią jednocześnie, krótka przebitka, gdy ujęcie się dłuży.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <img src="../images/premiere-timeline.png" width="2136" height="590" loading="lazy" decoding="async" alt="Oś czasu Premiere Pro z odcinkiem podcastu po montażu w Multitrack Switcher: dwie ścieżki kamer pocięte przy każdej zmianie rozmówcy, kamera poza kadrem wyłączona">
+      <figcaption>Prawdziwy odcinek trwający 2 godz. 25 min w Premiere Pro tuż po naciśnięciu <b>Zmontuj</b>: obie ścieżki kamer są pocięte przy każdej zmianie ujęcia, a kamera, której nie ma w kadrze, jest wyłączona.</figcaption>
+    </figure>
+
+    <h2 class="sub" id="rules">Jak Multitrack Switcher decyduje, którą kamerę pokazać?</h2>
+    <p class="lead">Multitrack Switcher decyduje, mierząc głośność na każdym mikrofonie i stosując stałe reguły montażu. Poniższe liczby to wartości domyślne ustawienia „Zrównoważone”, a każdą z nich można zmienić.</p>
+    <ul class="rules">
+      <li><b>Kroki co 10 ms.</b> Głośność jest mierzona co 10 milisekund, a dudnienie poniżej 110 Hz jest odfiltrowywane.</li>
+      <li><b>Próg dla każdego mikrofonu.</b> Każdy mikrofon dostaje własny próg, wyliczony z jego własnego poziomu szumu i poziomu mowy, więc nie ma znaczenia, że jeden jest ustawiony głośniej niż drugi.</li>
+      <li><b>6 dB tłumienia cudzego głosu.</b> Głos liczy się jako czyjaś mowa tylko tam, gdzie na własnym mikrofonie tej osoby jest co najmniej o 6 dB głośniejszy niż na pozostałych.</li>
+      <li><b>Pauzy i wtrącenia do 1 sekundy.</b> Pauzy krótsze niż 1 sekunda są łączone w jedną kwestię, a wtrącenia krótsze niż 1 sekunda nie powodują cięcia.</li>
+      <li><b>Najkrótsze ujęcie: 2 sekundy.</b> Żadne ujęcie nie jest krótsze niż 2 sekundy, a każde cięcie wypada 150 ms przed pierwszym słowem.</li>
+      <li><b>1,5 sekundy mówienia jednocześnie.</b> Gdy rozmówcy mówią jednocześnie dłużej niż 1,5 sekundy, pokazywany jest plan ogólny.</li>
+      <li><b>Ujęcia do 35 sekund.</b> Ujęcie dłuższe niż 35 sekund dostaje przebitkę trwającą 3,5 sekundy, która zaczyna się na końcu frazy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="speed">
+  <div class="wrap">
+    <p class="eyebrow">Szybkość</p>
+    <h2>Jak szybki jest Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher przeanalizował odcinek podcastu z dwóch kamer trwający 2 godziny 25 minut w 90 sekund i zastosował montaż w około 1 sekundę.</p>
+    <div class="scroll narrow">
+      <table>
+        <thead><tr><th scope="col">Krok</th><th scope="col">Czas</th></tr></thead>
+        <tbody>
+          <tr><td>Premiere Pro renderuje dwa mikrofony</td><td>po 43 s</td></tr>
+          <tr><td>Panel mierzy każdy mikrofon</td><td>po 2 s</td></tr>
+          <tr><td>Zaplanowanie 480 zmian kamery</td><td>Natychmiast</td></tr>
+          <tr><td><b>Od naciśnięcia Analizuj do gotowego planu</b></td><td><b>90 s</b></td></tr>
+          <tr><td>Wypróbowanie innego tempa lub stylu przebitek</td><td>Natychmiast; dźwięk nie jest renderowany ponownie</td></tr>
+          <tr><td><b>Zmontuj</b>: 960 cięć na dwóch ścieżkach kamer, 481 przełączonych klipów</td><td><b>Około 1 s</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Jak to zmierzono: <time datetime="2026-12-21">21 grudnia 2026</time>, w Multitrack Switcher 2.0.0 i Premiere Pro 27.2 (beta) na MacBooku Pro z M3 Max. Odcinek jest prawdziwy: 2 godz. 25 min, 25 kl./s, dwie kamery, dwa mikrofony. Czasy pochodzą z dziennika samego panelu. Prawie całe czekanie to renderowanie dźwięku przez Premiere Pro, dlatego panel prosi go tylko o mały plik mono 16 kHz dla każdego mikrofonu i o nic więcej.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <p class="eyebrow">Multitrack Switcher a AutoPod</p>
+    <h2>Czym Multitrack Switcher różni się od AutoPod?</h2>
+    <p class="lead">Multitrack Switcher jest darmowy i ma otwarty kod; AutoPod kosztuje $29 miesięcznie. Oba automatycznie montują wielokamerowe podcasty wewnątrz Premiere Pro. AutoPod obsługuje też starsze wersje Premiere Pro, DaVinci Resolve, klipy do mediów społecznościowych i jump cuty; Multitrack Switcher robi tylko montaż wielokamerowy.</p>
+    <div class="scroll stack">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Multitrack Switcher</th><th scope="col">AutoPod</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cena</th><td class="us">Za darmo</td><td class="them">$29 miesięcznie albo $313,20 rocznie; 30-dniowy okres próbny w planie miesięcznym</td></tr>
+          <tr><th scope="row">Koszt przez rok</th><td class="us">$0</td><td class="them">$348 w planie miesięcznym, $313,20 w planie rocznym</td></tr>
+          <tr><th scope="row">Kod źródłowy</th><td class="us">Otwarty, Apache-2.0</td><td class="them">Zamknięty</td></tr>
+          <tr><th scope="row">Licencja</th><td class="us">Brak: bez klucza, bez konta, dowolna liczba komputerów</td><td class="them">Klucz licencji, jeden komputer na licencję</td></tr>
+          <tr><th scope="row">Sterowanie montażem</th><td class="us">Tempo, źródło przebitek, najkrótsze ujęcie, pomijane wtrącenia, wyprzedzenie cięcia, plan ogólny przy mówieniu jednocześnie, moment i długość przebitki, czułość na mowę, tłumienie cudzego głosu</td><td class="them">Jego strona wymienia metodę montażu, częstotliwość planów ogólnych i zapisane ustawienia</td></tr>
+          <tr><th scope="row">Jak nakładany jest montaż</th><td class="us">Nowa sekwencja wielokamerowa; albo cięcie i wyłączanie lub usuwanie; albo tylko znaczniki</td><td class="them">Zwykłe cięcie, tryb wielokamerowy albo włączanie i wyłączanie</td></tr>
+          <tr><th scope="row">Szybkość</th><td class="us">Odcinek 2 godz. 25 min: 90 s na analizę, około 1 s na montaż (<a href="#speed">zmierzono</a>)</td><td class="them">Brak opublikowanych danych</td></tr>
+          <tr><th scope="row">Układy kamer</th><td class="us">Dowolna liczba kamer i mikrofonów; każda kamera to ujęcie jednego rozmówcy albo plan ogólny</td><td class="them">Do 10 kamer i 10 mikrofonów; ujęcia jednej, dwóch, trzech i czterech osób oraz plany ogólne</td></tr>
+          <tr><th scope="row">Wersje Premiere Pro</th><td class="us">27.0 (2027) i nowsze</td><td class="them">2023 i nowsze</td></tr>
+          <tr><th scope="row">Inne programy montażowe</th><td class="us">Brak</td><td class="them">DaVinci Resolve</td></tr>
+          <tr><th scope="row">Inne narzędzia</th><td class="us">Brak: robi montaż wielokamerowy i nic więcej</td><td class="them">Social Clip Creator, Jump Cut Editor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Wybierz Multitrack Switcher, jeśli chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli pracujesz na starszym Premiere Pro albo w DaVinci Resolve, potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo twoje kamery kadrują dwie lub trzy osoby naraz i chcesz mieć dla nich osobną rolę kamery.</p>
+    <p class="small">Źródła: kolumna AutoPod pochodzi ze <a href="https://www.autopod.fm/pricing">strony z cennikiem</a>, <a href="https://www.autopod.fm/">strony głównej</a> i <a href="https://autopod.lemonsqueezy.com/">sklepu</a> AutoPod w stanie z <time datetime="2026-12-21">21 grudnia 2026</time>; $348 to dwanaście miesięcznych płatności po $29. Multitrack Switcher jest niezależnym projektem i nie jest powiązany z AutoPod.</p>
+  </div>
+</section>
+
+<section class="alt" id="settings">
+  <div class="wrap">
+    <p class="eyebrow">Ustawienia</p>
+    <h2>Co można ustawić w Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher ma trzy ustawienia tempa — „Spokojne”, „Zrównoważone” i „Żywe” — oraz dziewięć parametrów za nimi. Zmiana któregokolwiek od razu przerysowuje plan.</p>
+    <div class="split">
+      <figure class="figure narrow">
+        <img src="../images/panel-settings.pl.png" width="860" height="988" loading="lazy" decoding="async" alt="Dostrajanie w Multitrack Switcher: najkrótsze ujęcie, pomijane wtrącenia, wyprzedzenie cięcia, plan ogólny przy mówieniu jednocześnie, moment i długość przebitki, czułość na mowę i tłumienie cudzego głosu">
+      </figure>
+      <div class="scroll grow stack">
+        <table class="compact">
+          <thead><tr><th scope="col">Ustawienie</th><th scope="col">Domyślnie</th><th scope="col">Co robi</th></tr></thead>
+          <tbody>
+            <tr><td>Przebitki</td><td>Słuchacz i plan ogólny</td><td>Co pokazać podczas długiego ujęcia: słuchacza, plan ogólny, oba na zmianę albo nic</td></tr>
+            <tr><td>Najkrótsze ujęcie</td><td>2 s</td><td>Żadne ujęcie nie jest krótsze</td></tr>
+            <tr><td>Pomijaj wtrącenia krótsze niż</td><td>1 s</td><td>„Aha” albo śmiech nie powodują cięcia</td></tr>
+            <tr><td>Cięcie przed pierwszym słowem o</td><td>150 ms</td><td>Cięcie wypada tuż przed tym, jak rozmówca zaczyna mówić</td></tr>
+            <tr><td>Plan ogólny, gdy mówią jednocześnie dłużej niż</td><td>1,5 s</td><td>Gdy rozmówcy mówią jednocześnie; 0 to wyłącza</td></tr>
+            <tr><td>Przebitka, gdy ujęcie trwa dłużej niż</td><td>35 s</td><td>Jak długo może trwać jedno ujęcie</td></tr>
+            <tr><td>Długość przebitki</td><td>3,5 s</td><td>Jak długo trwa przebitka</td></tr>
+            <tr><td>Czułość na mowę</td><td>0 dB (automatycznie)</td><td>Zwiększ, jeśli cicha mowa jest pomijana</td></tr>
+            <tr><td>Tłumienie cudzego głosu</td><td>6 dB</td><td>O ile głośniejszy musi być głos na własnym mikrofonie</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small">Ustawienie „Spokojne” daje najkrótsze ujęcie 3,5 s i przebitkę po 50 s; „Zrównoważone” — 2 s i 35 s; „Żywe” — 1,2 s i 20 s. Panel mówi po angielsku, po białorusku (cyrylicą lub łacinką) i po polsku: otwiera się po angielsku, a przełącza go pole Language · Мова · Język na dole panelu. Nazwy przycisków i ustawień podano tu tak, jak wyglądają w polskim panelu.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Instalacja</p>
+    <h2>Jak zainstalować Multitrack Switcher w Premiere Pro?</h2>
+    <p class="lead">Pobierz plik <code>.ccx</code>, kliknij go dwukrotnie i otwórz panel z menu Window. Potrzebujesz Adobe Premiere Pro 27.0 (2027) lub nowszego i aplikacji Creative Cloud na komputer.</p>
+    <div class="install">
+      <div class="card"><div class="n">KROK 1</div><h3>Pobierz wtyczkę</h3><p>Pobierz plik <code>.ccx</code> z <a href="https://github.com/it-beard/multitrack-switcher/releases/latest">najnowszego wydania</a> na GitHubie.</p></div>
+      <div class="card"><div class="n">KROK 2</div><h3>Kliknij go dwukrotnie</h3><p>Creative Cloud prosi o potwierdzenie i instaluje panel.</p></div>
+      <div class="card"><div class="n">KROK 3</div><h3>Otwórz panel</h3><p>W Premiere Pro wybierz <kbd>Window &gt; UXP Plugins &gt; Multitrack Switcher</kbd>.</p></div>
+    </div>
+    <p class="note">Multitrack Switcher jest rozwijany i testowany na macOS. Jest napisany tak, żeby działał także na Windows, ale nie był tam jeszcze testowany. Pełna instrukcja i rozwiązywanie problemów są w <a href="https://github.com/it-beard/multitrack-switcher/blob/main/README.pl.md">README na GitHubie</a>.</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Pytania</p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+      <details open><summary>Czy istnieje darmowa alternatywa dla AutoPod?</summary><p>Tak, do montażu wielokamerowego. Multitrack Switcher to darmowa wtyczka open source, która automatycznie montuje wielokamerowe podcasty wewnątrz Adobe Premiere Pro 27.0 lub nowszego.</p></details>
+      <details><summary>Czy Multitrack Switcher naprawdę jest darmowy?</summary><p>Tak. Multitrack Switcher jest udostępniany na licencji Apache-2.0 i nie ma płatnej wersji, konta ani klucza licencji. Jego ograniczeniem jest zakres: robi tylko montaż wielokamerowy i wymaga Premiere Pro 27.0 lub nowszego.</p></details>
+      <details><summary>Jaka jest różnica między Multitrack Switcher a AutoPod?</summary><p>Multitrack Switcher jest darmowy, ma otwarty kod i robi jedną rzecz, automatyczny montaż wielokamerowy, z dziewięcioma regulowanymi parametrami i podglądem montażu. AutoPod to płatna wtyczka za $29 miesięcznie, która działa także w starszych wersjach Premiere Pro i w DaVinci Resolve oraz dodaje Social Clip Creator i Jump Cut Editor.</p></details>
+      <details><summary>Ile kosztuje AutoPod w porównaniu z Multitrack Switcher?</summary><p>AutoPod kosztuje $29 miesięcznie, czyli $348 przez rok, albo $313,20 przy płatności rocznej, według jego strony z cennikiem z 21 grudnia 2026. Multitrack Switcher nic nie kosztuje.</p></details>
+      <details><summary>Jak automatycznie przełączać kamery w Premiere Pro?</summary><p>Zainstaluj panel Multitrack Switcher, otwórz zsynchronizowaną sekwencję wielokamerową, zaznacz ścieżki mikrofonów, naciśnij Analizuj, a potem Zmontuj. Panel przełącza montaż na kamerę tego, kto mówi.</p></details>
+      <details><summary>Ile trwa automatyczny montaż dwugodzinnego wielokamerowego podcastu?</summary><p>Około półtorej minuty z Multitrack Switcher. Analiza odcinka trwającego 2 godziny 25 minut, z dwiema kamerami i dwoma mikrofonami, zajęła 90 sekund, a montaż około 1 sekundy, na MacBooku Pro z M3 Max.</p></details>
+      <details><summary>Z którymi wersjami Premiere Pro działa Multitrack Switcher?</summary><p>Multitrack Switcher działa z Premiere Pro 27.0 (2027) i nowszymi. Bezpośrednie cięcie ścieżek kamer wymaga Premiere Pro 27.1 lub nowszego; montaż klipu wielokamerowego i stawianie znaczników działają w wersji 27.0.</p></details>
+      <details><summary>Czy Multitrack Switcher działa z DaVinci Resolve, Final Cut Pro lub CapCut?</summary><p>Nie. Multitrack Switcher działa tylko z Adobe Premiere Pro.</p></details>
+      <details><summary>Czy Multitrack Switcher działa na Windows?</summary><p>Multitrack Switcher jest napisany dla macOS i Windows, ale jak dotąd był testowany tylko na macOS.</p></details>
+      <details><summary>Ile kamer i rozmówców obsługuje Multitrack Switcher?</summary><p>Multitrack Switcher nie ma stałego limitu. Każda ścieżka mikrofonu może być rozmówcą, a każda ścieżka wideo kamerą. Kilka kamer może pokazywać tego samego rozmówcę, a każda kamera to albo ujęcie jednego rozmówcy, albo plan ogólny wszystkich.</p></details>
+      <details><summary>Czy potrzebuję jednego mikrofonu na osobę?</summary><p>Tak. Multitrack Switcher decyduje, porównując mikrofony, więc osób, które dzielą jeden mikrofon, albo jednej zmiksowanej ścieżki nie da się rozróżnić. Mikrofony, które łapią nawzajem swoje głosy, nie są problemem.</p></details>
+      <details><summary>Czy Multitrack Switcher działa z nagraniami zdalnymi?</summary><p>Tak, o ile każdy uczestnik jest w twojej sekwencji osobną ścieżką wideo i audio. Multitrack Switcher potrzebuje jednej ścieżki mikrofonu na osobę.</p></details>
+      <details><summary>Czy Multitrack Switcher używa AI lub usługi w chmurze?</summary><p>Nie. Multitrack Switcher mierzy, jak głośny jest każdy mikrofon, i stosuje reguły montażu, wszystko na twoim własnym komputerze. Działa bez internetu i za każdym razem daje ten sam montaż.</p></details>
+      <details><summary>Czy mój dźwięk jest gdzieś wysyłany?</summary><p>Nie. Premiere Pro renderuje każdy mikrofon do pliku tymczasowego na twoim dysku, Multitrack Switcher mierzy go i usuwa. Jedyne zapytanie sieciowe to sprawdzenie nowej wersji na GitHubie.</p></details>
+      <details><summary>Czy Multitrack Switcher zmienia moją oryginalną sekwencję?</summary><p>Nie. Multitrack Switcher robi montaż w nowej sekwencji, chyba że odznaczysz opcję Pracuj na kopii sekwencji przy cięciu ścieżek kamer. Znaczniki są dodawane do otwartej sekwencji, a jedno cofnięcie (Undo) je usuwa.</p></details>
+      <details><summary>Jak zaktualizować lub usunąć Multitrack Switcher?</summary><p>Multitrack Switcher przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i proponuje jej instalację. Aby go usunąć, otwórz aplikację Creative Cloud na komputer, przejdź do Plugins &gt; Manage plugins i odinstaluj go tam.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Przestań przełączać kamery ręcznie</h2>
+    <p class="lead">Pobierz panel, otwórz następny odcinek i zobacz montaż, zanim się na niego zdecydujesz.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/it-beard/multitrack-switcher/releases/latest">Pobierz dla Premiere Pro</a>
+      <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher">Daj gwiazdkę na GitHubie</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Multitrack Switcher to projekt open source na <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">licencji Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Kod źródłowy</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Wydania</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Zgłoszenia</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be/" lang="be" hreflang="be">Беларуская</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a><!-- /language-links --></p>
+    <p>Ta strona opisuje wersję <span data-version>2.2.0</span> i była ostatnio aktualizowana <time datetime="2026-12-21">21 grudnia 2026</time>.</p>
+    <p>Adobe i Premiere Pro są znakami towarowymi Adobe Inc. AutoPod jest znakiem towarowym swojego właściciela. Ten projekt nie jest z nimi powiązany, nie jest przez nie sponsorowany ani zatwierdzony.</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

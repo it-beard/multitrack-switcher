@@ -5,7 +5,7 @@
  * tests cover what it cannot see: that the page and the English dictionary say
  * the same thing, that no element with words on it is left out of the
  * translation, that a sentence still carries the names and numbers it is
- * given, and that the Belarusian text is Belarusian.
+ * given, and that each language is written in its own letters.
  */
 
 import assert from "node:assert/strict";
@@ -14,9 +14,12 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { beLatn } from "../src/i18n/be-latn.ts";
 import { be, plural } from "../src/i18n/be.ts";
-import { en } from "../src/i18n/en.ts";
+import { en, type Messages } from "../src/i18n/en.ts";
 import { DEFAULT_LANGUAGE, LANGUAGES, language, msg, sanitizeLanguage, setLanguage } from "../src/i18n/index.ts";
+import { lacinka } from "../src/i18n/lacinka.ts";
+import { pl, plural as polishPlural } from "../src/i18n/pl.ts";
 import { choices, labels, titles } from "../src/ui/labels.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,16 +28,17 @@ const page = readFileSync(join(root, "plugin/index.html"), "utf8").replace(/<!--
 type Entry = string | ((...args: never[]) => string) | { [key: string]: Entry };
 
 /** Every sentence of a dictionary under its path, functions called with recognisable arguments. */
-function sentences(dictionary: { [key: string]: Entry }, prefix = ""): Map<string, { text: string; args: string[] }> {
+function sentences(dictionary: { [key: string]: Entry }, original: { [key: string]: Entry } = en, prefix = ""): Map<string, { text: string; args: string[] }> {
   const found = new Map<string, { text: string; args: string[] }>();
   for (const [key, entry] of Object.entries(dictionary)) {
     const path = prefix + key;
     if (typeof entry === "string") found.set(path, { text: entry, args: [] });
     else if (typeof entry === "function") {
       // Numbers that survive any plural rule and any decimal sign, and a word no sentence contains.
-      const args = SAMPLES[path] ?? Array.from({ length: entry.length }, (_, i) => `ARG${i}`);
+      // How many arguments a sentence takes is read off the English one: a generated sentence does not say.
+      const args = SAMPLES[path] ?? Array.from({ length: (original[key] as (...args: never[]) => string).length }, (_, i) => `ARG${i}`);
       found.set(path, { text: (entry as (...args: unknown[]) => string)(...args), args: args.map(String) });
-    } else for (const [inner, value] of sentences(entry, `${path}.`)) found.set(inner, value);
+    } else for (const [inner, value] of sentences(entry, original[key] as { [key: string]: Entry }, `${path}.`)) found.set(inner, value);
   }
   return found;
 }
@@ -75,7 +79,17 @@ test("English is the default, and an unknown language falls back to it", () => {
   assert.equal(msg.analyze, "Аналізаваць");
   setLanguage("en");
   assert.equal(msg.analyze, "Analyze");
-  assert.deepEqual(LANGUAGES.map((entry) => [entry.code, entry.name]), [["en", "English"], ["be", "Беларуская"]]);
+  // Each language under its own name; the codes are language tags, "be-Latn" being Belarusian in Latin letters.
+  assert.deepEqual(LANGUAGES.map((entry) => [entry.code, entry.name]), [["en", "English"], ["be", "Беларуская"], ["be-Latn", "Łacinka"], ["pl", "Polski"]]);
+  for (const entry of LANGUAGES) {
+    setLanguage(entry.code);
+    assert.equal(msg, entry.messages);
+    assert.equal(sanitizeLanguage(entry.code), entry.code);
+  }
+  setLanguage("en");
+  // The language field of the page offers exactly these.
+  const field = /<select id="language">([\s\S]*?)<\/select>/.exec(page)?.[1] ?? "";
+  assert.deepEqual([...field.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map((m) => [m[1], m[2]]), LANGUAGES.map((entry) => [entry.code, entry.name]));
 });
 
 test("the page of the panel says what the English dictionary says", () => {
@@ -100,7 +114,7 @@ test("no element with words on it is left out of the translation", () => {
   // Written by the panel itself whenever the language changes.
   const dynamic = new Set(["sequence-info", "advanced-toggle"]);
   // The same in every language: the product name, and the language field, which names each language in that language.
-  const fixed = new Set(["Multitrack Switcher", "Language · Мова", ...LANGUAGES.map((entry) => entry.name)]);
+  const fixed = new Set(["Multitrack Switcher", "Language · Мова · Język", ...LANGUAGES.map((entry) => entry.name)]);
   const covered = new Set([...Object.keys(labels(en)), ...dynamic]);
   const dropdowns = new Set(Object.keys(choices(en)));
 
@@ -128,32 +142,73 @@ test("no element with words on it is left out of the translation", () => {
   for (const id of [...Object.keys(labels(en)), ...Object.keys(titles(en)), ...dropdowns]) assert.ok(page.includes(`id="${id}"`), `#${id} is not in the page`);
 });
 
-test("every sentence is translated and keeps the names and numbers it is given", () => {
-  const english = sentences(en);
-  const belarusian = sentences(be);
-  assert.deepEqual([...belarusian.keys()], [...english.keys()], "same sentences, same order");
-  assert.ok(english.size > 150);
+const CYRILLIC = /[\u0400-\u04ff]/;
 
-  // Not sentences: a number is a number in both languages.
-  const same = new Set(["decimal"]);
-  for (const [path, { text, args }] of belarusian) {
-    const original = english.get(path)!;
-    assert.ok(text.trim().length > 0, `${path} is empty`);
-    assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: ${text}`);
-    if (!same.has(path)) {
-      assert.notEqual(text, original.text, `${path} is not translated`);
-      assert.match(text, /[а-яёіў]/i, `${path} has no Belarusian words: ${text}`);
+/** What a translation is checked against: its letters, and the sentences that are the same word in English. */
+const TRANSLATIONS: Array<{ name: string; messages: Messages; letters: RegExp; cyrillic: boolean; same: string[] }> = [
+  { name: "Belarusian", messages: be, letters: /[а-яёіў]/i, cyrillic: true, same: [] },
+  // Seconds, milliseconds and decibels are written "s", "ms" and "dB" in Latin letters whatever the language.
+  { name: "Belarusian in Latin letters", messages: beLatn, letters: /[a-zćčłńśšŭźž]/i, cyrillic: false, same: ["unitSeconds", "unitMilliseconds", "unitDecibels"] },
+  { name: "Polish", messages: pl, letters: /[a-ząćęłńóśźż]/i, cyrillic: false, same: ["unitSeconds", "unitMilliseconds", "unitDecibels", "plan"] },
+];
+
+for (const { name, messages, letters, cyrillic, same } of TRANSLATIONS) {
+  test(`${name}: every sentence is translated and keeps the names and numbers it is given`, () => {
+    const english = sentences(en);
+    const translated = sentences(messages);
+    assert.deepEqual([...translated.keys()], [...english.keys()], "same sentences, same order");
+    assert.ok(english.size > 150);
+
+    // Not a sentence: a number is a number in every language.
+    const unchanged = new Set(["decimal", ...same]);
+    for (const [path, { text, args }] of translated) {
+      const original = english.get(path)!;
+      assert.ok(text.trim().length > 0, `${path} is empty`);
+      assert.ok(!/undefined|NaN|\[object/.test(text), `${path}: ${text}`);
+      if (unchanged.has(path)) assert.equal(text, original.text, `${path} is listed as the same in English`);
+      else {
+        assert.notEqual(text, original.text, `${path} is not translated`);
+        assert.match(text, letters, `${path} has no words of this language: ${text}`);
+      }
+      assert.equal(CYRILLIC.test(text), cyrillic && path !== "decimal", `${path} is in the wrong alphabet: ${text}`);
+      // A number may be printed with a comma; a name must come through as it is.
+      for (const arg of args) {
+        if (arg === "true" || arg === "false") continue;
+        assert.ok(text.includes(arg) || text.includes(arg.replace(".", ",")), `${path} lost "${arg}": ${text}`);
+      }
+      for (const arg of original.args) if (arg !== "true" && arg !== "false") assert.ok(original.text.includes(arg), `en ${path} lost "${arg}"`);
+      // What ends with an ellipsis, a full stop or a colon in one language does so in the other.
+      const ending = (value: string) => /(…|\.|:)$/.exec(value.trim())?.[1] ?? "";
+      assert.equal(ending(text), ending(original.text), `${path} ends differently: "${text}" / "${original.text}"`);
     }
-    // A number may be printed with a comma; a name must come through as it is.
-    for (const arg of args) {
-      if (arg === "true" || arg === "false") continue;
-      assert.ok(text.includes(arg) || text.includes(arg.replace(".", ",")), `${path} lost "${arg}": ${text}`);
-    }
-    for (const arg of original.args) if (arg !== "true" && arg !== "false") assert.ok(original.text.includes(arg), `en ${path} lost "${arg}"`);
-    // What ends with an ellipsis, a full stop or a colon in one language does so in the other.
-    const ending = (value: string) => /(…|\.|:)$/.exec(value.trim())?.[1] ?? "";
-    assert.equal(ending(text), ending(original.text), `${path} ends differently: "${text}" / "${original.text}"`);
+  });
+}
+
+test("Belarusian in Latin letters is the Cyrillic text by rule, with the names it is given left alone", () => {
+  const cyrillic = sentences(be);
+  for (const [path, { text }] of sentences(beLatn)) {
+    if (path === "languageChosen") continue;
+    assert.equal(text, lacinka(cyrillic.get(path)!.text), path);
   }
+  assert.equal(beLatn.languageChosen, "Mova: biełaruskaja łacinkaj");
+  assert.equal(beLatn.analyze, "Analizavać");
+  assert.equal(beLatn.planReady(84), "Płan hatovy: 84 sklejki. Kali treba, padpraŭcie styl, a potym naciśnicie «Zmantavać».");
+  // A sequence, a track or a file keeps the name it has in the project, whatever its alphabet.
+  assert.equal(beLatn.doneMulticam(21, "Падкаст - multicam cut"), "Hatova: 21 płan u novaj siekviencyi «Падкаст - multicam cut».");
+  assert.equal(beLatn.speakerOn("A1 · Вядоўца"), "Udzielnik na A1 · Вядоўца");
+  assert.equal(beLatn.sequenceInfo("Выпуск 12", "29.97", "02:25:00:00"), "Выпуск 12 · 29,97 kadr/s · 02:25:00:00");
+});
+
+test("Polish counts things the Polish way", () => {
+  const forms = (count: number) => polishPlural(count, "ujęcie", "ujęcia", "ujęć");
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 10, 11, 12, 14, 15].map(forms), ["ujęć", "ujęcie", "ujęcia", "ujęcia", "ujęcia", "ujęć", "ujęć", "ujęć", "ujęć", "ujęć", "ujęć"]);
+  // Unlike Belarusian, 21 does not count as one.
+  assert.deepEqual([21, 22, 24, 25, 101, 102, 112, 122].map(forms), ["ujęć", "ujęcia", "ujęcia", "ujęć", "ujęć", "ujęcia", "ujęć", "ujęcia"]);
+  assert.equal(pl.planReady(1).split(".")[0], "Plan gotowy: 1 cięcie");
+  assert.equal(pl.planReady(84).split(".")[0], "Plan gotowy: 84 cięcia");
+  assert.equal(pl.planReady(480).split(".")[0], "Plan gotowy: 480 cięć");
+  assert.equal(pl.stats(480, 18.04, 97.6), "480 cięć · średnie ujęcie 18,0 s · najdłuższe 98 s");
+  assert.equal(pl.doneTracks(960, 481, "Podcast - cut"), "Gotowe w „Podcast - cut”: 960 cięć, przełączone klipy: 481.");
 });
 
 test("Belarusian counts things the Belarusian way", () => {

@@ -1,0 +1,208 @@
+> Poŭny tekst staronki https://it-beard.github.io/multitrack-switcher/be-latn/ u farmacie Markdown, zhienieravany z samoj staronki.
+
+# Biaspłatnaja alternatyva AutoPod z adkrytym kodam dla Premiere Pro
+
+Multitrack Switcher — biaspłatny płahin dla Adobe Premiere Pro, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty. Jon **słuchaje kožny mikrafon** i **pieraklučaje kamieru na taho, chto havoryć**. Biez padpiski, bieź licenzijnaha kluča, a kožnaje rašeńnie možna padładzić pad siabie.
+
+Viersija 2.2.0 · Biaspłatna · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) abo naviejšy
+
+- **90 s** na analiz dvuchkamiernaha vypusku praciahłaściu 2 h 25 chv
+- **≈ 1 s** na 960 razrezaŭ hetaha vypusku ŭ Premiere Pro
+- **$0** biez padpiski, probnaha pieryjadu i licenzijnaha kluča
+
+## Što takoje Multitrack Switcher?
+
+Multitrack Switcher — heta biaspłatny płahin z adkrytym zychodnym kodam dla Adobe Premiere Pro, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty i intervju. Jon vymiaraje huk ź mikrafona kožnaha ŭdzielnika, vyznačaje, chto i kali havoryć, i adpaviedna pieraklučaje kamiery: kamiera ŭdzielnika, pakul jon havoryć, ahulny płan, kali ludzi havorać adnačasova, i karotkaja pierabiŭka, kali adzin čałaviek havoryć daŭžej za 35 siekund.
+
+Multitrack Switcher pracuje jak panel unutry Premiere Pro 27.0 abo naviejšaha, na vašym kampjutary. Jon robić tuju samuju asnoŭnuju pracu, što i płatny płahin AutoPod, — šmatkamierny mantaž, — ale ničoha nie kaštuje, jaho zychodny kod apublikavany pad licenzijaj Apache-2.0, i jamu nie patrebny ni ŭlikovy zapis, ni licenzijny kluč.
+
+Multitrack Switcher zrobleny dla videapadkastaŭ, intervju, kruhłych stałoŭ i dystancyjnych zapisaŭ, dzie ŭ kožnaha ŭdzielnika jość svaja mikrafonnaja darožka.
+
+**Multitrack Switcher koratka**
+
+|  |  |
+| --- | --- |
+| Cana | Biaspłatna ($0) |
+| Licenzija | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), adkryty zychodny kod |
+| Biahučaja viersija | 2.2.0, vyjšła 21 śniežnia 2026 hoda |
+| Pracuje z | Adobe Premiere Pro 27.0 (2027) abo naviejšym |
+| Płatformy | macOS (pravierana), Windows (jašče nie pravierana) |
+| Typ płahina | Panel [UXP](https://developer.adobe.com/premiere-pro/uxp/), u mieniu Window > UXP Plugins |
+| Chutkaść | 90 s na analiz vypusku praciahłaściu 2 h 25 chv |
+| Nałady | 3 presiety tempu i 9 naład |
+| Movy paneli | Anhlijskaja, biełaruskaja (kirylicaj abo łacinkaj) i polskaja, pieraklučajucca ŭ samoj paneli |
+| Internet | Tolki dla pravierki abnaŭleńniaŭ; huk zastajecca na vašym kampjutary |
+
+## Navošta patrebny Multitrack Switcher?
+
+Multitrack Switcher biare na siabie samuju marudnuju častku šmatkamiernaha mantažu — pieraklučeńnie kamier uručnuju — i pakidaje rašeńni za vami.
+
+- **Biaspłatna nazaŭsiody.** U Multitrack Switcher niama ni padpiski, ni probnaha pieryjadu, jaki zakančvajecca, ni ŭlikovaha zapisu. Ustaloŭvajcie jaho na kožny kampjutar, na jakim mancirujecie.
+- **Adkryty zychodny kod.** Kod apublikavany pad licenzijaj Apache-2.0. Čytajcie, jak płahin prymaje rašeńni, źmianiajcie jaho abo źbirajcie ŭłasnuju viersiju.
+- **Chutka.** Dźvie z pałovaj hadziny padkasta analizujucca za 90 siekund. Inšy styl možna pasprabavać imhnienna, bo huk nanova nie renderycca.
+- **Hnutkija nałady.** Try presiety tempu dla pačatku i dzieviać naład za imi: najkaraciejšy płan, pierabiŭki, adnačasovaja havorka, adčuvalnaść da maŭleńnia, čužy hołas u mikrafonie i inšaje.
+- **Mantaž vidać zahadzia.** Panel maluje płan mantažu jak tajmłajn ź ličbami. Vaša siekviencyja zastajecca takoj, jak była; mantaž traplaje ŭ novuju.
+- **Pryvatna i pradkazalna.** Nijakich madelaŭ ŠI i nijakaha vobłaka. Vaš huk nie pakidaje kampjutar, a z adnaho i taho ž huku zaŭsiody atrymlivajecca adnolkavy mantaž.
+
+## Jak Multitrack Switcher manciruje šmatkamierny padkast?
+
+Vy adkryvajecie sinchranizavanuju siekviencyju, pakazvajecie paneli, jaki mikrafon adpaviadaje jakoj kamiery, i naciskajecie dźvie knopki. Astatniaje Multitrack Switcher robić sam, za piać krokaŭ.
+
+1. **Adkryjcie siekviencyju.** Panel sčytvaje darožki kamier i mikrafonaŭ toj siekviencyi, što adkryta ŭ Premiere Pro.
+2. **Pakažycie, chto dzie.** Adznačcie mikrafony i pakažycie paneli, kaho zdymaje kožnaja kamiera abo što heta ahulny płan. Jaje pieršaja zdahadka časta pravilnaja.
+3. **Naciśnicie Analizavać.** Premiere Pro renderyć kožny mikrafon asobna; panel vymiaraje jaho i maluje płan mantažu jak tajmłajn.
+4. **Vybierycie styl.** «Spakojny», «Uraŭnavažany» abo «Žvavy», ź pierabiŭkami abo biez. Płan pieramaloŭvajecca adrazu, tamu varyjanty možna paraŭnać, pakul ničoha nie parezana.
+5. **Naciśnicie Zmantavać.** Źjaŭlajecca novaja siekviencyja, zmantavanaja płan za płanam. Abo pastaŭcie tolki markiery, kab spačatku pravieryć płan na sapraŭdnym tajmłajnie.
+
+*Kamieru vyznačaje toj, chto havoryć: płan samoha ŭdzielnika, ahulny płan, kali havorać adnačasova, i karotkaja pierabiŭka, kali płan zaciahvajecca.*
+
+*Sapraŭdny vypusk na 2 h 25 chv u Premiere Pro adrazu paśla naciskańnia **Zmantavać**: abiedźvie darožki kamier razrezany na kožnaj źmienie płana, a kamiera, jakoj niama ŭ kadry, adklučana.*
+
+## Jak Multitrack Switcher vyrašaje, jakuju kamieru pakazać?
+
+Multitrack Switcher vymiaraje hučnaść na kožnym mikrafonie i ŭžyvaje stałyja mantažnyja praviły. Ličby nižej — značeńni pa zmaŭčańni presieta «Uraŭnavažany», i kožnuju ź ich možna źmianić.
+
+- **Krok 10 ms.** Hučnaść vymiarajecca kožnyja 10 milisiekund, a huł nižej za 110 Hc adfiltroŭvajecca.
+- **Svoj paroh dla kožnaha mikrafona.** Paroh raźličvajecca z ułasnaha ŭzroŭniu šumu i maŭleńnia kožnaha mikrafona, tamu niavažna, što adzin zapisany hučniej za druhi.
+- **6 dB suprać čužoha hołasu.** Hołas ličycca maŭleńniem čałavieka tolki tam, dzie na jaho ŭłasnym mikrafonie jon prynamsi na 6 dB hučniejšy, čym na astatnich.
+- **Paŭzy i repliki da 1 siekundy.** Paŭzy, karaciejšyja za 1 siekundu, nie razryvajuć vykazvańnie, a repliki, karaciejšyja za 1 siekundu, nie vyklikajuć pieraklučeńnia.
+- **Najkaraciejšy płan — 2 siekundy.** Nivodzin płan nie byvaje karaciejšy za 2 siekundy, a kožnaja sklejka stavicca za 150 ms da pieršaha słova.
+- **1,5 siekundy adnačasovaj havorki.** Kali ludzi havorać adnačasova daŭžej za 1,5 siekundy, pakazvajecca ahulny płan.
+- **Płany da 35 siekund.** Płan, daŭžejšy za 35 siekund, atrymlivaje pierabiŭku na 3,5 siekundy, jakaja pačynajecca ŭ kancy frazy.
+
+## Nakolki chutki Multitrack Switcher?
+
+Multitrack Switcher praanalizavaŭ dvuchkamierny vypusk padkasta praciahłaściu 2 hadziny 25 chvilin za 90 siekund i zrabiŭ mantaž prykładna za 1 siekundu.
+
+| Krok | Čas |
+| --- | --- |
+| Premiere Pro renderyć dva mikrafony | pa 43 s na kožny |
+| Panel vymiaraje kožny mikrafon | pa 2 s na kožny |
+| Płanavańnie 480 źmien kamiery | Imhnienna |
+| **Ad naciskańnia Analizavać da hatovaha płana** | **90 s** |
+| Inšy temp abo styl pierabivak | Imhnienna; huk nanova nie renderycca |
+| **Zmantavać**: 960 razrezaŭ na dźviuch darožkach kamier, 481 klip pieraklučany | **Kala 1 s** |
+
+Jak heta vymiarałasia: 21 śniežnia 2026 hoda, Multitrack Switcher 2.0.0 u Premiere Pro 27.2 (beta) na MacBook Pro z M3 Max. Vypusk sapraŭdny: 2 h 25 chv, 25 kadraŭ/s, dźvie kamiery, dva mikrafony. Čas uziaty z žurnała samoj paneli. Amal usio čakańnie — heta renderynh huku ŭ Premiere Pro, tamu panel prosić u jaho tolki nievialiki mona-fajł 16 kHc na kožny mikrafon i bolš ničoha.
+
+## Čym Multitrack Switcher adroźnivajecca ad AutoPod?
+
+Multitrack Switcher biaspłatny i maje adkryty zychodny kod; AutoPod kaštuje $29 u miesiac. Abodva aŭtamatyčna mancirujuć šmatkamiernyja padkasty ŭnutry Premiere Pro. AutoPod taksama pracuje ŭ starejšych viersijach Premiere Pro i ŭ DaVinci Resolve, robić klipy dla sacsietak i vyrazaje paŭzy (jump cuts); Multitrack Switcher robić tolki šmatkamierny mantaž.
+
+|  | Multitrack Switcher | AutoPod |
+| --- | --- | --- |
+| Cana | Biaspłatna | $29 u miesiac abo $313,20 u hod; 30 dzion probnaha pieryjadu na miesiačnym płanie |
+| Košt za hod | $0 | $348 na miesiačnym płanie, $313,20 na hadavym |
+| Zychodny kod | Adkryty, Apache-2.0 | Zakryty |
+| Licenzija | Nie patrebna: biez kluča, biez ulikovaha zapisu, na luboj kolkaści kampjutaraŭ | Licenzijny kluč, adzin kampjutar na licenziju |
+| Nałady mantažu | Presiet tempu, krynica pierabivak, najkaraciejšy płan, ihnaravańnie karotkich replik, apiaredžańnie sklejki, ahulny płan pry adnačasovaj havorcy, momant i daŭžynia pierabiŭki, adčuvalnaść da maŭleńnia, adsiačeńnie čužoha hołasu ŭ mikrafonie | Na jaho sajcie nazvany mietad mantažu, častata ahulnych płanaŭ i zachavanyja presiety |
+| Jak robicca mantaž | Novaja šmatkamiernaja siekviencyja; abo razrezać i adklučyć ci vydalić; abo tolki markiery | Zvyčajnaja narezka, šmatkamierny režym abo ŭklučeńnie/adklučeńnie |
+| Chutkaść | Vypusk na 2 h 25 chv: 90 s na analiz, kala 1 s na mantaž (vymierana) | Apublikavanych ličbaŭ niama |
+| Kamiery | Lubaja kolkaść kamier i mikrafonaŭ; kožnaja kamiera — heta płan adnaho ŭdzielnika abo ahulny płan | Da 10 kamier i 10 mikrafonaŭ; płany na adnaho, dvuch, troch i čatyroch čałaviek i ahulnyja płany |
+| Viersii Premiere Pro | 27.0 (2027) i naviejšyja | 2023 i naviejšyja |
+| Inšyja redaktary | Niama | DaVinci Resolve |
+| Inšyja instrumienty | Niama: tolki šmatkamierny mantaž i bolš ničoha | Social Clip Creator, Jump Cut Editor |
+
+Vybirajcie Multitrack Switcher, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali ŭ vas starejšy Premiere Pro abo DaVinci Resolve, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz, abo kali vašy kamiery zdymajuć adrazu dvuch ci troch čałaviek i dla hetaha vam patrebna asobnaja rola kamiery.
+
+Krynicy: słupok AutoPod uziaty sa [staronki cen](https://www.autopod.fm/pricing), [hałoŭnaj staronki](https://www.autopod.fm/) i [kramy](https://autopod.lemonsqueezy.com/) AutoPod u tym vyhladzie, jaki jany mieli 21 śniežnia 2026 hoda; $348 — heta dvanaccać miesiačnych płaciažoŭ pa $29. Multitrack Switcher — niezaležny prajekt, nie źviazany z AutoPod.
+
+## Što možna naładzić u Multitrack Switcher?
+
+U Multitrack Switcher try presiety tempu — «Spakojny», «Uraŭnavažany» i «Žvavy» — i dzieviać naład za imi. Pry źmienie luboj ź ich płan adrazu pieramaloŭvajecca.
+
+| Nałada | Pa zmaŭčańni | Što robić |
+| --- | --- | --- |
+| Pierabiŭki | Słuchač i ahulny płan | Što pakazvać padčas doŭhaha płana: słuchača, ahulny płan, abodva pa čarzie abo ničoha |
+| Najkaraciejšy płan | 2 s | Nivodzin płan nie byvaje karaciejšy |
+| Nie zvažać na repliki, karaciejšyja za | 1 s | «Aha» abo śmiech nie vyklikajuć pieraklučeńnia |
+| Sklejka raniej za pieršaje słova na | 150 ms | Sklejka stavicca krychu raniej, čym čałaviek pačynaje havaryć |
+| Ahulny płan, kali havorać adnačasova daŭžej za | 1,5 s | Kali ludzi havorać adnačasova; 0 vyklučaje heta |
+| Pierabiŭka, kali płan daŭžejšy za | 35 s | Kolki moža doŭžycca adzin płan |
+| Daŭžynia pierabiŭki | 3,5 s | Kolki doŭžycca pierabiŭka |
+| Adčuvalnaść da maŭleńnia | 0 dB (aŭtamatyčna) | Pavialičcie, kali prapuskajecca cichaje maŭleńnie |
+| Adsiačeńnie čužoha hołasu | 6 dB | Nakolki hučniejšy musić być hołas u svaim mikrafonie |
+
+Presiet «Spakojny» stavić najkaraciejšy płan 3,5 s i pierabiŭku paśla 50 s; «Uraŭnavažany» — 2 s i 35 s; «Žvavy» — 1,2 s i 20 s. Panel razmaŭlaje pa-anhlijsku, pa-biełarusku (kirylicaj abo łacinkaj) i pa-polsku: adkryvajecca jana pa-anhlijsku, a pieraklučaje jaje pole Language · Мова · Język unizie paneli. Nazvy knopak i naład padadzieny tut tak, jak jany napisany ŭ biełaruskaj paneli.
+
+## Jak ustalavać Multitrack Switcher u Premiere Pro?
+
+Spampujcie fajł `.ccx`, dvojčy pstryknicie pa im i adkryjcie panel ź mieniu Window. Patrebny Adobe Premiere Pro 27.0 (2027) abo naviejšy i prahrama Creative Cloud dla kampjutara.
+
+- **Spampujcie płahin.** Vaźmicie fajł `.ccx` z [apošniaha reliza](https://github.com/it-beard/multitrack-switcher/releases/latest) na GitHub.
+- **Dvojčy pstryknicie pa fajle.** Creative Cloud paprosić paćviardžeńnia i ŭstaluje panel.
+- **Adkryjcie panel.** U Premiere Pro vybierycie `Window > UXP Plugins > Multitrack Switcher`.
+
+Multitrack Switcher raspracoŭvajecca i praviarajecca na macOS. Jon napisany tak, kab pracavać i na Windows, ale tam jašče nie praviaraŭsia. Poŭnaja instrukcyja i parady na vypadak prablem — u [README na GitHub](https://github.com/it-beard/multitrack-switcher/blob/main/README.be-latn.md).
+
+## Častyja pytańni
+
+### Ci jość biaspłatnaja alternatyva AutoPod?
+
+Tak, dla šmatkamiernaha mantažu. Multitrack Switcher — biaspłatny płahin z adkrytym zychodnym kodam, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty ŭnutry Adobe Premiere Pro 27.0 abo naviejšaha.
+
+### Ci praŭda, što Multitrack Switcher biaspłatny?
+
+Tak. Multitrack Switcher raspaŭsiudžvajecca pad licenzijaj Apache-2.0, u jaho niama płatnaj viersii, ulikovaha zapisu i licenzijnaha kluča. Abmiežavańni — u jaho zadačach: jon robić tolki šmatkamierny mantaž, i jamu patrebny Premiere Pro 27.0 abo naviejšy.
+
+### U čym roźnica pamiž Multitrack Switcher i AutoPod?
+
+Multitrack Switcher biaspłatny, maje adkryty zychodny kod i robić adnu reč — aŭtamatyčny šmatkamierny mantaž, ź dzieviaćciu naładami i papiarednim prahladam mantažu. AutoPod — płatny płahin za $29 u miesiac, jaki pracuje taksama ŭ starejšych viersijach Premiere Pro i ŭ DaVinci Resolve i dadaje Social Clip Creator i Jump Cut Editor.
+
+### Kolki kaštuje AutoPod u paraŭnańni z Multitrack Switcher?
+
+AutoPod kaštuje $29 u miesiac, heta $348 za hod, abo $313,20 pry apłacie za hod — pavodle jaho staronki cen na 21 śniežnia 2026 hoda. Multitrack Switcher nie kaštuje ničoha.
+
+### Jak aŭtamatyčna pieraklučać kamiery ŭ Premiere Pro?
+
+Ustalujcie panel Multitrack Switcher, adkryjcie sinchranizavanuju šmatkamiernuju siekviencyju, adznačcie darožki mikrafonaŭ, naciśnicie Analizavać, a potym Zmantavać. Panel pieraklučaje mantaž na kamieru taho, chto havoryć.
+
+### Kolki času zajmaje aŭtamatyčny mantaž dvuchhadzinnaha šmatkamiernaha padkasta?
+
+Z Multitrack Switcher — kala paŭtary chviliny. Vypusk na 2 hadziny 25 chvilin ź dźviuma kamierami i dvuma mikrafonami byŭ praanalizavany za 90 siekund i zmantavany prykładna za 1 siekundu na MacBook Pro z M3 Max.
+
+### Ź jakimi viersijami Premiere Pro pracuje Multitrack Switcher?
+
+Multitrack Switcher pracuje z Premiere Pro 27.0 (2027) i naviejšymi. Kab rezać niepasredna darožki kamier, patrebny Premiere Pro 27.1 abo naviejšy; mantaž šmatkamiernaha klipa i rasstanoŭka markieraŭ pracujuć i ŭ viersii 27.0.
+
+### Ci pracuje Multitrack Switcher z DaVinci Resolve, Final Cut Pro abo CapCut?
+
+Nie. Multitrack Switcher pracuje tolki z Adobe Premiere Pro.
+
+### Ci pracuje Multitrack Switcher na Windows?
+
+Multitrack Switcher napisany dla macOS i Windows, ale pakul praviaraŭsia tolki na macOS.
+
+### Kolki kamier i ŭdzielnikaŭ padtrymlivaje Multitrack Switcher?
+
+U Multitrack Switcher niama žorstkaha abmiežavańnia. Kožnaja darožka mikrafona moža być udzielnikam, a kožnaja videadarožka — kamieraj. Niekalki kamier mohuć zdymać adnaho ŭdzielnika, a kožnaja kamiera — heta abo płan adnaho ŭdzielnika, abo ahulny płan usich.
+
+### Ci patrebny asobny mikrafon kožnamu čałavieku?
+
+Tak. Multitrack Switcher prymaje rašeńni, paraŭnoŭvajučy mikrafony, tamu ludziej, jakija havorać u adzin mikrafon, abo adnu źviedzienuju darožku jon adroźnić nie moža. Kali mikrafony čujuć hałasy adzin adnaho, heta nie pieraškoda.
+
+### Ci pracuje Multitrack Switcher z dystancyjnymi zapisami?
+
+Tak, kali kožny ŭdzielnik — heta asobnaja videa- i aŭdyjadarožka ŭ vašaj siekviencyi. Multitrack Switcher patrabuje pa adnoj darožcy mikrafona na čałavieka.
+
+### Ci vykarystoŭvaje Multitrack Switcher ŠI abo vobłačny servis?
+
+Nie. Multitrack Switcher vymiaraje hučnaść kožnaha mikrafona i ŭžyvaje mantažnyja praviły — usio na vašym kampjutary. Jon pracuje bieź internetu i kožny raz daje adnolkavy mantaž.
+
+### Ci zahružajecca moj huk kudyści?
+
+Nie. Premiere Pro renderyć kožny mikrafon u časovy fajł na vašym dysku, Multitrack Switcher vymiaraje jaho i vydalaje. Adziny sietkavy zapyt — pravierka novaj viersii na GitHub.
+
+### Ci źmianiaje Multitrack Switcher maju zychodnuju siekviencyju?
+
+Nie. Multitrack Switcher robić mantaž u novaj siekviencyi, kali tolki vy nie zdymiecie adznaku Pracavać z kopijaj siekviencyi pry narezcy darožak kamier. Markiery dadajucca ŭ adkrytuju siekviencyju, i adna admiena (Undo) ich prybiraje.
+
+### Jak abnavić abo vydalić Multitrack Switcher?
+
+Pry zapusku Multitrack Switcher praviaraje na GitHub, ci jość novaja viersija, i prapanuje jaje ŭstalavać. Kab vydalić jaho, adkryjcie prahramu Creative Cloud dla kampjutara, pierajdzicie ŭ Plugins > Manage plugins i vydalicie jaho tam.
+
+Multitrack Switcher — prajekt z adkrytym zychodnym kodam pad [licenzijaj Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Zychodny kod](https://github.com/it-beard/multitrack-switcher) · [Relizy](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
+
+Hetaja staronka apisvaje viersiju 2.2.0 i apošni raz abnaŭlałasia 21 śniežnia 2026 hoda.
+
+Adobe i Premiere Pro — tavarnyja znaki Adobe Inc. AutoPod — tavarny znak jaho ŭładalnika. Hety prajekt nie źviazany ni z adnym ź ich, nie finansujecca i nie ŭchvaleny imi.
