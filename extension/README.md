@@ -89,6 +89,20 @@ npm run site:sync -- --check  # says whether anything is out of date, changes no
 
 Still by hand, in `index.html`, `llms.txt` and `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
 
+### Telling search engines about a change
+
+Bing, Yandex and the other engines behind [IndexNow](https://www.indexnow.org/) can be told that the page changed, so they read it again sooner. Google does not take part; it finds changes through `sitemap.xml`, which is submitted once in Google Search Console.
+
+`docs/2d2c730e2f1b648d25f1de7affa39038.txt` is the IndexNow key. It is meant to be public: it proves that whoever sends the request can also put files on the site. After a change is live, send:
+
+```sh
+curl -sS -o /dev/null -w '%{http_code}\n' https://api.indexnow.org/indexnow \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  -d '{"host":"it-beard.github.io","key":"2d2c730e2f1b648d25f1de7affa39038","keyLocation":"https://it-beard.github.io/multitrack-switcher/2d2c730e2f1b648d25f1de7affa39038.txt","urlList":["https://it-beard.github.io/multitrack-switcher/"]}'
+```
+
+`200` or `202` means it was accepted. Send it only when the page really changed.
+
 ## Pictures in the main README and on the website
 
 ```sh
