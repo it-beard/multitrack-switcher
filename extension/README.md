@@ -68,6 +68,8 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 
 `npm run release -- --dry-run` shows what would be published. The repository that is checked for updates is set in `src/config.ts`.
 
+The version is also written in two places that people read: the "At a glance" table of the main README, by hand, and the website, with `npm run site:sync`. Both carry the release date too. The tests fail until the version matches, so `npm run release` will not publish with an old one.
+
 ## Website
 
 [it-beard.github.io/multitrack-switcher](https://it-beard.github.io/multitrack-switcher/) is served by GitHub Pages from the `../docs/` folder of `main`. Pushing to `main` publishes it.
