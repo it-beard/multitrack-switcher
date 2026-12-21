@@ -24,6 +24,13 @@
   p.sub b { color: #f2f3f5; font-weight: 600; }
   .card { position: absolute; left: 628px; top: 80px; width: 588px; height: 360px; border-radius: 14px; background: #1f2229; border: 1px solid #2f3440; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
   svg { position: absolute; left: 0; top: 0; }
+  /* The 2:1 card that link previews show (GitHub: Settings > Social preview). */
+  .foot { display: none; position: absolute; left: 64px; bottom: 46px; font-size: 17px; letter-spacing: 0.01em; color: #8b93a3; }
+  .foot b { color: #c9ced8; font-weight: 600; }
+  html.social body { height: 640px; }
+  html.social .card { top: 140px; }
+  html.social .left { bottom: 40px; }
+  html.social .foot { display: block; }
   .t-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; fill: #8b93a3; }
   .t-note { font-size: 12.5px; fill: #aab1bf; }
   .t-shot { font-size: 11.5px; font-weight: 700; fill: #10131a; }
@@ -37,8 +44,10 @@
     <h1>Multitrack<br />Switcher</h1>
     <p class="sub">Automatic multicam editing for podcasts. It <b>listens to every microphone</b> and <b>cuts to whoever is talking</b>.</p>
   </div>
+  <div class="foot"><b>A free alternative to AutoPod</b> · github.com/it-beard/multitrack-switcher</div>
   <div class="card"><svg id="art" width="588" height="360" viewBox="0 0 588 360"></svg></div>
 <script>
+  if (location.search.includes("social")) document.documentElement.classList.add("social");
   const NS = "http://www.w3.org/2000/svg";
   const art = document.getElementById("art");
   const el = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; art.appendChild(n); return n; };

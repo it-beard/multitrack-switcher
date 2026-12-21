@@ -74,6 +74,8 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 npm run readme:images    # needs Google Chrome and ffmpeg
 ```
 
-This writes `../docs/images/hero.png`, `panel-settings.png` and `panel-demo.gif`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
+This writes `../docs/images/hero.png`, `social-preview.png`, `panel-settings.png` and `panel-demo.gif`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
 
 `../docs/images/premiere-timeline.png` is a screenshot from Premiere and is not generated.
+
+`social-preview.png` is the picture that link previews show. GitHub has no API for it: upload it by hand under **Settings > General > Social preview** of the repository whenever it changes.

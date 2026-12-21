@@ -1,8 +1,8 @@
-<h1 align="center">Multitrack Switcher</h1>
+<h1 align="center">Multitrack Switcher<br><sub>Free, open-source AutoPod alternative for Adobe Premiere Pro</sub></h1>
 
 <p align="center">
-  <b>Free, open-source automatic multicam editing for podcasts in Adobe Premiere Pro.</b><br>
-  An alternative to AutoPod that costs nothing, shows its source code, and lets you tune every decision.
+  <b>Automatic multicam editing for podcasts and interviews.</b><br>
+  It listens to every microphone and cuts to whoever is talking. No subscription, no licence key, and every decision is yours to tune.
 </p>
 
 <p align="center">
@@ -10,6 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/it-beard/multitrack-switcher" alt="Apache-2.0 license"></a>
   <img src="https://img.shields.io/badge/Premiere%20Pro-27.0%2B-9999ff" alt="Premiere Pro 27.0 or newer">
   <img src="https://img.shields.io/badge/price-free-brightgreen" alt="Free">
+  <a href="https://github.com/it-beard/multitrack-switcher/stargazers"><img src="https://img.shields.io/github/stars/it-beard/multitrack-switcher?style=flat&color=e3b341" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -18,7 +19,7 @@
 
 Multitrack Switcher is a panel inside Adobe Premiere Pro that edits multi-camera podcasts and interviews for you. It listens to every speaker's microphone, works out who is talking when, and cuts the cameras to match: the speaker's camera while they talk, the wide shot when people talk over each other, and a short cutaway to the listener when a monologue runs long.
 
-**[Download the latest version](https://github.com/it-beard/multitrack-switcher/releases/latest)** · [How it works](#how-it-works) · [Install](#install) · [Quick start](#quick-start) · [Settings](#settings) · [Compared with AutoPod](#multitrack-switcher-vs-autopod) · [FAQ](#faq)
+**[Download the latest version](https://github.com/it-beard/multitrack-switcher/releases/latest)** · [How it works](#how-it-works) · [What it is for](#what-it-is-for) · [Install](#install) · [Quick start](#quick-start) · [Settings](#settings) · [Compared with AutoPod](#multitrack-switcher-vs-autopod) · [FAQ](#faq)
 
 ## Why use it
 
@@ -52,6 +53,16 @@ Not sure yet? **Markers only** drops a marker on every planned cut instead, so y
   <img src="docs/images/premiere-timeline.png" width="880" alt="Premiere Pro timeline of a podcast episode after Multitrack Switcher cut it: two camera tracks razored at every change of speaker, the camera that is off screen disabled">
 </p>
 <p align="center"><sub>A real 2 h 25 min episode in Premiere Pro right after <b>Cut it</b>: both camera tracks are razored at every change of shot, and the camera that is off screen is disabled.</sub></p>
+
+## What it is for
+
+- **Video podcasts** with a camera on each host and guest, with or without a wide shot.
+- **Interviews** and conversations shot on two or three cameras.
+- **Round tables and panel discussions** with several speakers, each on a microphone of their own.
+- **Remote recordings** where every participant arrives as a separate video and audio track.
+- **Long episodes.** Two and a half hours are analysed in a minute and a half.
+
+It takes over the slowest part of a multi-camera edit, switching angles by hand, and leaves the decisions to you. You choose the pace, check the plan before anything is cut, and can still change any single cut afterwards, as in any other sequence.
 
 ## Install
 
@@ -174,6 +185,9 @@ Almost all of the waiting is Premiere rendering audio. That is why the panel ask
 **Is there a free alternative to AutoPod?**
 Yes, for the multi-camera edit: that is what this project is. It is free, open source, and runs as a panel inside Premiere Pro 27.0 or newer.
 
+**How do I switch cameras automatically in Premiere Pro?**
+Install the panel, open your synced multi-camera sequence, tick the microphone tracks, press **Analyze** and then **Cut it**. The panel cuts to the camera of whoever is speaking; the [quick start](#quick-start) has the details.
+
 **Is it really free? What is the catch?**
 It is free and licensed under Apache-2.0. There is no paid tier, no account and no licence key. The catch is its scope: it does the multicam edit only, and it needs a recent Premiere Pro.
 
@@ -204,6 +218,9 @@ No. The cut is made in a new sequence, unless you untick **Work on a copy of the
 **Does my audio leave my computer?**
 No. Premiere renders each microphone to a temporary file on your disk, the panel measures it and deletes it. The only network request is the check for a new version on GitHub.
 
+**Does it use AI or a cloud service?**
+No. It measures how loud each microphone is and applies editing rules, all on your own computer. That is why it is fast, works offline, and gives the same cut every time.
+
 **Does it need to be online?**
 No. Without a connection only the update check is skipped.
 
@@ -228,6 +245,10 @@ To remove the panel, open the Creative Cloud desktop app, go to **Plugins > Mana
 The panel is written in TypeScript and lives in [`extension/`](extension/). Building, testing and releasing are described in [extension/README.md](extension/README.md). Bug reports and pull requests are welcome.
 
 The first version of this project, a stand-alone .NET app that works on project files, is still in the repository: see [docs/legacy-desktop-app.md](docs/legacy-desktop-app.md).
+
+## Help others find it
+
+If Multitrack Switcher saved you an evening of switching angles by hand, [give the repository a star](https://github.com/it-beard/multitrack-switcher/stargazers): that is how other editors come across it. Ideas and problems are welcome in the [issues](https://github.com/it-beard/multitrack-switcher/issues).
 
 ## License
 

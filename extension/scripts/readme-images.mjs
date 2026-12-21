@@ -47,6 +47,11 @@ try {
   capture("hero.html", "", 1280, 520, join(out, "hero.png"));
   console.log("hero.png");
 
+  // The card for link previews, at the size GitHub asks for. It is uploaded by hand under Settings > Social preview.
+  capture("hero.html", "social", 1280, 640, join(work, "social.png"));
+  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(work, "social.png"), "-vf", "scale=1280:640:flags=lanczos", join(out, "social-preview.png")]);
+  console.log("social-preview.png");
+
   // The fine tuning, opened.
   capture("panel.html", "stage=setup&tuning&scroll=style", PANEL_WIDTH, 494, join(out, "panel-settings.png"));
   console.log("panel-settings.png");
