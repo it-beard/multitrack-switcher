@@ -159,10 +159,13 @@ const ppro = {
 };
 
 const entry = (path: string) => ({ nativePath: `/demo/${path}`, name: path, isFile: false, isFolder: true });
+// Set by scripts/readme-images.mjs from package.json, so the pictures carry the version they were made for.
+declare const __PLUGIN_VERSION__: string;
+
 const uxp = {
   storage: { localFileSystem: { getTemporaryFolder: async () => entry("temp"), getDataFolder: async () => entry("data"), getPluginFolder: async () => entry("plugin"), getFileForOpening: async () => null } },
   shell: { openPath: async () => "", openExternal: async () => "" },
-  versions: { plugin: "2.0.0", uxp: "uxp-9.4.0" },
+  versions: { plugin: __PLUGIN_VERSION__, uxp: "uxp-9.4.0" },
   host: { name: "premierepro", version: "27.0.1", uiLocale: "en_US" },
   entrypoints: { setup: () => undefined },
 };

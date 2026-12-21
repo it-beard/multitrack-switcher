@@ -37,7 +37,8 @@ try {
   execFileSync(process.execPath, [join(root, "scripts", "build.mjs")], { stdio: "inherit" });
   for (const name of ["index.js", "styles.css"]) copyFileSync(join(root, "dist", name), join(work, name));
   for (const name of ["demo.css", "hero.html"]) copyFileSync(join(root, "scripts", "readme", name), join(work, name));
-  await build({ entryPoints: [join(root, "scripts", "readme", "host.ts")], outfile: join(work, "host.js"), bundle: true, format: "iife", platform: "browser", target: "es2022", logLevel: "silent" });
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  await build({ entryPoints: [join(root, "scripts", "readme", "host.ts")], outfile: join(work, "host.js"), bundle: true, format: "iife", platform: "browser", target: "es2022", logLevel: "silent", define: { __PLUGIN_VERSION__: JSON.stringify(version) } });
   const markup = readFileSync(join(root, "plugin", "index.html"), "utf8")
     .replace('<link rel="stylesheet" href="./styles.css" />', '<link rel="stylesheet" href="./styles.css" />\n    <link rel="stylesheet" href="./demo.css" />')
     .replace('<script defer src="./index.js"></script>', '<script defer src="./host.js"></script>\n    <script defer src="./index.js"></script>');

@@ -27,7 +27,7 @@ Multitrack Switcher runs as a panel inside Premiere Pro 27.0 or newer, on your o
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](LICENSE), open source |
-| Current version | 2.0.0, released 20 December 2026 |
+| Current version | 2.0.1, released 21 December 2026 |
 | Works with | Adobe Premiere Pro 27.0 (2027) or newer |
 | Platforms | macOS (tested), Windows (not yet tested) |
 | Kind of plugin | [UXP](https://developer.adobe.com/premiere-pro/uxp/) panel, under **Window > UXP Plugins** |
