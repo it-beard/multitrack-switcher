@@ -11,6 +11,7 @@ import type { AudioTrack, Sequence } from "@adobe/premierepro";
 
 import type { Envelope } from "../core/types.ts";
 import { wavEnvelope } from "../core/wav.ts";
+import { msg } from "../i18n/index.ts";
 import { errorText, isWindows, joinPath, ppro, sleep, uxp } from "./env.ts";
 import { fileSize, openSource, pluginFolder, removeFile, tempFolder } from "./files.ts";
 
@@ -71,14 +72,14 @@ async function exportAudio(sequence: Sequence, output: string, hooks: MeasureHoo
       const accepted = await encoder.exportSequence(sequence, ppro.Constants.ExportType.IMMEDIATELY, output, preset, true);
       // The call may return before the file is complete, so watch the file.
       if (await waitForFile(output, hooks, accepted ? 20000 : 3000)) return;
-      failures.push(`${preset}: no file was written`);
+      failures.push(msg.presetWroteNothing(preset));
     } catch (error) {
       if (error instanceof CancelledError) throw error;
       failures.push(`${preset}: ${errorText(error)}`);
     }
-    hooks.note?.(`Export preset skipped. ${failures[failures.length - 1]}`);
+    hooks.note?.(msg.presetSkipped(failures[failures.length - 1]));
   }
-  throw new Error(`Premiere could not export the audio of "${sequence.name}".\n${failures.join("\n") || "No export preset was found."}`);
+  throw new Error(msg.exportFailed(sequence.name, failures.join("\n") || msg.noExportPreset));
 }
 
 /**
@@ -94,11 +95,11 @@ export async function measureAudioTrack(sequence: Sequence, trackIndex: number, 
 
   const output = joinPath(await tempFolder(), `mts-${Date.now().toString(36)}-a${trackIndex + 1}.wav`);
   try {
-    hooks.status(`Rendering ${label}…`);
+    hooks.status(msg.rendering(label));
     for (let i = 0; i < count; i++) await tracks[i].setMute(i !== trackIndex);
     await exportAudio(sequence, output, hooks);
 
-    hooks.status(`Listening to ${label}…`);
+    hooks.status(msg.listening(label));
     const source = await openSource(output);
     try {
       const { hopSec, db } = await wavEnvelope(source, { onProgress: hooks.progress, isCancelled: hooks.cancelled });

@@ -62,31 +62,37 @@ try {
   capture("hero.html", "art&lang=be", 588, 360, join(out, "cut-diagram.be.png"));
   console.log("hero.be.png, cut-diagram.be.png");
 
-  // The fine tuning, opened.
-  capture("panel.html", "stage=setup&tuning&scroll=style", PANEL_WIDTH, 494, join(out, "panel-settings.png"));
-  console.log("panel-settings.png");
+  // The panel in each of its languages: English for README.md, Belarusian for README.be.md and docs/be.
+  // The last value is the height of a frame of the animation: enough for the plan and the line under "Cut it" in that language.
+  for (const [lang, suffix, frameHeight] of [["", "", 930], ["lang=be", ".be", 980]]) {
+    const state = (query) => [query, lang].filter(Boolean).join("&");
 
-  // From an open sequence to a plan, then three other styles: [state, seconds on screen].
-  const frames = [
-    ["stage=setup", 1.8],
-    ["hang=1", 1.0],
-    ["hang=2", 1.0],
-    ["", 2.8],
-    ["pace=lively", 2.4],
-    ["pace=calm", 2.4],
-    ["pace=calm&cutaways=off", 2.4],
-  ];
-  const list = [];
-  frames.forEach(([query, seconds], i) => {
-    const file = join(work, `frame-${i}.png`);
-    capture("panel.html", `nolog${query ? `&${query}` : ""}`, PANEL_WIDTH, 930, file);
-    list.push(`file '${file}'`, `duration ${seconds}`);
-  });
-  list.push(`file '${join(work, `frame-${frames.length - 1}.png`)}'`);
-  writeFileSync(join(work, "frames.txt"), `${list.join("\n")}\n`);
-  const filter = "scale=iw*3/4:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none";
-  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(work, "frames.txt"), "-vf", filter, "-fps_mode", "vfr", "-loop", "0", join(out, "panel-demo.gif")]);
-  console.log("panel-demo.gif");
+    // The fine tuning, opened.
+    capture("panel.html", state("stage=setup&tuning&scroll=style"), PANEL_WIDTH, 494, join(out, `panel-settings${suffix}.png`));
+    console.log(`panel-settings${suffix}.png`);
+
+    // From an open sequence to a plan, then three other styles: [state, seconds on screen].
+    const frames = [
+      ["stage=setup", 1.8],
+      ["hang=1", 1.0],
+      ["hang=2", 1.0],
+      ["", 2.8],
+      ["pace=lively", 2.4],
+      ["pace=calm", 2.4],
+      ["pace=calm&cutaways=off", 2.4],
+    ];
+    const list = [];
+    frames.forEach(([query, seconds], i) => {
+      const file = join(work, `frame${suffix}-${i}.png`);
+      capture("panel.html", state(`nolog${query ? `&${query}` : ""}`), PANEL_WIDTH, frameHeight, file);
+      list.push(`file '${file}'`, `duration ${seconds}`);
+    });
+    list.push(`file '${join(work, `frame${suffix}-${frames.length - 1}.png`)}'`);
+    writeFileSync(join(work, "frames.txt"), `${list.join("\n")}\n`);
+    const filter = "scale=iw*3/4:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none";
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(work, "frames.txt"), "-vf", filter, "-fps_mode", "vfr", "-loop", "0", join(out, `panel-demo${suffix}.gif`)]);
+    console.log(`panel-demo${suffix}.gif`);
+  }
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

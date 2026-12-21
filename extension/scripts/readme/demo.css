@@ -34,4 +34,4 @@ input[type="checkbox"]:checked::after {
 }
 .item input[type="checkbox"] { margin: 0 8px 0 0; flex: 0 0 auto; }
 html { width: 430px; overflow: hidden; }
-html.nolog main > section:last-child { display: none; }
+html.nolog #log-section { display: none; }

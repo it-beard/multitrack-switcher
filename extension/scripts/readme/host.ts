@@ -9,6 +9,7 @@
  *   pace=, cutaways=     pick a style once the plan is there
  *   tuning               open "Fine tuning"
  *   nolog                leave the log section out
+ *   lang=be              show the panel in that language (English without it)
  *   scroll=<element id>  scroll that section to the top
  */
 import { encodeWav, mulberry32, synthMicrophones } from "../../test/synth.ts";
@@ -47,7 +48,11 @@ let microphones: Float32Array[] | null = null;
 const audio = () => (microphones ??= synthMicrophones({ durationSec: DURATION, sampleRate: RATE, bleedDb: 14, speakers: [{ talk: talk[0] }, { talk: talk[1], level: 0.2 }], seed: 7 }));
 
 const params = new URLSearchParams(location.search);
+
+// Every picture of a run is taken in the same browser profile: start each one from an empty storage,
+// so that neither a style nor a language is carried over from the picture before.
 localStorage.clear();
+if (params.get("lang")) localStorage.setItem("mts.language", JSON.stringify(params.get("lang")));
 
 /* An in-memory file system. */
 const files = new Map<string, Uint8Array>();

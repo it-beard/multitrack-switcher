@@ -1,6 +1,6 @@
 {
   "name": "multitrack-switcher-extension",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "description": "Premiere Pro UXP panel that cuts multi-camera podcasts and interviews by who is speaking",
   "license": "Apache-2.0",

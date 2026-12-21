@@ -3,6 +3,7 @@
 import type { Project, Sequence, TickTime, VideoClipTrackItem } from "@adobe/premierepro";
 
 import { TICKS_PER_SECOND } from "../core/types.ts";
+import { msg } from "../i18n/index.ts";
 import { ppro } from "./env.ts";
 
 export interface TrackSummary {
@@ -66,7 +67,7 @@ export async function summarize(sequence: Sequence): Promise<SequenceSummary> {
   }
   if (ticksPerFrame <= 0n) {
     const timebase = Number(await sequence.getTimebase());
-    if (!(timebase > 0)) throw new Error("Could not read the frame rate of the sequence.");
+    if (!(timebase > 0)) throw new Error(msg.noFrameRate);
     // Some builds report frames per second here instead of ticks per frame.
     ticksPerFrame = BigInt(Math.round(timebase < 1000 ? TICKS_PER_SECOND / timebase : timebase));
   }

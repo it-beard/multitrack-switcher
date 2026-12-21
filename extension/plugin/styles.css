@@ -230,6 +230,11 @@ h2 {
   height: 6px;
 }
 
+/* "57 % · 35 планаў" is wider than "57 % · 35 shots" and must stay on one line. */
+.lang-be .lane .unit {
+  width: 118px;
+}
+
 .lane .bar div {
   position: absolute;
   top: 0;

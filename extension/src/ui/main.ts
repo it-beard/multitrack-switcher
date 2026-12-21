@@ -13,6 +13,8 @@ import { errorText, fs, joinPath, splitPath, uxp } from "../host/env.ts";
 import { dataFolder } from "../host/files.ts";
 import { activeSequence, findNestedClips, summarize, timecode, type NestedClip, type SequenceSummary } from "../host/sequence.ts";
 import { checkForUpdate, currentVersion, installUpdate } from "../host/updater.ts";
+import { DEFAULT_LANGUAGE, language, msg, sanitizeLanguage, setLanguage } from "../i18n/index.ts";
+import { choices, labels, titles } from "./labels.ts";
 import { cameraDefs, cameraId, defaultMapping, drawable, mappingProblem, micId, micRole, sanitizeMapping, setMic, sliceEnvelope, type Mapping } from "./layout.ts";
 import { DEFAULT_SETTINGS, matchingPace, sanitizeSettings, toDetection, toDirector, withPace, type Pace, type Settings } from "./settings.ts";
 
@@ -34,6 +36,8 @@ interface Source {
 const COLORS = ["#4c9aff", "#f5a623", "#7ed321", "#bd10e0", "#50e3c2", "#ff6b6b", "#f8e71c", "#9b9b9b"];
 const SETTINGS_KEY = "mts.settings.v1";
 const UPDATE_KEY = "mts.updateCheckedAt";
+/** Kept apart from the settings: "Reset to defaults" is about the cut, not about the language. */
+const LANGUAGE_KEY = "mts.language";
 
 let source: Source | null = null;
 let settings: Settings = DEFAULT_SETTINGS;
@@ -42,6 +46,10 @@ let activity: SpeakerActivity[] | null = null;
 let busy = false;
 let cancelRequested = false;
 let pendingUpdate: UpdateInfo | null = null;
+/** What the line under "Sequence" says while there is no sequence to show. */
+let emptyNote: "start" | "noSequence" | "noProject" = "start";
+/** The line under the buttons shows the "plan ready" sentence, which follows the plan and the language. */
+let statusIsPlan = false;
 const envelopes = new Map<string, Envelope>();
 const wavFiles = new Map<string, string>();
 const logLines: string[] = [];
@@ -92,6 +100,7 @@ function status(text: string, kind: "" | "error" | "warning" | "ok" = ""): void 
   const box = $("status");
   box.textContent = text;
   box.className = `status ${kind}`;
+  statusIsPlan = false;
   if (text) log(text);
 }
 
@@ -138,7 +147,7 @@ async function describeEnvironment(state: string, razor: boolean | null): Promis
   } catch (error) {
     presets = [`failed: ${errorText(error)}`];
   }
-  const facts = { plugin: currentVersion(), uxp: uxp.versions.uxp, host: uxp.host.name, hostVersion: uxp.host.version, state, razor, exportPresets: presets, checked: new Date().toISOString() };
+  const facts = { plugin: currentVersion(), uxp: uxp.versions.uxp, host: uxp.host.name, hostVersion: uxp.host.version, language: language(), state, razor, exportPresets: presets, checked: new Date().toISOString() };
   await saveDiagnostics("environment.json", JSON.stringify(facts, null, 2));
 }
 
@@ -151,7 +160,7 @@ async function run(work: () => Promise<void>): Promise<void> {
   try {
     await work();
   } catch (error) {
-    if (error instanceof CancelledError || /^Cancelled/.test(errorText(error))) status("Cancelled.", "warning");
+    if (error instanceof CancelledError || /^Cancelled/.test(errorText(error))) status(msg.cancelled, "warning");
     else status(errorText(error), "error");
   } finally {
     busy = false;
@@ -195,9 +204,10 @@ async function refresh(): Promise<void> {
   const active = await activeSequence();
   if (!active || !active.sequence) {
     source = null;
-    $("sequence-info").textContent = active ? "No sequence is open. Open one in the timeline and press Refresh." : "No project is open.";
+    emptyNote = active ? "noSequence" : "noProject";
+    renderEmptyNote();
     for (const id of ["mode-row", "clip-row", "mode-hint", "mapping", "style", "run", "preview"]) visible(id, false);
-    log(active ? "No sequence is open." : "No project is open.");
+    log(active ? msg.noSequenceLog : msg.noProject);
     void describeEnvironment(active ? "no sequence" : "no project", null);
     return;
   }
@@ -206,20 +216,25 @@ async function refresh(): Promise<void> {
   const canRazor = razorAvailable(active.sequence);
   const mode: Mode = nested.length > 0 ? "multicam" : "tracks";
   source = await chooseLayout({ project: active.project, main, nested, mode, clipIndex: 0, canRazor });
-  log(`Sequence "${main.name}": ${main.framesPerSecond.toFixed(3)} fps, ${main.video.length} video / ${main.audio.length} audio tracks, ${nested.length} nested clip(s).`);
+  log(msg.sequenceLog(main.name, main.framesPerSecond.toFixed(3), main.video.length, main.audio.length, nested.length));
   void describeEnvironment("sequence", canRazor);
   renderSource();
   replan();
+}
+
+/** The line under "Sequence" while no sequence is shown. */
+function renderEmptyNote(): void {
+  $("sequence-info").textContent = emptyNote === "start" ? msg.openSequence : emptyNote === "noSequence" ? msg.noSequence : msg.noProject;
 }
 
 function renderSource(): void {
   if (!source) return;
   const { main, nested, mode } = source;
   const length = timecode(Number(main.endTicks / main.ticksPerFrame), main.framesPerSecond);
-  $("sequence-info").textContent = `${main.name} · ${Number(main.framesPerSecond.toFixed(3))} fps · ${length}`;
+  $("sequence-info").textContent = msg.sequenceInfo(main.name, String(Number(main.framesPerSecond.toFixed(3))), length);
 
-  const modes: Array<[string, string]> = [["tracks", "The camera tracks of this sequence"]];
-  if (nested.length > 0) modes.unshift(["multicam", "A multi-camera clip"]);
+  const modes: Array<[string, string]> = [["tracks", msg.modeTracks]];
+  if (nested.length > 0) modes.unshift(["multicam", msg.modeMulticam]);
   fillSelect($<HTMLSelectElement>("mode"), modes, mode);
   visible("mode-row", true);
 
@@ -232,12 +247,11 @@ function renderSource(): void {
 
   const hint = $("mode-hint");
   if (mode === "multicam") {
-    hint.textContent =
-      "Switches the camera angle of the multi-camera clip, shot by shot. The result is a new sequence; this one stays as it is. A plain nested sequence needs Multi-Camera > Enable first (right-click the clip).";
+    hint.textContent = msg.hintMulticam;
   } else if (source.canRazor) {
-    hint.textContent = "Cuts the camera tracks of this sequence and switches off whatever is not on screen.";
+    hint.textContent = msg.hintTracks;
   } else {
-    hint.textContent = `Cutting camera tracks needs Premiere Pro 27.1 or newer (this is ${uxp.host.version}). In this version you can drop markers on every cut here, or put the cameras into a multi-camera clip and cut that.`;
+    hint.textContent = msg.hintNoRazor(String(uxp.host.version));
   }
   visible("mode-hint", true);
 
@@ -260,14 +274,14 @@ function renderMapping(): void {
     box.addEventListener("change", () => changeMapping(setMic(source!.mapping, track.index, box.checked)));
     const file = wavFiles.get(envelopeKey(layout, track.index));
     const name = element("span", "name", file ? `${track.label} · ${splitPath(file).base}` : track.label);
-    const wav = element("sp-action-button", "wav", file ? "Use track" : "Use WAV…");
+    const wav = element("sp-action-button", "wav", file ? msg.useTrack : msg.useWav);
     wav.setAttribute("quiet", "");
-    wav.setAttribute("title", "Measure a rendered WAV of this speaker instead of the track");
+    wav.setAttribute("title", msg.useWavTitle);
     wav.addEventListener("click", () => void pickWav(track.index));
     add(row, box, name, wav);
     microphones.appendChild(row);
   }
-  if (!microphones.firstChild) microphones.appendChild(element("div", "warning", "This sequence has no audio clips."));
+  if (!microphones.firstChild) microphones.appendChild(element("div", "warning", msg.noAudioClips));
 
   const cameras = $("cameras");
   cameras.innerHTML = "";
@@ -278,14 +292,14 @@ function renderMapping(): void {
       const swatch = element("div", "swatch");
       swatch.style.backgroundColor = COLORS[i % COLORS.length];
       const select = document.createElement("select");
-      const options: Array<[string, string]> = mapping.mics.map((mic) => [micRole(mic), `Speaker on ${layout.audio[mic]?.label ?? `A${mic + 1}`}`]);
-      options.push(["wide", "Wide shot (everyone)"], ["none", "Not a camera"]);
+      const options: Array<[string, string]> = mapping.mics.map((mic) => [micRole(mic), msg.speakerOn(layout.audio[mic]?.label ?? `A${mic + 1}`)]);
+      options.push(["wide", msg.wideShotEveryone], ["none", msg.notACamera]);
       fillSelect(select, options, mapping.roles[track.index] ?? "none");
       select.addEventListener("change", () => changeMapping({ ...source!.mapping, roles: { ...source!.mapping.roles, [track.index]: select.value } }));
       add(row, swatch, element("span", "name", track.label), select);
       cameras.appendChild(row);
     });
-  if (!cameras.firstChild) cameras.appendChild(element("div", "warning", "This sequence has no video clips."));
+  if (!cameras.firstChild) cameras.appendChild(element("div", "warning", msg.noVideoClips));
 }
 
 function changeMapping(mapping: Mapping): void {
@@ -367,13 +381,13 @@ function replan(): void {
   renderPlan();
 }
 
-const planReady = (ready: CutPlan) => `Plan ready: ${ready.stats.cuts} cuts. Adjust the style if you like, then press “Cut it”.`;
-
 function renderPlan(): void {
   visible("preview", plan !== null && source !== null);
   // The line under the buttons follows the plan when the style changes.
-  const line = $("status");
-  if ((line.textContent ?? "").startsWith("Plan ready:")) line.textContent = plan ? planReady(plan) : "";
+  if (statusIsPlan) {
+    $("status").textContent = plan ? msg.planReady(plan.stats.cuts) : "";
+    statusIsPlan = plan !== null;
+  }
   visible("remeasure", source !== null && source.mapping.mics.some((mic) => envelopes.has(envelopeKey(source!.layout, mic))));
   if (!plan || !source || !activity) return;
   const { layout, mapping } = source;
@@ -381,7 +395,7 @@ function renderPlan(): void {
   const seconds = total / plan.framesPerSecond;
 
   const { stats } = plan;
-  $("stats").textContent = `${stats.cuts} cuts · average shot ${stats.averageShotSec.toFixed(1)} s · longest ${stats.longestShotSec.toFixed(0)} s`;
+  $("stats").textContent = msg.stats(stats.cuts, stats.averageShotSec, stats.longestShotSec);
 
   const timeline = $("timeline");
   timeline.innerHTML = "";
@@ -404,7 +418,7 @@ function renderPlan(): void {
     const id = cameraId(track.index);
     if ((mapping.roles[track.index] ?? "none") === "none") return;
     const shots = plan!.shots.filter((s) => s.camera === id).map((s) => ({ start: s.startFrame, end: s.endFrame }));
-    lane(track.label, COLORS[i % COLORS.length], shots, total, false, `${Math.round((stats.share[id] ?? 0) * 100)} % · ${shots.length} shots`);
+    lane(track.label, COLORS[i % COLORS.length], shots, total, false, msg.cameraLane(Math.round((stats.share[id] ?? 0) * 100), shots.length));
   });
   const silent: string[] = [];
   for (const speaker of activity) {
@@ -412,14 +426,12 @@ function renderPlan(): void {
     const label = layout.audio[index]?.label ?? speaker.id;
     const share = seconds > 0 ? speaker.talkSec / seconds : 0;
     if (speaker.talkSec < 1) silent.push(label);
-    lane(label, "#9a9a9a", drawable(speaker.phrases, seconds), seconds, true, `speaks ${Math.round(share * 100)} %`);
+    lane(label, "#9a9a9a", drawable(speaker.phrases, seconds), seconds, true, msg.speakerLane(Math.round(share * 100)));
   }
 
   const speakers = $("speakers");
   speakers.className = silent.length ? "warning" : "muted";
-  speakers.textContent = silent.length
-    ? `No speech found on ${silent.join(", ")}. Check that the right tracks are ticked, or raise the speech sensitivity under Fine tuning.`
-    : "";
+  speakers.textContent = silent.length ? msg.noSpeech(silent.join(", ")) : "";
   updateApplyControls();
 }
 
@@ -430,11 +442,7 @@ function updateApplyControls(): void {
   visible("output-tracks", !multicam && source.canRazor);
   const canCut = multicam || source.canRazor;
   enable("apply", canCut && !busy);
-  $("apply-hint").textContent = multicam
-    ? "The project is saved first. The cut is built in a copy of the project file, so nothing in your sequence changes."
-    : source.canRazor
-      ? "One undo step for the cuts, one for switching the cameras."
-      : "“Cut it” is not available for camera tracks in this Premiere version; “Markers only” is.";
+  $("apply-hint").textContent = multicam ? msg.applyHintMulticam : source.canRazor ? msg.applyHintTracks : msg.applyHintNoRazor;
 }
 
 /* --------------------------------- actions --------------------------------- */
@@ -448,7 +456,7 @@ async function analyze(forceMeasure: boolean): Promise<void> {
     return;
   }
   const clip = currentClip();
-  if (clip && Math.abs(clip.speed - 1) > 1e-6) throw new Error("The multicam clip has a speed change. Remove it before cutting.");
+  if (clip && Math.abs(clip.speed - 1) > 1e-6) throw new Error(msg.speedChange);
 
   visible("cancel", true);
   const mics = src.mapping.mics;
@@ -457,19 +465,22 @@ async function analyze(forceMeasure: boolean): Promise<void> {
     if (envelopes.has(key) && !forceMeasure) continue;
     const label = src.layout.audio[mics[i]]?.label ?? `A${mics[i] + 1}`;
     const hooks: MeasureHooks = {
-      status: (text) => status(`${text} (${i + 1} of ${mics.length})`),
+      status: (text) => status(msg.stepOf(text, i + 1, mics.length)),
       progress: (fraction) => progress((i + fraction) / mics.length),
       cancelled: () => cancelRequested,
       note: log,
     };
     progress(i / mics.length);
     const file = wavFiles.get(key);
-    if (file) hooks.status(`Listening to ${splitPath(file).base}…`);
+    if (file) hooks.status(msg.listening(splitPath(file).base));
     envelopes.set(key, file ? await measureWavFile(file, hooks) : await measureAudioTrack(src.layout.sequence, mics[i], label, hooks));
   }
   activity = null;
   replan();
-  if (plan) status(planReady(plan), "ok");
+  if (plan) {
+    status(msg.planReady(plan.stats.cuts), "ok");
+    statusIsPlan = true;
+  }
 }
 
 async function cut(): Promise<void> {
@@ -481,13 +492,13 @@ async function cut(): Promise<void> {
     const angleOf = new Map(cameraDefs(src.mapping).map((camera) => [camera.id, Number(camera.id.slice(1))]));
     const result = await applyMulticam({ project: src.project, summary: src.main, clip, shots: plan.shots, angleOf, output: settings.multicamOutput }, log);
     if (result.note) log(result.note);
-    if (result.sequenceName) status(`Done: ${result.pieces} shots in the new sequence “${result.sequenceName}”.`, "ok");
-    else status(`Done: ${result.pieces} shots. Open this project to see the cut: ${result.projectFile}`, result.note ? "warning" : "ok");
+    if (result.sequenceName) status(msg.doneMulticam(result.pieces, result.sequenceName), "ok");
+    else status(msg.doneMulticamFile(result.pieces, result.projectFile ?? ""), result.note ? "warning" : "ok");
     return;
   }
   const trackOf = new Map(cameraDefs(src.mapping).map((camera) => [camera.id, Number(camera.id.slice(1))]));
   const result = await applyTracks({ project: src.project, summary: src.main, shots: plan.shots, trackOf, offScreen: settings.offScreen, duplicate: settings.duplicate }, log);
-  status(`Done: ${result.cuts} cuts, ${result.switched} clips switched in “${result.sequenceName}”.`, "ok");
+  status(msg.doneTracks(result.cuts, result.switched, result.sequenceName), "ok");
 }
 
 async function markers(): Promise<void> {
@@ -495,31 +506,57 @@ async function markers(): Promise<void> {
   const src = source;
   const labels = new Map(cameraDefs(src.mapping).map((camera) => [camera.id, src.layout.video[Number(camera.id.slice(1))]?.label ?? camera.id]));
   const count = await applyMarkers({ project: src.project, summary: src.main, shots: plan.shots, offsetTicks: currentClip()?.start ?? 0n, cameraLabel: labels });
-  status(`Added ${count} markers to “${src.main.name}”. One undo removes them.`, "ok");
+  status(msg.markersAdded(count, src.main.name), "ok");
 }
 
 /* --------------------------------- updates --------------------------------- */
 
+function renderUpdate(): void {
+  if (pendingUpdate) $("update-text").textContent = msg.updateBanner(pendingUpdate.version, currentVersion());
+}
+
 async function lookForUpdate(manual: boolean): Promise<void> {
   try {
-    if (manual) status("Looking for a new version…");
+    if (manual) status(msg.lookingForUpdate);
     store(UPDATE_KEY, Date.now());
     pendingUpdate = await checkForUpdate();
     if (pendingUpdate) {
-      $("update-text").textContent = `Version ${pendingUpdate.version} is available (you have ${currentVersion()}).`;
+      renderUpdate();
       visible("update-banner", true);
-      if (manual) status(`Version ${pendingUpdate.version} is available.`, "ok");
-      else log(`Version ${pendingUpdate.version} is available.`);
+      if (manual) status(msg.updateAvailable(pendingUpdate.version), "ok");
+      else log(msg.updateAvailable(pendingUpdate.version));
     } else if (manual) {
-      status(`You have the newest version (${currentVersion()}).`, "ok");
+      status(msg.newestVersion(currentVersion()), "ok");
     } else {
-      log("Update check: this is the newest version.");
+      log(msg.newestVersionLog);
     }
   } catch (error) {
-    if (manual) status(`Could not check for updates: ${errorText(error)}`, "warning");
-    else log(`Update check failed: ${errorText(error)}`);
+    if (manual) status(msg.couldNotCheck(errorText(error)), "warning");
+    else log(msg.updateCheckFailed(errorText(error)));
   }
   void saveDiagnostics("last-session.log", logLines.join("\n"));
+}
+
+/* -------------------------------- the language -------------------------------- */
+
+function renderAdvancedToggle(): void {
+  const open = !$("advanced").classList.contains("hidden");
+  $("advanced-toggle").textContent = `${open ? "▾" : "▸"} ${msg.fineTuning}`;
+}
+
+/** Writes every word of the panel again, in the language in use. The log keeps what it has: it is a record. */
+function renderLanguage(): void {
+  // Lets the style sheet give a language with longer words the room it needs.
+  $("content").className = `lang-${language()}`;
+  for (const [id, text] of Object.entries(labels(msg))) $(id).textContent = text;
+  for (const [id, text] of Object.entries(titles(msg))) $(id).setAttribute("title", text);
+  // Filled the way the lists of clips and cameras are: that is known to redraw inside Premiere.
+  for (const [id, options] of Object.entries(choices(msg))) fillSelect($<HTMLSelectElement>(id), options, String(settings[id as keyof Settings]));
+  renderAdvancedToggle();
+  renderUpdate();
+  if (source) renderSource();
+  else renderEmptyNote();
+  renderPlan();
 }
 
 /* ---------------------------------- start ---------------------------------- */
@@ -527,6 +564,10 @@ async function lookForUpdate(manual: boolean): Promise<void> {
 function init(): void {
   settings = sanitizeSettings(stored(SETTINGS_KEY));
   renderSettings();
+  setLanguage(sanitizeLanguage(stored(LANGUAGE_KEY)));
+  $<HTMLSelectElement>("language").value = language();
+  // The page is written in English, so the default needs nothing done to it.
+  if (language() !== DEFAULT_LANGUAGE) renderLanguage();
   $("version").textContent = `v${currentVersion()}`;
 
   $("refresh").addEventListener("click", () => void run(refresh));
@@ -534,7 +575,7 @@ function init(): void {
   $("remeasure").addEventListener("click", () => void run(() => analyze(true)));
   $("cancel").addEventListener("click", () => {
     cancelRequested = true;
-    status("Cancelling…", "warning");
+    status(msg.cancelling, "warning");
   });
   $("apply").addEventListener("click", () => void run(cut));
   $("markers").addEventListener("click", () => void run(markers));
@@ -575,15 +616,23 @@ function init(): void {
     replan();
   });
   $("advanced-toggle").addEventListener("click", () => {
-    const open = $("advanced").classList.contains("hidden");
-    visible("advanced", open);
-    $("advanced-toggle").textContent = `${open ? "▾" : "▸"} Fine tuning`;
+    visible("advanced", $("advanced").classList.contains("hidden"));
+    renderAdvancedToggle();
   });
 
   $("copy-log").addEventListener("click", () => {
     const text = logLines.join("\n");
     const clipboard = navigator.clipboard as unknown as { setContent?: (data: Record<string, string>) => Promise<void>; writeText?: (text: string) => Promise<void> };
     void (clipboard.setContent ? clipboard.setContent({ "text/plain": text }) : clipboard.writeText?.(text));
+  });
+
+  $<HTMLSelectElement>("language").addEventListener("change", (event) => {
+    const next = sanitizeLanguage((event.target as HTMLSelectElement).value);
+    if (next === language()) return;
+    setLanguage(next);
+    store(LANGUAGE_KEY, next);
+    renderLanguage();
+    log(msg.languageChosen);
   });
 
   $("check-update").addEventListener("click", () => void lookForUpdate(true));
@@ -594,8 +643,8 @@ function init(): void {
   });
   $("update-notes").addEventListener("click", () => {
     if (!pendingUpdate) return;
-    log(`What is new in ${pendingUpdate.version}:\n${pendingUpdate.notes || "(no notes)"}`);
-    if (pendingUpdate.pageUrl) void uxp.shell.openExternal(pendingUpdate.pageUrl, "Open the release notes of Multitrack Switcher");
+    log(msg.releaseNotes(pendingUpdate.version, pendingUpdate.notes));
+    if (pendingUpdate.pageUrl) void uxp.shell.openExternal(pendingUpdate.pageUrl, msg.openReleaseNotes);
   });
 
   log(`Multitrack Switcher ${currentVersion()} · ${uxp.host.name} ${uxp.host.version} · ${uxp.versions.uxp}`);

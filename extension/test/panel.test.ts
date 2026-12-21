@@ -367,11 +367,12 @@ function panelCode(): Promise<string> {
   return bundle;
 }
 
-async function startPanel(options: HostOptions) {
+/** `remembered` is what an earlier session of the panel left in its storage. */
+async function startPanel(options: HostOptions, remembered: Record<string, string> = {}) {
   const dir = mkdtempSync(join(tmpdir(), "mts-panel-"));
   const host = fakeHost(dir, options);
   const document = documentFromMarkup(readFileSync(join(root, "plugin/index.html"), "utf8"));
-  const storage = new Map<string, string>();
+  const storage = new Map<string, string>(Object.entries(remembered));
   const localStorage = { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => void storage.set(key, value) };
   const copied: string[] = [];
   const navigator = { clipboard: { setContent: async (data: Record<string, string>) => void copied.push(data["text/plain"]) } };
@@ -401,7 +402,7 @@ async function startPanel(options: HostOptions) {
     await idle();
   };
   await idle();
-  return { ...host, dir, $, click, choose, idle, copied, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
+  return { ...host, dir, $, click, choose, idle, copied, storage, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
 const cutsOf = (text: string) => Number(/(\d+) cuts/.exec(text)?.[1] ?? Number.NaN);
@@ -581,6 +582,106 @@ test("updates: no banner when the published releases are not newer", async () =>
     assert.ok(panel.$("update-banner").hidden);
     await panel.click("check-update");
     assert.match(panel.$("status").textContent, /You have the newest version \(2\.0\.0\)/);
+  } finally {
+    panel.cleanup();
+  }
+});
+
+/* --------------------------------- languages --------------------------------- */
+
+const CYRILLIC = /[а-яёіўА-ЯЁІЎ]/;
+
+test("language: English until Belarusian is chosen, then every word of the panel changes at once", async () => {
+  const panel = await startPanel({ multicam: true, newerRelease: true });
+  try {
+    const { $, log } = panel;
+    assert.equal($("language").value, "en");
+    assert.equal(panel.storage.get("mts.language"), undefined, "nothing is stored until the user chooses");
+    await panel.click("analyze");
+    const cuts = cutsOf($("stats").textContent);
+    assert.match($("status").textContent, /Plan ready: \d+ cuts/);
+
+    await panel.choose("language", "be");
+    assert.equal(panel.storage.get("mts.language"), '"be"');
+
+    // The fixed labels, tooltips and dropdowns.
+    assert.equal($("analyze").textContent, "Аналізаваць");
+    assert.equal($("apply").textContent, "Змантаваць");
+    assert.equal($("markers").textContent, "Толькі маркеры");
+    assert.equal($("t-microphones").textContent, "Мікрафоны");
+    assert.equal($("u-overlapMinSec").textContent, "с (0 = ніколі)");
+    assert.equal($("advanced-toggle").textContent, "▸ Тонкія налады");
+    assert.ok($("check-update").hasAttribute("title"));
+    assert.deepEqual($("pace").children.map((option) => [option.value, option.textContent]), [["calm", "Спакойны"], ["balanced", "Ураўнаважаны"], ["lively", "Жвавы"], ["custom", "Свой"]]);
+    assert.equal($("pace").value, "balanced", "the dropdowns keep what was chosen");
+    assert.equal($("cutawaySource").value, "mixed");
+    assert.equal($("multicamOutput").value, "import");
+
+    // What depends on the sequence and on the plan is written again too.
+    assert.match($("sequence-info").textContent, /Podcast · 25 кадр\/с · 00:01:00:00/);
+    assert.deepEqual($("mode").children.map((option) => option.textContent), ["Шматкамерны кліп", "Дарожкі камер гэтай секвенцыі"]);
+    assert.equal($("mode").value, "multicam");
+    assert.match($("mode-hint").textContent, /Multi-Camera > Enable/);
+    assert.match($("cameras").children[0].children[2].children[0].textContent, /^Удзельнік на A1/);
+    assert.match($("stats").textContent, new RegExp(`^${cuts} склей`));
+    assert.match($("status").textContent, new RegExp(`^План гатовы: ${cuts} склей`), "the line under the buttons follows the language");
+    assert.match($("timeline").text, /гаворыць \d+ %/);
+    assert.match($("update-text").textContent, /Даступна версія 2\.1\.0 \(у вас 2\.0\.0\)/);
+    assert.match($("apply-hint").textContent, CYRILLIC);
+
+    // Nothing was measured again, and the plan is the same plan.
+    assert.deepEqual(log.exports, [0, 1]);
+
+    // The cut is reported, named in the undo history and noted in the markers in Belarusian.
+    await panel.click("apply");
+    assert.match($("status").textContent, /^Гатова: \d+ план\S* у новай секвенцыі «Podcast - multicam cut»\.$/);
+    await panel.click("markers");
+    const markers = log.transactions.at(-1)!;
+    assert.equal(markers.name, "Multitrack Switcher: маркеры склеек");
+    assert.match(String(markers.actions[0].comments), /^Multitrack Switcher · (гаворыць|гавораць разам|перабіўка|цішыня) · /);
+    assert.match($("status").textContent, new RegExp(`дададзена маркераў: ${cuts + 1}`));
+
+    // And back: English is exactly what it was.
+    await panel.choose("language", "en");
+    assert.equal(panel.storage.get("mts.language"), '"en"');
+    assert.equal($("analyze").textContent, "Analyze");
+    assert.equal($("advanced-toggle").textContent, "▸ Fine tuning");
+    assert.match($("sequence-info").textContent, /Podcast · 25 fps · 00:01:00:00/);
+    assert.equal(cutsOf($("stats").textContent), cuts);
+    assert.match($("update-text").textContent, /Version 2\.1\.0 is available \(you have 2\.0\.0\)/);
+  } finally {
+    panel.cleanup();
+  }
+});
+
+test("language: the choice is remembered, and the panel opens in it", async () => {
+  const panel = await startPanel({}, { "mts.language": '"be"' });
+  try {
+    const { $ } = panel;
+    assert.equal($("language").value, "be");
+    assert.equal($("analyze").textContent, "Аналізаваць");
+    assert.equal($("refresh").textContent, "Абнавіць");
+    assert.match($("sequence-info").textContent, /Cameras · 25 кадр\/с/);
+    assert.match($("mode-hint").textContent, /патрэбны Premiere Pro 27\.1 або навейшы \(у вас 27\.0\.1\)/);
+    await panel.click("analyze");
+    assert.match($("status").textContent, /^План гатовы: \d+ склей/);
+    // Resetting the style is about the cut: the language stays.
+    $("reset-settings").fire("click");
+    assert.equal(panel.storage.get("mts.language"), '"be"');
+    assert.equal($("analyze").textContent, "Аналізаваць");
+    await panel.click("check-update");
+    assert.match($("status").textContent, /У вас найноўшая версія \(2\.0\.0\)/);
+  } finally {
+    panel.cleanup();
+  }
+});
+
+test("language: something unknown in the storage falls back to English", async () => {
+  const panel = await startPanel({}, { "mts.language": '"xx"' });
+  try {
+    assert.equal(panel.$("language").value, "en");
+    assert.equal(panel.$("analyze").textContent, "");
+    assert.match(panel.$("sequence-info").textContent, /Cameras · 25 fps/);
   } finally {
     panel.cleanup();
   }

@@ -6,6 +6,7 @@
  */
 
 import type { CameraDef, Envelope } from "../core/types.ts";
+import { msg } from "../i18n/index.ts";
 
 export interface TrackLike {
   index: number;
@@ -83,11 +84,11 @@ export function cameraDefs(mapping: Mapping): CameraDef[] {
 /** A sentence about what is wrong with the mapping, or null when it can be used. */
 export function mappingProblem(mapping: Mapping): string | null {
   const cameras = cameraDefs(mapping);
-  if (mapping.mics.length === 0) return "Tick at least one microphone track.";
-  if (cameras.length < 2) return "At least two cameras are needed to have something to cut between.";
-  if (!cameras.some((c) => !c.wide)) return "Assign at least one camera to a speaker.";
+  if (mapping.mics.length === 0) return msg.needMicrophone;
+  if (cameras.length < 2) return msg.needTwoCameras;
+  if (!cameras.some((c) => !c.wide)) return msg.needSpeakerCamera;
   const unused = mapping.mics.filter((mic) => !cameras.some((c) => c.shows.includes(micId(mic))));
-  if (unused.length === mapping.mics.length) return "None of the microphones has a camera.";
+  if (unused.length === mapping.mics.length) return msg.noMicrophoneHasCamera;
   return null;
 }
 

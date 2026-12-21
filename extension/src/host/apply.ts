@@ -16,6 +16,7 @@ import { gunzipSync, gzipSync, strFromU8, strToU8 } from "fflate";
 import { cameraRanges, splitClip, type FrameRange } from "../core/plan.ts";
 import { rewriteMulticam, type MulticamCut } from "../core/prproj.ts";
 import type { FrameShot } from "../core/types.ts";
+import { msg } from "../i18n/index.ts";
 import { errorText, joinPath, ppro, splitPath } from "./env.ts";
 import { fileSize, readBytes, removeFile, tempFolder, writeBytes } from "./files.ts";
 import { tickTime, ticks, timecode, type NestedClip, type SequenceSummary } from "./sequence.ts";
@@ -44,7 +45,7 @@ export function transact(project: Project, undoName: string, build: () => Action
     }
   });
   if (failure) throw failure;
-  if (!committed) throw new Error(`Premiere rejected the edit "${undoName}".`);
+  if (!committed) throw new Error(msg.editRejected(undoName));
   return count;
 }
 
@@ -111,11 +112,11 @@ async function freePath(dir: string, stem: string, ext: string): Promise<string>
 
 export async function applyMulticam(job: MulticamJob, log: Log): Promise<MulticamResult> {
   const { project, summary, clip, shots } = job;
-  if (!project.path) throw new Error("Save the project first: the cut is made in a copy of the project file.");
+  if (!project.path) throw new Error(msg.saveProjectFirst);
 
   const cuts: MulticamCut[] = shots.map((shot) => {
     const angle = job.angleOf.get(shot.camera);
-    if (angle === undefined) throw new Error(`No camera angle for "${shot.camera}".`);
+    if (angle === undefined) throw new Error(msg.noAngle(shot.camera));
     return {
       start: clip.start + BigInt(shot.startFrame) * summary.ticksPerFrame,
       end: clip.start + BigInt(shot.endFrame) * summary.ticksPerFrame,
@@ -125,14 +126,14 @@ export async function applyMulticam(job: MulticamJob, log: Log): Promise<Multica
   // The last shot ends where the clip ends, even if that is not on the frame grid.
   cuts[cuts.length - 1].end = clip.end;
 
-  log("Saving the project…");
-  if (!(await project.save())) throw new Error("Premiere could not save the project.");
+  log(msg.savingProject);
+  if (!(await project.save())) throw new Error(msg.couldNotSave);
 
-  log("Reading the project file…");
+  log(msg.readingProject);
   const packed = await readBytes(project.path);
   const xml = strFromU8(gunzipSync(packed));
 
-  log(`Cutting the multicam clip into ${cuts.length} shots…`);
+  log(msg.cuttingMulticam(cuts.length));
   const rewritten = rewriteMulticam(xml, { start: clip.start, end: clip.end, sequenceId: summary.id, enableMulticam: job.enableMulticam }, cuts);
   const bytes = gzipSync(strToU8(rewritten.xml), { level: 6 });
 
@@ -145,26 +146,26 @@ export async function applyMulticam(job: MulticamJob, log: Log): Promise<Multica
 
   if (job.output === "file") {
     const projectFile = await save(dir);
-    log(`Wrote ${projectFile}`);
+    log(msg.wroteFile(projectFile));
     return { pieces: rewritten.pieces, projectFile };
   }
 
   const temporary = await save(await tempFolder());
   try {
-    log("Importing the cut sequence…");
+    log(msg.importingSequence);
     const snapshot = await sequenceSnapshot(project);
     const imported = await project.importSequences(temporary, [summary.sequence.guid]);
     const added = await snapshot.added();
-    if (!imported || added.length === 0) throw new Error("Premiere did not import the sequence.");
+    if (!imported || added.length === 0) throw new Error(msg.notImported);
 
     // The import also brings the nested sequences; ours carries the original name.
     const cut = added.find((s) => s.name === summary.name) ?? added[0];
     const name = `${summary.name} - multicam cut`;
     try {
       const item = await cut.getProjectItem();
-      transact(project, "Rename cut sequence", () => [item.createSetNameAction(name)]);
+      transact(project, msg.undo.renameSequence, () => [item.createSetNameAction(name)]);
     } catch (error) {
-      log(`Could not rename the new sequence: ${errorText(error)}`);
+      log(msg.couldNotRenameSequence(errorText(error)));
     }
     try {
       await project.openSequence(cut);
@@ -178,7 +179,7 @@ export async function applyMulticam(job: MulticamJob, log: Log): Promise<Multica
     return {
       pieces: rewritten.pieces,
       projectFile,
-      note: `Importing into the open project failed (${errorText(error)}). The cut was saved as a separate project instead.`,
+      note: msg.importFailedSavedAside(errorText(error)),
     };
   } finally {
     await removeFile(temporary);
@@ -224,14 +225,14 @@ export interface TracksResult {
 
 async function duplicateSequence(project: Project, sequence: Sequence, log: Log): Promise<Sequence> {
   const snapshot = await sequenceSnapshot(project);
-  transact(project, "Duplicate sequence", () => [sequence.createCloneAction()]);
+  transact(project, msg.undo.duplicateSequence, () => [sequence.createCloneAction()]);
   const copy = (await snapshot.added())[0];
-  if (!copy) throw new Error("Premiere did not duplicate the sequence.");
+  if (!copy) throw new Error(msg.notDuplicated);
   try {
     const item = await copy.getProjectItem();
-    transact(project, "Rename cut sequence", () => [item.createSetNameAction(`${sequence.name} - cut`)]);
+    transact(project, msg.undo.renameSequence, () => [item.createSetNameAction(`${sequence.name} - cut`)]);
   } catch (error) {
-    log(`Could not rename the duplicate: ${errorText(error)}`);
+    log(msg.couldNotRenameDuplicate(errorText(error)));
   }
   await project.openSequence(copy);
   return copy;
@@ -242,7 +243,7 @@ export async function applyTracks(job: TracksJob, log: Log): Promise<TracksResul
   const VIDEO = ppro.Constants.MediaType.VIDEO;
   const CLIP = ppro.Constants.TrackItemType.CLIP;
   if (!razorAvailable(summary.sequence)) {
-    throw new Error("Cutting camera tracks needs Premiere Pro 27.1 or newer. Use the multicam mode or markers in this version.");
+    throw new Error(msg.needRazor);
   }
 
   const sequence = job.duplicate ? await duplicateSequence(project, summary.sequence, log) : summary.sequence;
@@ -256,7 +257,7 @@ export async function applyTracks(job: TracksJob, log: Log): Promise<TracksResul
   for (const [camera, index] of job.trackOf) tracks.push({ index, ranges: onScreen.get(camera) ?? [] });
 
   // 1. Razor every camera track where it goes on or off screen inside a clip.
-  log("Cutting the camera tracks…");
+  log(msg.cuttingTracks);
   const cutPoints: Array<{ track: number; frame: number }> = [];
   for (const track of tracks) {
     const items = (await sequence.getVideoTrack(track.index)).getTrackItems(CLIP, false);
@@ -266,12 +267,12 @@ export async function applyTracks(job: TracksJob, log: Log): Promise<TracksResul
       for (const piece of splitClip(start, end, track.ranges).slice(1)) cutPoints.push({ track: track.index, frame: piece.start });
     }
   }
-  const cuts = transact(project, "Multitrack Switcher: cut cameras", () =>
+  const cuts = transact(project, msg.undo.cutCameras, () =>
     cutPoints.map((cut) => razor.createRazorTrackAction(VIDEO, cut.track, tickTime(toTicks(cut.frame)), false, VIDEO)),
   );
 
   // 2. Every piece is now entirely on or entirely off screen.
-  log("Switching cameras…");
+  log(msg.switchingCameras);
   const pieces: Array<{ item: VideoClipTrackItem; on: boolean; disabled: boolean }> = [];
   for (const track of tracks) {
     const items = (await sequence.getVideoTrack(track.index)).getTrackItems(CLIP, false);
@@ -295,16 +296,16 @@ export async function applyTracks(job: TracksJob, log: Log): Promise<TracksResul
       ppro.TrackItemSelection.createEmptySelection((selection) => {
         try {
           for (const piece of doomed) selection.addItem(piece.item, true);
-          transact(project, "Multitrack Switcher: remove unused angles", () => [editor.createRemoveItemsAction(selection, false, VIDEO)]);
+          transact(project, msg.undo.removeAngles, () => [editor.createRemoveItemsAction(selection, false, VIDEO)]);
           committed = true;
         } catch (error) {
           failure = error;
         }
       });
-      if (failure || !committed) throw failure ?? new Error("Premiere rejected removing the unused angles.");
+      if (failure || !committed) throw failure ?? new Error(msg.removalRejected);
     }
   } else {
-    switched = transact(project, "Multitrack Switcher: switch cameras", () =>
+    switched = transact(project, msg.undo.switchCameras, () =>
       pieces.filter((piece) => piece.disabled === piece.on).map((piece) => piece.item.createSetDisabledAction(!piece.on)),
     );
   }
@@ -329,12 +330,12 @@ export async function applyMarkers(job: MarkersJob): Promise<number> {
   const markers = await ppro.Markers.getMarkers(summary.sequence);
   const type = ppro.Marker.MARKER_TYPE_COMMENT;
   const zero = ppro.TickTime.TIME_ZERO;
-  return transact(project, "Multitrack Switcher: cut markers", () =>
+  return transact(project, msg.undo.markers, () =>
     shots.map((shot) => {
       const at = job.offsetTicks + BigInt(shot.startFrame) * summary.ticksPerFrame;
       const label = job.cameraLabel.get(shot.camera) ?? shot.camera;
       const length = timecode(shot.endFrame - shot.startFrame, summary.framesPerSecond);
-      return markers.createAddMarkerAction(label, type, tickTime(at), zero, `Multitrack Switcher · ${shot.reason} · ${length}`);
+      return markers.createAddMarkerAction(label, type, tickTime(at), zero, `Multitrack Switcher · ${msg.reasons[shot.reason]} · ${length}`);
     }),
   );
 }

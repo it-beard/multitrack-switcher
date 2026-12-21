@@ -11,6 +11,7 @@
  *    A as talking when A is clearly louder than B's bleed would explain.
  */
 
+import { msg } from "../i18n/index.ts";
 import type { DetectionSettings, Envelope, Interval, SpeakerActivity } from "./types.ts";
 
 const FLOOR_DB = -120;
@@ -173,7 +174,7 @@ export function detectActivity(inputs: ActivityInput[], settings: DetectionSetti
   const hopSec = inputs[0].envelope.hopSec;
   for (const input of inputs) {
     if (Math.abs(input.envelope.hopSec - hopSec) > 1e-9) {
-      throw new Error("All microphones must be measured with the same time resolution.");
+      throw new Error(msg.unequalResolution);
     }
   }
   const length = Math.max(...inputs.map((input) => input.envelope.db.length));

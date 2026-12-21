@@ -1,6 +1,7 @@
 /** File access inside Premiere. */
 
 import type { ByteSource } from "../core/wav.ts";
+import { msg } from "../i18n/index.ts";
 import { fs, uxp } from "./env.ts";
 
 export async function fileSize(path: string): Promise<number | null> {
@@ -31,7 +32,7 @@ export async function writeBytes(path: string, bytes: Uint8Array): Promise<void>
 /** Opens a file for reading piece by piece. Close it when done. */
 export async function openSource(path: string): Promise<ByteSource & { close(): Promise<void> }> {
   const size = await fileSize(path);
-  if (size === null) throw new Error(`Cannot read ${path}`);
+  if (size === null) throw new Error(msg.cannotRead(path));
   const fd = await fs.open(path, "r");
   return {
     size,

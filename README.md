@@ -29,12 +29,13 @@ Multitrack Switcher runs as a panel inside Premiere Pro 27.0 or newer, on your o
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](LICENSE), open source |
-| Current version | 2.0.1, released 21 December 2026 |
+| Current version | 2.1.0, released 21 December 2026 |
 | Works with | Adobe Premiere Pro 27.0 (2027) or newer |
 | Platforms | macOS (tested), Windows (not yet tested) |
 | Kind of plugin | [UXP](https://developer.adobe.com/premiere-pro/uxp/) panel, under **Window > UXP Plugins** |
 | Speed | 90 s to analyse a 2 h 25 min episode, about 1 s to cut it ([measured](#how-fast-is-multitrack-switcher)) |
 | Controls | 3 pace presets and 9 settings, with a preview of the cut |
+| Languages | English and Belarusian, switched inside the panel |
 | Internet | Only to check for updates; your audio stays on your computer |
 
 ## Why use Multitrack Switcher?
@@ -129,6 +130,7 @@ Good to know:
 
 - **Use WAV...** next to a microphone measures a WAV file you rendered yourself instead of the track. It must start where the sequence with the cameras starts.
 - For a multi-camera clip, the new sequence is brought in from a copy of the project file, so Premiere also adds a copy of the multi-camera source sequence next to it. With **Result > Separate project file**, or if the import fails, the cut is saved as `<project> - multicam cut.prproj` next to your project.
+- The panel speaks English and Belarusian. It opens in English; to switch, choose **Беларуская** in the **Language · Мова** field at the bottom of the panel. The choice is remembered.
 - Cutting camera tracks is the mode used on real episodes so far. Cutting a multi-camera clip is covered by automated tests on real project files but has seen less use in real sessions. If something goes wrong there, please [open an issue](https://github.com/it-beard/multitrack-switcher/issues).
 
 ## What can you adjust in Multitrack Switcher?

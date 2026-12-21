@@ -6,6 +6,8 @@
  * plugin package (a `.ccx` file) as an asset.
  */
 
+import { msg } from "../i18n/index.ts";
+
 export interface ReleaseAsset {
   name: string;
   browser_download_url: string;
@@ -41,7 +43,7 @@ export function parseVersion(text: string): [number, number, number] | null {
 export function compareVersions(a: string, b: string): number {
   const left = parseVersion(a);
   const right = parseVersion(b);
-  if (!left || !right) throw new Error(`Not a version: ${left ? b : a}`);
+  if (!left || !right) throw new Error(msg.notAVersion(left ? b : a));
   for (let i = 0; i < 3; i++) {
     if (left[i] !== right[i]) return left[i] < right[i] ? -1 : 1;
   }

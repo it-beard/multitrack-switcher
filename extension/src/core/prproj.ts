@@ -19,6 +19,8 @@
  * as Premiere wrote it is the safest thing we can do.
  */
 
+import { msg } from "../i18n/index.ts";
+
 export class PrprojError extends Error {}
 
 /** One shot of the cut, in ticks of the sequence that holds the multicam clip. */
@@ -85,10 +87,10 @@ class ProjectFile {
     this.xml = xml;
     const root = /<PremiereData\b[^>]*>/.exec(xml);
     const rootEnd = xml.lastIndexOf("</PremiereData>");
-    if (!root || rootEnd < 0) throw new PrprojError("This does not look like a Premiere project file.");
+    if (!root || rootEnd < 0) throw new PrprojError(msg.notAProject);
     const bodyStart = root.index + root[0].length;
     const lead = /^\s*?(\r?\n[ \t]+)</.exec(xml.slice(bodyStart, bodyStart + 400))?.[1];
-    if (!lead) throw new PrprojError("Unexpected project layout: the objects are not on lines of their own. Save the project in Premiere and try again.");
+    if (!lead) throw new PrprojError(msg.projectLayout);
     this.lead = lead;
 
     const opening = new RegExp(`${escapeRegExp(lead)}<([A-Za-z0-9_.]+)\\b([^>]*)>`, "g");
@@ -114,7 +116,7 @@ class ProjectFile {
         const limit = i + 1 < found.length ? found[i + 1].entry.start - lead.length : rootEnd;
         const close = `</${entry.tag}>`;
         const at = xml.lastIndexOf(close, limit - close.length);
-        if (at < openEnd) throw new PrprojError(`Unexpected project structure: <${entry.tag}> is not closed.`);
+        if (at < openEnd) throw new PrprojError(msg.tagNotClosed(entry.tag));
         entry.end = at + close.length;
       }
       this.entries.push(entry);
@@ -197,7 +199,7 @@ function setElement(block: string, tag: string, value: string, place: { parent: 
   }
 
   const close = block.indexOf(`</${place.parent}>`);
-  if (close < 0) throw new PrprojError(`Unexpected project structure: no </${place.parent}> to put <${tag}> into.`);
+  if (close < 0) throw new PrprojError(msg.noParent(place.parent, tag));
   const indent = indentAt(close);
   // One step deeper than the closing tag of the parent.
   const step = indent.includes("\t") || indent === "" ? "\t" : "  ";
@@ -210,7 +212,7 @@ function setObjectId(block: string, id: string): string {
 
 function setReference(block: string, tag: string, id: string): string {
   const pattern = new RegExp(`(<${tag}\\b[^>]*\\bObjectRef=")\\d+(")`);
-  if (!pattern.test(block)) throw new PrprojError(`Unexpected project structure: no <${tag} ObjectRef> found.`);
+  if (!pattern.test(block)) throw new PrprojError(msg.noObjectRef(tag));
   return block.replace(pattern, `$1${id}$2`);
 }
 
@@ -251,7 +253,7 @@ function owningSequence(file: ProjectFile, trackItemId: string): string | null {
 function ownedObjects(file: ProjectFile, id: string, into: string[] = []): string[] {
   if (into.includes(id)) return into;
   const entry = file.object(id);
-  if (!entry) throw new PrprojError(`Unexpected project structure: object ${id} is referenced but missing.`);
+  if (!entry) throw new PrprojError(msg.objectMissing(id));
   into.push(id);
   const local = file.localIds(entry);
   for (const m of file.text(entry).matchAll(/\bObjectRef="(\d+)"/g)) if (!local.has(m[1])) ownedObjects(file, m[1], into);
@@ -276,13 +278,13 @@ function cloneObjects(file: ProjectFile, ids: string[], created: string[]): Map<
  * `cuts` must be sorted, gapless and cover the clip exactly.
  */
 export function rewriteMulticam(xml: string, target: MulticamTarget, cuts: MulticamCut[], random: () => number = Math.random): RewriteResult {
-  if (cuts.length === 0) throw new PrprojError("There are no cuts to apply.");
+  if (cuts.length === 0) throw new PrprojError(msg.noCuts);
   if (cuts[0].start !== target.start || cuts[cuts.length - 1].end !== target.end) {
-    throw new PrprojError("The cuts do not cover the multicam clip from its first to its last frame.");
+    throw new PrprojError(msg.cutsDoNotCover);
   }
   for (let i = 0; i < cuts.length; i++) {
-    if (cuts[i].end <= cuts[i].start) throw new PrprojError(`Cut ${i + 1} is empty.`);
-    if (i > 0 && cuts[i].start !== cuts[i - 1].end) throw new PrprojError(`There is a gap before cut ${i + 1}.`);
+    if (cuts[i].end <= cuts[i].start) throw new PrprojError(msg.cutEmpty(i + 1));
+    if (i > 0 && cuts[i].start !== cuts[i - 1].end) throw new PrprojError(msg.gapBeforeCut(i + 1));
   }
   const file = new ProjectFile(xml);
 
@@ -319,14 +321,14 @@ export function rewriteMulticam(xml: string, target: MulticamTarget, cuts: Multi
   if (matches.length === 0) {
     throw new PrprojError(
       candidates.length > 0
-        ? "The multicam clip was found, but not in the open sequence."
+        ? msg.clipInAnotherSequence
         : notMulticam > 0
-          ? "The clip is a nested sequence, but multi-camera is not switched on for it. Right-click the clip in the timeline, choose Multi-Camera > Enable, and try again."
-          : "The multicam clip was not found in the saved project file. Make sure the clip has not been cut or moved since the analysis.",
+          ? msg.clipNotMulticam
+          : msg.clipNotFound,
     );
   }
   if (matches.length > 1) {
-    throw new PrprojError(`${matches.length} identical multicam clips sit at the same position; cannot tell which one to cut.`);
+    throw new PrprojError(msg.identicalClips(matches.length));
   }
   const { trackItem, subClip, videoClip } = matches[0];
   const trackItemId = trackItem.id!;
@@ -335,11 +337,11 @@ export function rewriteMulticam(xml: string, target: MulticamTarget, cuts: Multi
   const videoClipText = file.text(videoClip);
 
   const chainId = referenceIn(trackItemText, "Components");
-  if (!chainId) throw new PrprojError("Unexpected project structure: the multicam clip has no component chain.");
+  if (!chainId) throw new PrprojError(msg.noComponentChain);
   // Effects on the clip are owned by its component chain; every piece gets its own copy.
   const chainIds = ownedObjects(file, chainId);
   if (chainIds.includes(trackItemId) || chainIds.includes(subClip.id!) || chainIds.includes(videoClip.id!)) {
-    throw new PrprojError("Unexpected project structure: the effects of the multicam clip point back at the clip.");
+    throw new PrprojError(msg.effectsPointBack);
   }
 
   const sourceIn = BigInt(elementText(videoClipText, "InPoint") ?? "0");
@@ -415,7 +417,7 @@ export function rewriteMulticam(xml: string, target: MulticamTarget, cuts: Multi
       edits.push({ start: at, end: at + attribute.length, text: `ObjectRef="${pieceIds[0]}"` });
       continue;
     }
-    if (trackListFound) throw new PrprojError("Unexpected project structure: the multicam clip is listed in two tracks.");
+    if (trackListFound) throw new PrprojError(msg.clipInTwoTracks);
     trackListFound = true;
     const listEnd = listClose + "</TrackItems>".length;
     const elementStart = xml.lastIndexOf("<", at);
@@ -429,14 +431,14 @@ export function rewriteMulticam(xml: string, target: MulticamTarget, cuts: Multi
     });
     edits.push({ start: listStart, end: listEnd, text: renumbered });
   }
-  if (!trackListFound) throw new PrprojError("Unexpected project structure: the multicam clip is not listed in any video track.");
+  if (!trackListFound) throw new PrprojError(msg.clipInNoTrack);
 
   // 6. Apply front to back, in one pass over the text.
   edits.sort((a, b) => a.start - b.start);
   const parts: string[] = [];
   let cursor = 0;
   for (const edit of edits) {
-    if (edit.start < cursor) throw new PrprojError("Unexpected project structure: objects of the multicam clip overlap.");
+    if (edit.start < cursor) throw new PrprojError(msg.objectsOverlap);
     parts.push(xml.slice(cursor, edit.start), edit.text);
     cursor = edit.end;
   }

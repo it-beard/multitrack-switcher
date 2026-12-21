@@ -7,6 +7,7 @@
  * channel count, extra chunks before `data`, RF64 and unfinished headers.
  */
 
+import { msg } from "../i18n/index.ts";
 import type { Envelope } from "./types.ts";
 
 /** Random access to the bytes of a file. */
@@ -43,11 +44,11 @@ function view(bytes: Uint8Array): DataView {
 }
 
 export async function readWavFormat(source: ByteSource): Promise<WavFormat> {
-  if (source.size < 12) throw new WavError("The file is too short to be a WAV file.");
+  if (source.size < 12) throw new WavError(msg.wavTooShort);
   const riff = await source.read(0, 12);
   const container = tag(riff, 0);
   if ((container !== "RIFF" && container !== "RF64") || tag(riff, 8) !== "WAVE") {
-    throw new WavError("Not a WAV file (no RIFF/WAVE header).");
+    throw new WavError(msg.wavNoHeader);
   }
 
   let position = 12;
@@ -78,15 +79,15 @@ export async function readWavFormat(source: ByteSource): Promise<WavFormat> {
         formatTag = f.getUint16(24, true);
       }
       if (formatTag !== FORMAT_PCM && formatTag !== FORMAT_FLOAT) {
-        throw new WavError(`Unsupported WAV encoding (format tag ${formatTag}). Use PCM or float WAV.`);
+        throw new WavError(msg.wavEncoding(formatTag));
       }
       if (!channels || !sampleRate || !bitsPerSample) {
-        throw new WavError("The WAV header is damaged (zero channels, rate or bit depth).");
+        throw new WavError(msg.wavDamaged);
       }
       const float = formatTag === FORMAT_FLOAT;
       const okBits = float ? [32, 64] : [8, 16, 24, 32];
       if (!okBits.includes(bitsPerSample)) {
-        throw new WavError(`Unsupported WAV bit depth: ${bitsPerSample}${float ? " float" : ""}.`);
+        throw new WavError(msg.wavBitDepth(bitsPerSample, float));
       }
       fmt = {
         sampleRate,
@@ -96,7 +97,7 @@ export async function readWavFormat(source: ByteSource): Promise<WavFormat> {
         float,
       };
     } else if (id === "data") {
-      if (!fmt) throw new WavError("The WAV file has audio data before its format description.");
+      if (!fmt) throw new WavError(msg.wavDataBeforeFormat);
       const available = source.size - body;
       let dataBytes = size;
       // 0 and 0xFFFFFFFF mean "unknown": streamed or RF64 files.
@@ -112,7 +113,7 @@ export async function readWavFormat(source: ByteSource): Promise<WavFormat> {
     }
     position = body + size + (size & 1);
   }
-  throw new WavError("The WAV file contains no audio data.");
+  throw new WavError(msg.wavNoData);
 }
 
 export interface EnvelopeOptions {

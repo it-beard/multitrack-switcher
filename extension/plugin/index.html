@@ -24,35 +24,35 @@
     <main id="content">
       <section>
         <div class="section-head">
-          <h2>Sequence</h2>
+          <h2 id="t-sequence">Sequence</h2>
           <div class="spacer"></div>
           <sp-action-button id="refresh" quiet title="Read the open sequence again">Refresh</sp-action-button>
         </div>
         <div id="sequence-info" class="muted">Open a sequence and press Refresh.</div>
         <div id="mode-row" class="field hidden">
-          <label for="mode">Cut</label>
+          <label for="mode" id="t-mode">Cut</label>
           <select id="mode"></select>
         </div>
         <div id="clip-row" class="field hidden">
-          <label for="clip">Multicam clip</label>
+          <label for="clip" id="t-clip">Multicam clip</label>
           <select id="clip"></select>
         </div>
         <div id="mode-hint" class="hint hidden"></div>
       </section>
 
       <section id="mapping" class="hidden">
-        <h2>Microphones</h2>
-        <div class="hint">Tick every audio track that carries one person's microphone.</div>
+        <h2 id="t-microphones">Microphones</h2>
+        <div id="t-microphones-hint" class="hint">Tick every audio track that carries one person's microphone.</div>
         <div id="microphones"></div>
-        <h2>Cameras</h2>
-        <div class="hint">Say who is in each camera's picture.</div>
+        <h2 id="t-cameras">Cameras</h2>
+        <div id="t-cameras-hint" class="hint">Say who is in each camera's picture.</div>
         <div id="cameras"></div>
       </section>
 
       <section id="style" class="hidden">
-        <h2>Style</h2>
+        <h2 id="t-style">Style</h2>
         <div class="field">
-          <label for="pace">Pace</label>
+          <label for="pace" id="t-pace">Pace</label>
           <select id="pace">
             <option value="calm">Calm</option>
             <option value="balanced">Balanced</option>
@@ -61,7 +61,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="cutawaySource">Cutaways</label>
+          <label for="cutawaySource" id="t-cutawaySource">Cutaways</label>
           <select id="cutawaySource">
             <option value="off">Off</option>
             <option value="mixed">Listener and wide shot</option>
@@ -71,14 +71,14 @@
         </div>
         <div class="disclosure" id="advanced-toggle">▸ Fine tuning</div>
         <div id="advanced" class="hidden">
-          <div class="field"><label for="minShotSec">Shortest shot</label><input id="minShotSec" type="number" min="0.5" max="20" step="0.1" /><span class="unit">s</span></div>
-          <div class="field"><label for="minTalkSec">Ignore remarks shorter than</label><input id="minTalkSec" type="number" min="0.2" max="10" step="0.1" /><span class="unit">s</span></div>
-          <div class="field"><label for="cutLeadMs">Cut ahead of the first word</label><input id="cutLeadMs" type="number" min="0" max="1000" step="10" /><span class="unit">ms</span></div>
-          <div class="field"><label for="overlapMinSec">Wide shot when people talk over each other for</label><input id="overlapMinSec" type="number" min="0" max="20" step="0.1" /><span class="unit">s (0 = never)</span></div>
-          <div class="field"><label for="maxShotSec">Cutaway when a shot is longer than</label><input id="maxShotSec" type="number" min="5" max="600" step="1" /><span class="unit">s</span></div>
-          <div class="field"><label for="cutawaySec">Cutaway length</label><input id="cutawaySec" type="number" min="1" max="40" step="0.1" /><span class="unit">s</span></div>
-          <div class="field"><label for="sensitivityDb">Speech sensitivity</label><input id="sensitivityDb" type="number" min="-20" max="20" step="1" /><span class="unit">dB (0 = automatic)</span></div>
-          <div class="field"><label for="bleedMarginDb">Microphone bleed rejection</label><input id="bleedMarginDb" type="number" min="0" max="20" step="1" /><span class="unit">dB</span></div>
+          <div class="field"><label for="minShotSec" id="t-minShotSec">Shortest shot</label><input id="minShotSec" type="number" min="0.5" max="20" step="0.1" /><span id="u-minShotSec" class="unit">s</span></div>
+          <div class="field"><label for="minTalkSec" id="t-minTalkSec">Ignore remarks shorter than</label><input id="minTalkSec" type="number" min="0.2" max="10" step="0.1" /><span id="u-minTalkSec" class="unit">s</span></div>
+          <div class="field"><label for="cutLeadMs" id="t-cutLeadMs">Cut ahead of the first word</label><input id="cutLeadMs" type="number" min="0" max="1000" step="10" /><span id="u-cutLeadMs" class="unit">ms</span></div>
+          <div class="field"><label for="overlapMinSec" id="t-overlapMinSec">Wide shot when people talk over each other for</label><input id="overlapMinSec" type="number" min="0" max="20" step="0.1" /><span id="u-overlapMinSec" class="unit">s (0 = never)</span></div>
+          <div class="field"><label for="maxShotSec" id="t-maxShotSec">Cutaway when a shot is longer than</label><input id="maxShotSec" type="number" min="5" max="600" step="1" /><span id="u-maxShotSec" class="unit">s</span></div>
+          <div class="field"><label for="cutawaySec" id="t-cutawaySec">Cutaway length</label><input id="cutawaySec" type="number" min="1" max="40" step="0.1" /><span id="u-cutawaySec" class="unit">s</span></div>
+          <div class="field"><label for="sensitivityDb" id="t-sensitivityDb">Speech sensitivity</label><input id="sensitivityDb" type="number" min="-20" max="20" step="1" /><span id="u-sensitivityDb" class="unit">dB (0 = automatic)</span></div>
+          <div class="field"><label for="bleedMarginDb" id="t-bleedMarginDb">Microphone bleed rejection</label><input id="bleedMarginDb" type="number" min="0" max="20" step="1" /><span id="u-bleedMarginDb" class="unit">dB</span></div>
           <div class="row"><sp-button id="reset-settings" variant="secondary" quiet>Reset to defaults</sp-button></div>
         </div>
       </section>
@@ -94,13 +94,13 @@
       </section>
 
       <section id="preview" class="hidden">
-        <h2>Plan</h2>
+        <h2 id="t-plan">Plan</h2>
         <div id="stats" class="muted"></div>
         <div id="timeline"></div>
         <div id="speakers" class="muted"></div>
 
         <div id="output-multicam" class="field hidden">
-          <label for="multicamOutput">Result</label>
+          <label for="multicamOutput" id="t-multicamOutput">Result</label>
           <select id="multicamOutput">
             <option value="import">New sequence in this project</option>
             <option value="file">Separate project file</option>
@@ -108,14 +108,14 @@
         </div>
         <div id="output-tracks" class="hidden">
           <div class="field">
-            <label for="offScreen">Unused angles</label>
+            <label for="offScreen" id="t-offScreen">Unused angles</label>
             <select id="offScreen">
               <option value="disable">Disable</option>
               <option value="delete">Delete</option>
             </select>
           </div>
           <div class="field">
-            <label for="duplicate">Work on a copy of the sequence</label>
+            <label for="duplicate" id="t-duplicate">Work on a copy of the sequence</label>
             <input id="duplicate" type="checkbox" />
           </div>
         </div>
@@ -126,13 +126,24 @@
         <div id="apply-hint" class="hint"></div>
       </section>
 
-      <section>
+      <section id="log-section">
         <div class="section-head">
-          <h2>Log</h2>
+          <h2 id="t-log">Log</h2>
           <div class="spacer"></div>
           <sp-action-button id="copy-log" quiet>Copy</sp-action-button>
         </div>
         <div id="log"></div>
+      </section>
+
+      <section id="language-section">
+        <div class="field">
+          <!-- In both languages at once: this is the one label that has to be found by someone who reads neither. -->
+          <label for="language">Language · Мова</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="be">Беларуская</option>
+          </select>
+        </div>
       </section>
     </main>
   </body>

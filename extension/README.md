@@ -117,12 +117,24 @@ The main README and the website exist in English and in Belarusian. English is t
 | `README.md` | `README.be.md` |
 | `docs/index.html` | `docs/be/index.html` |
 | `docs/images/hero.png`, `cut-diagram.png` | `docs/images/hero.be.png`, `cut-diagram.be.png` |
+| `docs/images/panel-demo.gif`, `panel-settings.png` | `docs/images/panel-demo.be.gif`, `panel-settings.be.png` |
+| `src/i18n/en.ts` (the panel) | `src/i18n/be.ts` |
 
 - The Belarusian text follows the official orthography (the 2008 rules, "наркамаўка"), not the classical one.
-- The panel itself is in English only, so the names of its buttons, menus and settings stay in English in the translation, exactly as the panel shows them.
+- The panel speaks both languages too, so the Belarusian README and page name its buttons and settings as the Belarusian panel shows them. Premiere's own menus stay in English: Premiere has no Belarusian interface.
 - Each page lists every language in `<link rel="alternate" hreflang>` and offers the other one in its top bar; each README links to the other at the top. A language is named by its own name there ("Беларуская", "English"), not shown as a flag.
 - `test/site.test.ts` and `test/readme.test.ts` compare the translation with the English original and fail when the two no longer have the same sections, questions, table rows, pictures, prices or version numbers. They cannot tell whether the words still mean the same, so read the translated paragraph again when you change the English one.
-- To add another language: copy `docs/be/` and `README.be.md`, translate them, add the language to `LOCALES` in `scripts/site-sync.ts`, to `EXPECTED` in `test/site.test.ts` and to `READMES` in `test/readme.test.ts`, list its page in `docs/sitemap.xml`, and add its `hreflang` link to every page.
+- To add another language to the README and the website: copy `docs/be/` and `README.be.md`, translate them, add the language to `LOCALES` in `scripts/site-sync.ts`, to `EXPECTED` in `test/site.test.ts` and to `READMES` in `test/readme.test.ts`, list its page in `docs/sitemap.xml`, and add its `hreflang` link to every page.
+
+### The languages of the panel
+
+Every sentence the panel can show lives in `src/i18n/`: `en.ts` is the original, `be.ts` its translation, `index.ts` holds the language in use. Code never writes a sentence itself, it reads `msg.something` at the moment it shows the text.
+
+- The panel opens in English, whatever the language of Premiere or of the computer. The field "Language · Мова" at the bottom of the panel switches it; the choice is kept in `localStorage` under `mts.language`, apart from the settings, so "Reset to defaults" leaves it alone.
+- A sentence with a number or a name in it is a function, so each language orders the words and picks the plural its own way (Belarusian has three plural forms, see `plural()` in `be.ts`).
+- The fixed words of `plugin/index.html` are English in the page itself; `src/ui/labels.ts` says which element carries which sentence, and they are rewritten only when another language is chosen. An element with words on it needs an `id` and a line in `labels.ts`: `test/i18n.test.ts` fails otherwise.
+- Not translated on purpose: the names of the sequences and files the panel creates (`<name> - cut`, `<name> - multicam cut`), so that documentation and scripts find them in any language, and the self-test build.
+- To add a language to the panel: copy `en.ts`, translate it, type it as `Messages` (the compiler then names every sentence that is still missing), list it in `LANGUAGES` in `index.ts` and add its `<option>` to the language field in `plugin/index.html`.
 
 ## Pictures in the main README and on the website
 
@@ -130,7 +142,7 @@ The main README and the website exist in English and in Belarusian. English is t
 npm run readme:images    # needs Google Chrome and ffmpeg
 ```
 
-This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`, and the banner and the diagram once more in Belarusian (`hero.be.png`, `cut-diagram.be.png`; their words are in `scripts/readme/hero.html`). The version shown in the panel comes from `package.json`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
+This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`, and the banner, the diagram and the panel pictures once more in Belarusian (`hero.be.png`, `cut-diagram.be.png`, `panel-settings.be.png`, `panel-demo.be.gif`; the words of the first two are in `scripts/readme/hero.html`, the panel is opened with `?lang=be`). The version shown in the panel comes from `package.json`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
 
 `../docs/images/premiere-timeline.png` is a screenshot from Premiere and is not generated.
 
