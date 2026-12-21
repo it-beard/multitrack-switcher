@@ -68,13 +68,17 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 
 `npm run release -- --dry-run` shows what would be published. The repository that is checked for updates is set in `src/config.ts`.
 
-## Pictures in the main README
+## Website
+
+[it-beard.github.io/multitrack-switcher](https://it-beard.github.io/multitrack-switcher/) is the single file `../docs/index.html`, served by GitHub Pages from the `docs/` folder of `main`. There is no build step: edit the file and push. It repeats the comparison table and the FAQ of the main README, so change them in both places, and keep the version in its `SoftwareApplication` data in step with releases.
+
+## Pictures in the main README and on the website
 
 ```sh
 npm run readme:images    # needs Google Chrome and ffmpeg
 ```
 
-This writes `../docs/images/hero.png`, `social-preview.png`, `panel-settings.png` and `panel-demo.gif`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
+This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
 
 `../docs/images/premiere-timeline.png` is a screenshot from Premiere and is not generated.
 

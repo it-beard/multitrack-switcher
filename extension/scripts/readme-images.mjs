@@ -1,4 +1,4 @@
-// Renders the pictures of the README into ../docs/images/.
+// Renders the pictures of the README and of the website into ../docs/images/.
 //
 //   node scripts/readme-images.mjs
 //
@@ -51,6 +51,10 @@ try {
   capture("hero.html", "social", 1280, 640, join(work, "social.png"));
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", join(work, "social.png"), "-vf", "scale=1280:640:flags=lanczos", join(out, "social-preview.png")]);
   console.log("social-preview.png");
+
+  // The diagram alone, for the website in ../docs/index.html.
+  capture("hero.html", "art", 588, 360, join(out, "cut-diagram.png"));
+  console.log("cut-diagram.png");
 
   // The fine tuning, opened.
   capture("panel.html", "stage=setup&tuning&scroll=style", PANEL_WIDTH, 494, join(out, "panel-settings.png"));

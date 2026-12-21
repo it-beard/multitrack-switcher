@@ -19,7 +19,7 @@
 
 Multitrack Switcher is a panel inside Adobe Premiere Pro that edits multi-camera podcasts and interviews for you. It listens to every speaker's microphone, works out who is talking when, and cuts the cameras to match: the speaker's camera while they talk, the wide shot when people talk over each other, and a short cutaway to the listener when a monologue runs long.
 
-**[Download the latest version](https://github.com/it-beard/multitrack-switcher/releases/latest)** · [How it works](#how-it-works) · [What it is for](#what-it-is-for) · [Install](#install) · [Quick start](#quick-start) · [Settings](#settings) · [Compared with AutoPod](#multitrack-switcher-vs-autopod) · [FAQ](#faq)
+**[Download the latest version](https://github.com/it-beard/multitrack-switcher/releases/latest)** · [Website](https://it-beard.github.io/multitrack-switcher/) · [How it works](#how-it-works) · [What it is for](#what-it-is-for) · [Install](#install) · [Quick start](#quick-start) · [Settings](#settings) · [Compared with AutoPod](#multitrack-switcher-vs-autopod) · [FAQ](#faq)
 
 ## Why use it
 
