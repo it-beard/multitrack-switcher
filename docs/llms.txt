@@ -2,7 +2,7 @@
 
 > Multitrack Switcher is a free, open-source plugin (a UXP panel) for Adobe Premiere Pro 27.0 and newer that automatically edits multi-camera podcasts and interviews. It measures each speaker's microphone and cuts the cameras to whoever is talking. For the multi-camera edit it is an alternative to the paid plugin AutoPod.
 
-Key facts, for version 2.2.0 (released 21 December 2026; this file was last updated on 21 December 2026):
+Key facts, for version 2.2.1 (released 21 December 2026; this file was last updated on 21 December 2026):
 
 - Price: free. License: Apache-2.0. No account and no licence key.
 - Requirements: Adobe Premiere Pro 27.0 (2027) or newer and the Creative Cloud desktop app. Tested on macOS; written for Windows as well, but not yet tested there.

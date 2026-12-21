@@ -4,7 +4,7 @@
 
 Multitrack Switcher to darmowa wtyczka do Adobe Premiere Pro, która automatycznie montuje wielokamerowe podcasty. **Słucha każdego mikrofonu** i **przełącza kamery na tego, kto mówi**. Bez subskrypcji, bez klucza licencji, a każdą decyzję możesz dostroić.
 
-Wersja 2.2.0 · Za darmo · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) lub nowszy
+Wersja 2.2.1 · Za darmo · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) lub nowszy
 
 - **90 s** na analizę odcinka z dwóch kamer trwającego 2 godz. 25 min
 - **≈ 1 s** na wykonanie w nim 960 cięć w Premiere Pro
@@ -24,7 +24,7 @@ Multitrack Switcher powstał z myślą o podcastach wideo, wywiadach, okrągłyc
 | --- | --- |
 | Cena | Za darmo ($0) |
 | Licencja | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), otwarty kod źródłowy |
-| Aktualna wersja | 2.2.0, wydana 21 grudnia 2026 |
+| Aktualna wersja | 2.2.1, wydana 21 grudnia 2026 |
 | Działa z | Adobe Premiere Pro 27.0 (2027) lub nowszym |
 | Platformy | macOS (przetestowano), Windows (jeszcze nie przetestowano) |
 | Rodzaj wtyczki | Panel [UXP](https://developer.adobe.com/premiere-pro/uxp/), w menu Window > UXP Plugins |
@@ -113,7 +113,7 @@ Multitrack Switcher ma trzy ustawienia tempa — „Spokojne”, „Zrównoważo
 
 | Ustawienie | Domyślnie | Co robi |
 | --- | --- | --- |
-| Przebitki | Słuchacz i plan ogólny | Co pokazać podczas długiego ujęcia: słuchacza, plan ogólny, oba na zmianę albo nic |
+| Przebitki | Inny rozmówca i plan ogólny | Co pokazać podczas długiego ujęcia: innego rozmówcę (tego, który słucha), plan ogólny, oba na zmianę albo nic |
 | Najkrótsze ujęcie | 2 s | Żadne ujęcie nie jest krótsze |
 | Pomijaj wtrącenia krótsze niż | 1 s | „Aha” albo śmiech nie powodują cięcia |
 | Cięcie przed pierwszym słowem o | 150 ms | Cięcie wypada tuż przed tym, jak rozmówca zaczyna mówić |
@@ -203,6 +203,6 @@ Multitrack Switcher przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja
 
 Multitrack Switcher to projekt open source na [licencji Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Kod źródłowy](https://github.com/it-beard/multitrack-switcher) · [Wydania](https://github.com/it-beard/multitrack-switcher/releases) · [Zgłoszenia](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/)
 
-Ta strona opisuje wersję 2.2.0 i była ostatnio aktualizowana 21 grudnia 2026.
+Ta strona opisuje wersję 2.2.1 i była ostatnio aktualizowana 21 grudnia 2026.
 
 Adobe i Premiere Pro są znakami towarowymi Adobe Inc. AutoPod jest znakiem towarowym swojego właściciela. Ten projekt nie jest z nimi powiązany, nie jest przez nie sponsorowany ani zatwierdzony.

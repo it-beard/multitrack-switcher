@@ -4,7 +4,7 @@
 
 Multitrack Switcher — biaspłatny płahin dla Adobe Premiere Pro, jaki aŭtamatyčna manciruje šmatkamiernyja padkasty. Jon **słuchaje kožny mikrafon** i **pieraklučaje kamieru na taho, chto havoryć**. Biez padpiski, bieź licenzijnaha kluča, a kožnaje rašeńnie možna padładzić pad siabie.
 
-Viersija 2.2.0 · Biaspłatna · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) abo naviejšy
+Viersija 2.2.1 · Biaspłatna · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) abo naviejšy
 
 - **90 s** na analiz dvuchkamiernaha vypusku praciahłaściu 2 h 25 chv
 - **≈ 1 s** na 960 razrezaŭ hetaha vypusku ŭ Premiere Pro
@@ -24,7 +24,7 @@ Multitrack Switcher zrobleny dla videapadkastaŭ, intervju, kruhłych stałoŭ i
 | --- | --- |
 | Cana | Biaspłatna ($0) |
 | Licenzija | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), adkryty zychodny kod |
-| Biahučaja viersija | 2.2.0, vyjšła 21 śniežnia 2026 hoda |
+| Biahučaja viersija | 2.2.1, vyjšła 21 śniežnia 2026 hoda |
 | Pracuje z | Adobe Premiere Pro 27.0 (2027) abo naviejšym |
 | Płatformy | macOS (pravierana), Windows (jašče nie pravierana) |
 | Typ płahina | Panel [UXP](https://developer.adobe.com/premiere-pro/uxp/), u mieniu Window > UXP Plugins |
@@ -113,7 +113,7 @@ U Multitrack Switcher try presiety tempu — «Spakojny», «Uraŭnavažany» i 
 
 | Nałada | Pa zmaŭčańni | Što robić |
 | --- | --- | --- |
-| Pierabiŭki | Słuchač i ahulny płan | Što pakazvać padčas doŭhaha płana: słuchača, ahulny płan, abodva pa čarzie abo ničoha |
+| Pierabiŭki | Surazmoŭca i ahulny płan | Što pakazvać padčas doŭhaha płana: surazmoŭcu (taho, chto słuchaje), ahulny płan, abodva pa čarzie abo ničoha |
 | Najkaraciejšy płan | 2 s | Nivodzin płan nie byvaje karaciejšy |
 | Nie zvažać na repliki, karaciejšyja za | 1 s | «Aha» abo śmiech nie vyklikajuć pieraklučeńnia |
 | Sklejka raniej za pieršaje słova na | 150 ms | Sklejka stavicca krychu raniej, čym čałaviek pačynaje havaryć |
@@ -203,6 +203,6 @@ Pry zapusku Multitrack Switcher praviaraje na GitHub, ci jość novaja viersija,
 
 Multitrack Switcher — prajekt z adkrytym zychodnym kodam pad [licenzijaj Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Zychodny kod](https://github.com/it-beard/multitrack-switcher) · [Relizy](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
 
-Hetaja staronka apisvaje viersiju 2.2.0 i apošni raz abnaŭlałasia 21 śniežnia 2026 hoda.
+Hetaja staronka apisvaje viersiju 2.2.1 i apošni raz abnaŭlałasia 21 śniežnia 2026 hoda.
 
 Adobe i Premiere Pro — tavarnyja znaki Adobe Inc. AutoPod — tavarny znak jaho ŭładalnika. Hety prajekt nie źviazany ni z adnym ź ich, nie finansujecca i nie ŭchvaleny imi.

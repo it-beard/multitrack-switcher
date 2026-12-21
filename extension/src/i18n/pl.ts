@@ -46,7 +46,7 @@ export const pl: Messages = {
   pace: "Tempo",
   paces: { calm: "Spokojne", balanced: "Zrównoważone", lively: "Żywe", custom: "Własne" },
   cutaways: "Przebitki",
-  cutawaySources: { off: "Wyłączone", mixed: "Słuchacz i plan ogólny", listener: "Słuchacz", wide: "Plan ogólny" },
+  cutawaySources: { off: "Wyłączone", mixed: "Inny rozmówca i plan ogólny", listener: "Inny rozmówca", wide: "Plan ogólny" },
   fineTuning: "Dostrajanie",
   minShot: "Najkrótsze ujęcie",
   minTalk: "Pomijaj wtrącenia krótsze niż",

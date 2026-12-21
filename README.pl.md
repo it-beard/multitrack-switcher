@@ -29,7 +29,7 @@ Multitrack Switcher działa jako panel wewnątrz Premiere Pro 27.0 lub nowszego,
 | --- | --- |
 | Cena | Za darmo ($0) |
 | Licencja | [Apache-2.0](LICENSE), otwarty kod źródłowy |
-| Aktualna wersja | 2.2.0, wydana 21 grudnia 2026 |
+| Aktualna wersja | 2.2.1, wydana 21 grudnia 2026 |
 | Działa z | Adobe Premiere Pro 27.0 (2027) lub nowszym |
 | Platformy | macOS (przetestowano), Windows (jeszcze nie przetestowano) |
 | Rodzaj wtyczki | Panel [UXP](https://developer.adobe.com/premiere-pro/uxp/), w menu **Window > UXP Plugins** |
@@ -148,7 +148,7 @@ Ustawienia są zapamiętywane między sesjami. **Przywróć domyślne** przywrac
 | Ustawienie | Domyślnie | Co robi |
 | --- | --- | --- |
 | Tempo | Zrównoważone | „Spokojne”, „Zrównoważone” albo „Żywe”. Ustawia za jednym razem cztery wartości czasu z tabeli pod spodem. |
-| Przebitki | Słuchacz i plan ogólny | Co pokazać, gdy jedna osoba mówi długo: słuchacza, plan ogólny, oba na zmianę albo nic. |
+| Przebitki | Inny rozmówca i plan ogólny | Co pokazać, gdy jedna osoba mówi długo: innego rozmówcę (tego, który słucha), plan ogólny, oba na zmianę albo nic. |
 | Najkrótsze ujęcie | 2 s | Żadne ujęcie nie jest krótsze. |
 | Pomijaj wtrącenia krótsze niż | 1 s | „Aha” albo śmiech nie powodują cięcia. |
 | Cięcie przed pierwszym słowem o | 150 ms | Cięcia wypadają tuż przed tym, jak rozmówca zaczyna mówić, tak jak postawiłby je montażysta. |

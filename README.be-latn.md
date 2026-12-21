@@ -30,7 +30,7 @@ Multitrack Switcher pracuje jak panel unutry Premiere Pro 27.0 abo naviejšaha, 
 | --- | --- |
 | Cana | Biaspłatna ($0) |
 | Licenzija | [Apache-2.0](LICENSE), adkryty zychodny kod |
-| Biahučaja viersija | 2.2.0, vyjšła 21 śniežnia 2026 hoda |
+| Biahučaja viersija | 2.2.1, vyjšła 21 śniežnia 2026 hoda |
 | Pracuje z | Adobe Premiere Pro 27.0 (2027) abo naviejšym |
 | Płatformy | macOS (pravierana), Windows (jašče nie pravierana) |
 | Typ płahina | Panel [UXP](https://developer.adobe.com/premiere-pro/uxp/), u mieniu **Window > UXP Plugins** |
@@ -149,7 +149,7 @@ Nałady zapaminajucca pamiž sieansami. **Skinuć nałady** viartaje značeńni 
 | Nałada | Pa zmaŭčańni | Što robić |
 | --- | --- | --- |
 | Temp | Uraŭnavažany | «Spakojny», «Uraŭnavažany» abo «Žvavy». Adrazu zadaje čatyry značeńni času z tablicy pad hetaj. |
-| Pierabiŭki | Słuchač i ahulny płan | Što pakazvać, kali adzin čałaviek havoryć doŭha: słuchača, ahulny płan, abodva pa čarzie abo ničoha. |
+| Pierabiŭki | Surazmoŭca i ahulny płan | Što pakazvać, kali adzin čałaviek havoryć doŭha: surazmoŭcu (taho, chto słuchaje), ahulny płan, abodva pa čarzie abo ničoha. |
 | Najkaraciejšy płan | 2 s | Nivodzin płan nie byvaje karaciejšy. |
 | Nie zvažać na repliki, karaciejšyja za | 1 s | «Aha» abo śmiech nie vyklikajuć pieraklučeńnia. |
 | Sklejka raniej za pieršaje słova na | 150 ms | Sklejka stavicca krychu raniej, čym čałaviek pačynaje havaryć, — tak, jak pastaviŭ by jaje mantažor. |

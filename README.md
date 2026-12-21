@@ -29,7 +29,7 @@ Multitrack Switcher runs as a panel inside Premiere Pro 27.0 or newer, on your o
 | --- | --- |
 | Price | Free ($0) |
 | License | [Apache-2.0](LICENSE), open source |
-| Current version | 2.2.0, released 21 December 2026 |
+| Current version | 2.2.1, released 21 December 2026 |
 | Works with | Adobe Premiere Pro 27.0 (2027) or newer |
 | Platforms | macOS (tested), Windows (not yet tested) |
 | Kind of plugin | [UXP](https://developer.adobe.com/premiere-pro/uxp/) panel, under **Window > UXP Plugins** |
@@ -146,7 +146,7 @@ Settings are remembered between sessions. **Reset to defaults** brings back the 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Pace | Balanced | Calm, Balanced or Lively. Sets the four timing values in the table below it in one go. |
-| Cutaways | Listener and wide shot | What to show when one person talks for a long time: the listener, the wide shot, both in turn, or nothing. |
+| Cutaways | Other speaker and wide shot | What to show when one person talks for a long time: the other speaker (the one who is listening), the wide shot, both in turn, or nothing. |
 | Shortest shot | 2 s | No shot is shorter than this. |
 | Ignore remarks shorter than | 1 s | A "yeah" or a laugh does not earn a cut. |
 | Cut ahead of the first word | 150 ms | Cuts land slightly before the speaker starts, as an editor would place them. |

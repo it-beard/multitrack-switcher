@@ -33,7 +33,7 @@ export const en = {
   pace: "Pace",
   paces: { calm: "Calm", balanced: "Balanced", lively: "Lively", custom: "Custom" },
   cutaways: "Cutaways",
-  cutawaySources: { off: "Off", mixed: "Listener and wide shot", listener: "Listener", wide: "Wide shot" },
+  cutawaySources: { off: "Off", mixed: "Other speaker and wide shot", listener: "Other speaker", wide: "Wide shot" },
   fineTuning: "Fine tuning",
   minShot: "Shortest shot",
   minTalk: "Ignore remarks shorter than",

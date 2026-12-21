@@ -46,7 +46,7 @@ export const be: Messages = {
   pace: "Тэмп",
   paces: { calm: "Спакойны", balanced: "Ураўнаважаны", lively: "Жвавы", custom: "Свой" },
   cutaways: "Перабіўкі",
-  cutawaySources: { off: "Выключаны", mixed: "Слухач і агульны план", listener: "Слухач", wide: "Агульны план" },
+  cutawaySources: { off: "Выключаны", mixed: "Суразмоўца і агульны план", listener: "Суразмоўца", wide: "Агульны план" },
   fineTuning: "Тонкія налады",
   minShot: "Найкарацейшы план",
   minTalk: "Не зважаць на рэплікі, карацейшыя за",
