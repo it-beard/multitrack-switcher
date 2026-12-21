@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Multitrack Switcher banner</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1280px; height: 520px; overflow: hidden; position: relative;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f3f5;
+    background: #15171c;
+    -webkit-font-smoothing: antialiased;
+  }
+  .glow { position: absolute; inset: 0; background:
+    radial-gradient(700px 380px at 82% 18%, rgba(76,154,255,0.16), transparent 70%),
+    radial-gradient(520px 320px at 96% 96%, rgba(245,166,35,0.10), transparent 70%),
+    linear-gradient(180deg, #181b22 0%, #121419 100%); }
+  .left { position: absolute; left: 64px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
+  .chips { display: flex; margin-bottom: 22px; }
+  .chip { font-size: 12px; font-weight: 700; letter-spacing: 0.09em; padding: 6px 11px; border-radius: 6px; margin-right: 8px; border: 1px solid rgba(255,255,255,0.16); color: #c9ced8; }
+  .chip.free { background: #7ed321; border-color: #7ed321; color: #10220a; }
+  h1 { margin: 0; font-size: 58px; line-height: 1.04; letter-spacing: -0.025em; font-weight: 800; }
+  p.sub { margin: 20px 0 0 0; font-size: 21px; line-height: 1.42; color: #b4bac6; max-width: 470px; }
+  p.sub b { color: #f2f3f5; font-weight: 600; }
+  .card { position: absolute; left: 628px; top: 80px; width: 588px; height: 360px; border-radius: 14px; background: #1f2229; border: 1px solid #2f3440; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+  svg { position: absolute; left: 0; top: 0; }
+  .t-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; fill: #8b93a3; }
+  .t-note { font-size: 12.5px; fill: #aab1bf; }
+  .t-shot { font-size: 11.5px; font-weight: 700; fill: #10131a; }
+  .t-head { font-size: 12px; font-weight: 600; fill: #c9ced8; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="left">
+    <div class="chips"><span class="chip free">FREE</span><span class="chip">OPEN SOURCE</span><span class="chip">PREMIERE PRO PLUGIN</span></div>
+    <h1>Multitrack<br />Switcher</h1>
+    <p class="sub">Automatic multicam editing for podcasts. It <b>listens to every microphone</b> and <b>cuts to whoever is talking</b>.</p>
+  </div>
+  <div class="card"><svg id="art" width="588" height="360" viewBox="0 0 588 360"></svg></div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const art = document.getElementById("art");
+  const el = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; art.appendChild(n); return n; };
+  const BLUE = "#4c9aff", ORANGE = "#f5a623", GREEN = "#7ed321";
+  const X0 = 92, W = 468, TOTAL = 60, x = (t) => X0 + (t / TOTAL) * W;
+  let seed = 12345; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+  const speech = {
+    host:  [[1, 9.5], [21, 27], [30.5, 34.5], [44.5, 59]],
+    guest: [[10.3, 20.2], [27.6, 44]],
+  };
+  const shots = [
+    [0, 10, BLUE, "Host"], [10, 20.6, ORANGE, "Guest"], [20.6, 27.3, BLUE, "Host"], [27.3, 30.5, ORANGE, ""],
+    [30.5, 34.6, GREEN, "Wide"], [34.6, 44.2, ORANGE, "Guest"], [44.2, 50.6, BLUE, "Host"], [50.6, 53.6, ORANGE, ""], [53.6, 60, BLUE, "Host"],
+  ];
+
+  // Legend
+  [[BLUE, "Camera 1 · host"], [ORANGE, "Camera 2 · guest"], [GREEN, "Camera 3 · wide"]].forEach(([c, label], i) => {
+    const lx = 28 + i * 178;
+    el("rect", { x: lx, y: 27, width: 11, height: 11, rx: 2.5, fill: c });
+    el("text", { x: lx + 18, y: 37, class: "t-head" }, label);
+  });
+  el("line", { x1: 0, y1: 58, x2: 588, y2: 58, stroke: "#2f3440" });
+
+  // Microphone lanes as waveforms
+  const wave = (cy, list, color, name) => {
+    el("text", { x: 28, y: cy + 4, class: "t-label" }, name);
+    const on = (t) => list.some(([a, b]) => t >= a && t <= b);
+    const step = 0.25;
+    for (let t = 0; t < TOTAL; t += step) {
+      const talking = on(t);
+      const edge = list.some(([a, b]) => Math.abs(t - a) < 0.5 || Math.abs(t - b) < 0.5);
+      let h = talking ? (edge ? 8 : 12) + rnd() * 26 * (0.55 + 0.45 * Math.abs(Math.sin(t * 1.9))) : 2 + rnd() * 3.5;
+      el("rect", { x: x(t).toFixed(2), y: (cy - h / 2).toFixed(2), width: 1.35, height: h.toFixed(2), rx: 0.6, fill: talking ? color : "#4a505c" });
+    }
+  };
+  wave(100, speech.host, BLUE, "MIC 1");
+  wave(160, speech.guest, ORANGE, "MIC 2");
+
+  // The cut
+  el("line", { x1: 28, y1: 204, x2: 560, y2: 204, stroke: "#2f3440", "stroke-dasharray": "3 4" });
+  el("text", { x: 28, y: 250, class: "t-label" }, "THE CUT");
+  for (const [a, b, c, label] of shots) {
+    const w = x(b) - x(a) - 2;
+    el("rect", { x: (x(a) + 1).toFixed(2), y: 228, width: w.toFixed(2), height: 36, rx: 4, fill: c });
+    if (label && w > 38) el("text", { x: (x(a) + 9).toFixed(2), y: 250.5, class: "t-shot" }, label);
+  }
+  // Cut lines up through the lanes, faint
+  for (const [a] of shots.slice(1)) el("line", { x1: x(a).toFixed(2), y1: 70, x2: x(a).toFixed(2), y2: 226, stroke: "rgba(255,255,255,0.09)" });
+
+  // Notes with leader lines
+  const note = (t, width, lines, anchor) => {
+    const cx = x(t);
+    el("line", { x1: cx, y1: 268, x2: cx, y2: 300, stroke: "#5b6270" });
+    el("circle", { cx, cy: 268, r: 2.5, fill: "#aab1bf" });
+    lines.forEach((line, i) => el("text", { x: cx, y: 318 + i * 17, class: "t-note", "text-anchor": anchor || "middle" }, line));
+  };
+  note(5, 0, ["Speaker talks:", "their camera"], "start");
+  note(32.55, 0, ["Both talk:", "the wide shot"]);
+  note(52.1, 0, ["Long take: a short", "cutaway to the listener"]);
+</script>
+</body>
+</html>

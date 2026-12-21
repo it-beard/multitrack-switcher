@@ -1,0 +1,37 @@
+/* README pictures only: stand-ins for the Spectrum widgets that UXP draws itself, and a fixed panel width. */
+html { background: #232323; }
+body { -webkit-font-smoothing: antialiased; }
+sp-button, sp-action-button {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: 24px; font-size: 12px; white-space: nowrap; cursor: default;
+}
+sp-button { padding: 0 14px; border-radius: 12px; font-weight: 700; border: 2px solid transparent; }
+sp-button[variant="cta"] { background: #1473e6; color: #fff; }
+sp-button[variant="secondary"] { border-color: #b9b9b9; color: #e3e3e3; }
+sp-button[variant="secondary"][quiet] { border-color: transparent; }
+sp-action-button { padding: 0 8px; border-radius: 4px; color: #d7d7d7; }
+sp-action-button.wav { color: #9a9a9a; }
+sp-button[disabled], sp-action-button[disabled] { opacity: 0.4; }
+select, .field input:not([type="checkbox"]) {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 24px;
+  border: 1px solid #4a4a4a; border-radius: 4px; background-color: #2f2f2f; color: #e3e3e3;
+  font: inherit; padding: 0 8px; outline: none;
+}
+select {
+  padding: 0 18px 0 6px; font-size: 11.5px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23b9b9b9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 7px center;
+}
+.field input:not([type="checkbox"]) { flex: 0 0 auto; width: 64px; }
+input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; box-sizing: border-box;
+  border: 2px solid #b9b9b9; border-radius: 2px; background: transparent; position: relative;
+}
+input[type="checkbox"]:checked { background: #b9b9b9; }
+input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 2.5px; top: -0.5px; width: 3px; height: 7px;
+  border: solid #232323; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.item input[type="checkbox"] { margin: 0 8px 0 0; flex: 0 0 auto; }
+html { width: 430px; overflow: hidden; }
+html.nolog main > section:last-child { display: none; }

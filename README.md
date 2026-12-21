@@ -1,207 +1,236 @@
-# Premiere Pro Multitrack Switcher
+<h1 align="center">Multitrack Switcher</h1>
 
-Automatic camera switching for podcasts and interviews, as a panel inside Adobe Premiere Pro.
+<p align="center">
+  <b>Free, open-source automatic multicam editing for podcasts in Adobe Premiere Pro.</b><br>
+  An alternative to AutoPod that costs nothing, shows its source code, and lets you tune every decision.
+</p>
 
-The panel listens to every speaker's microphone, works out who is talking when, and cuts your multi-camera clip accordingly: the speaker's camera while they talk, the wide shot when people talk over each other, and a cutaway now and then so a long monologue does not sit on one shot.
+<p align="center">
+  <a href="https://github.com/it-beard/multitrack-switcher/releases/latest"><img src="https://img.shields.io/github/v/release/it-beard/multitrack-switcher?label=download&color=2ea44f" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/it-beard/multitrack-switcher" alt="Apache-2.0 license"></a>
+  <img src="https://img.shields.io/badge/Premiere%20Pro-27.0%2B-9999ff" alt="Premiere Pro 27.0 or newer">
+  <img src="https://img.shields.io/badge/price-free-brightgreen" alt="Free">
+</p>
 
-- [Install](#install)
-- [Use](#use)
-- [Updates](#updates)
-- [How it decides](#how-it-decides)
-- [Development](#development)
-- [Legacy desktop app (v1)](#legacy-desktop-app-v1)
+<p align="center">
+  <img src="docs/images/hero.png" width="880" alt="Multitrack Switcher: a free, open-source Premiere Pro plugin that listens to every microphone and cuts a multicam podcast to whoever is talking">
+</p>
+
+Multitrack Switcher is a panel inside Adobe Premiere Pro that edits multi-camera podcasts and interviews for you. It listens to every speaker's microphone, works out who is talking when, and cuts the cameras to match: the speaker's camera while they talk, the wide shot when people talk over each other, and a short cutaway to the listener when a monologue runs long.
+
+**[Download the latest version](https://github.com/it-beard/multitrack-switcher/releases/latest)** · [How it works](#how-it-works) · [Install](#install) · [Quick start](#quick-start) · [Settings](#settings) · [Compared with AutoPod](#multitrack-switcher-vs-autopod) · [FAQ](#faq)
+
+## Why use it
+
+<img src="docs/images/panel-demo.gif" align="right" width="350" alt="The Multitrack Switcher panel in action: choosing microphones and cameras, analysing the audio, and trying the Balanced, Lively and Calm styles on the planned cut">
+
+- **Free.** No subscription, no trial that runs out, no licence key, no account. Install it on every computer you edit on.
+- **Open source.** Apache-2.0. You can read how it decides, change it, and build your own version.
+- **Fast.** A 2 h 25 min two-camera episode takes 90 seconds to analyse and about a second to cut. [How that was measured](#how-fast-is-it).
+- **Tunable.** A pace preset for a quick start, and nine controls behind it: shortest shot, cutaways, crosstalk, speech sensitivity, microphone bleed and more.
+- **You see the cut before it is made.** The panel draws the planned cut as a timeline with numbers. Change the style and the plan updates at once, without rendering the audio again.
+- **Your edit stays safe.** The cut goes into a new sequence, and the one you had stays as it was.
+- **Predictable.** The same audio and settings always give the same cut. Nothing is random.
+- **Private.** Everything runs on your computer. Your audio never leaves it; the only thing the panel asks the internet is whether GitHub has a newer version.
+- **Updates from inside the panel.** When a new version is out, a banner offers to install it.
+
+<sub>The animation shows the real panel with a made-up conversation, rendered outside Premiere. Buttons and dropdowns look slightly different in the app.</sub>
+
+<br clear="right">
+
+## How it works
+
+1. **Open your sequence.** The panel reads its camera and microphone tracks.
+2. **Say who is where.** Tick the audio tracks that are microphones, and tell the panel which speaker each camera shows, or that it is the wide shot. It guesses `V1`/`A1`, `V2`/`A2` and so on, so often there is nothing to change.
+3. **Press Analyze.** Premiere renders each microphone on its own, the panel measures it and draws the plan: one lane per camera, one per speaker, with the number of cuts and the average shot length.
+4. **Pick a style.** Calm, Balanced or Lively, with or without cutaways. The plan redraws immediately, so you can compare before anything is cut.
+5. **Press Cut it.** A new sequence appears, cut shot by shot.
+
+Not sure yet? **Markers only** drops a marker on every planned cut instead, so you can check the plan on the real timeline. One undo removes them.
+
+<p align="center">
+  <img src="docs/images/premiere-timeline.png" width="880" alt="Premiere Pro timeline of a podcast episode after Multitrack Switcher cut it: two camera tracks razored at every change of speaker, the camera that is off screen disabled">
+</p>
+<p align="center"><sub>A real 2 h 25 min episode in Premiere Pro right after <b>Cut it</b>: both camera tracks are razored at every change of shot, and the camera that is off screen is disabled.</sub></p>
 
 ## Install
 
-You need Premiere Pro 27.0 (2027) or newer and the Creative Cloud desktop app.
+You need Adobe Premiere Pro 27.0 (2027) or newer and the Creative Cloud desktop app. It is developed and tested on macOS. It is written to run on Windows as well, but has not been tested there yet.
 
 1. Download `multitrack-switcher-<version>.ccx` from the [latest release](https://github.com/it-beard/multitrack-switcher/releases/latest).
 2. Double-click the file. Creative Cloud asks for confirmation and installs it.
-3. In Premiere Pro open **Window > UXP Plugins > Multitrack Switcher**. If the entry is missing, restart Premiere.
+3. In Premiere Pro, open a project and choose **Window > UXP Plugins > Multitrack Switcher**. If the entry is missing, restart Premiere.
 
-To build and install it from this repository instead:
+The panel docks like any other Premiere panel: drag it by its tab.
 
-```sh
-cd extension
-npm install
-npm run package          # builds release/multitrack-switcher-<version>.ccx
-npm run plugin:install   # installs it with Adobe's plugin installer
-```
+## Quick start
 
-`npm run plugin:remove` uninstalls it again.
+### 1. Prepare the timeline
 
-## Use
+Sync your cameras and microphones as you would for editing by hand. Each speaker needs a microphone on an audio track of their own, because that is how the panel tells who is talking. Any frame rate works.
 
-### Prepare the timeline
+The panel can cut two kinds of timeline. Choose between them under **Cut** at the top of the panel.
 
-The same setup as for cutting a multi-camera clip by hand:
+| Your timeline | Choose under **Cut** | Premiere Pro | What you get |
+| --- | --- | --- | --- |
+| The cameras are stacked on the video tracks of the sequence (`V1`, `V2`, ...), as clips or as nested sequences | The camera tracks of this sequence | 27.1 or newer | A copy of the sequence, named `<your sequence> - cut`, razored at every cut, with the cameras that are off screen disabled or deleted |
+| The sequence holds a multi-camera clip | A multi-camera clip | 27.0 or newer | A new sequence, named `<your sequence> - multicam cut`, in which the multi-camera clip changes angle at every cut |
 
-- A **multi-camera source sequence** with one camera per video track (`V1`, `V2`, ...) and each speaker's microphone on an audio track of its own (`A1`, `A2`, ...).
-- That sequence placed in your main sequence as a **multi-camera clip** (for a plain nested sequence: right-click the clip, **Multi-Camera > Enable**).
+Cutting camera tracks uses the razor command that Premiere Pro gained in version 27.1. In an older Premiere the panel says so and offers markers for that layout; Premiere Pro (Beta) already has the command.
 
-Any frame rate works. The clip may start anywhere in the main sequence and may be trimmed. A clip with a speed change is not supported.
+For a multi-camera clip, the multi-camera source sequence holds one camera per video track and one microphone per audio track. A plain nested sequence works too once you right-click it and choose **Multi-Camera > Enable**. The clip may start anywhere in the sequence and may be trimmed, but it must not have a speed change.
 
-### Cut
+### 2. Cut
 
-1. Open the main sequence and press **Refresh** in the panel.
-2. Under **Microphones**, tick the audio tracks that carry one person's microphone. Under **Cameras**, say who is in each picture: a speaker, the wide shot, or not a camera at all. The panel guesses `V1`/`A1`, `V2`/`A2` and so on, with leftover cameras as wide shots.
-3. Press **Analyze**. Premiere renders each microphone track on its own (the other tracks are muted for a moment and restored afterwards); the panel measures the audio and shows the planned cut as a timeline.
-4. Adjust **Style** if you like. The plan updates at once, without rendering audio again.
-5. Press **Cut it**. The project is saved, and a new sequence called `<your sequence> - multicam cut` appears with the multi-camera clip cut shot by shot. Your original sequence is not changed.
-
-**Markers only** drops a marker on every planned cut instead, which is a quick way to check a plan on the real timeline. One undo removes them.
+1. Open the sequence and press **Refresh** in the panel.
+2. Under **Microphones**, tick the audio tracks that carry one person's microphone. Under **Cameras**, say who is in each picture: a speaker, the wide shot, or not a camera at all.
+3. Press **Analyze**. For a moment the other audio tracks are muted while each microphone is rendered; the mute buttons are put back afterwards.
+4. Adjust **Style** until the plan looks right.
+5. Press **Cut it**, or **Markers only**.
 
 Good to know:
 
-- The new sequence is brought in from a copy of the project file, so Premiere also adds a copy of the multi-camera source sequence next to it.
-- If importing fails, or if you choose **Result > Separate project file**, the cut is written to `<project> - multicam cut.prproj` next to your project.
-- **Use WAV...** next to a microphone lets you measure a rendered WAV file instead of the track. It must start where the multi-camera source sequence starts.
+- **Use WAV...** next to a microphone measures a WAV file you rendered yourself instead of the track. It must start where the sequence with the cameras starts.
+- For a multi-camera clip, the new sequence is brought in from a copy of the project file, so Premiere also adds a copy of the multi-camera source sequence next to it. With **Result > Separate project file**, or if the import fails, the cut is saved as `<project> - multicam cut.prproj` next to your project.
+- Cutting camera tracks is the mode used on real episodes so far. Cutting a multi-camera clip is covered by automated tests on real project files but has seen less use in real sessions. If something goes wrong there, please [open an issue](https://github.com/it-beard/multitrack-switcher/issues).
 
-### Camera tracks without a multi-camera clip
+## Settings
 
-If the open sequence has the cameras stacked directly on its video tracks, the panel can razor those tracks and disable (or delete) whatever is off screen. This needs the razor API of Premiere Pro 27.1 or newer; in 27.0 the panel offers markers for this layout and explains why.
+<p align="center">
+  <img src="docs/images/panel-settings.png" width="430" alt="The fine tuning controls of Multitrack Switcher: shortest shot, ignored remarks, cut lead, wide shot on crosstalk, cutaway timing and length, speech sensitivity and microphone bleed rejection">
+</p>
 
-### Settings
+Settings are remembered between sessions. **Reset to defaults** brings back the values below.
 
-| Setting | What it does |
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Pace | Balanced | Calm, Balanced or Lively. Sets the four timing values in the table below it in one go. |
+| Cutaways | Listener and wide shot | What to show when one person talks for a long time: the listener, the wide shot, both in turn, or nothing. |
+| Shortest shot | 2 s | No shot is shorter than this. |
+| Ignore remarks shorter than | 1 s | A "yeah" or a laugh does not earn a cut. |
+| Cut ahead of the first word | 150 ms | Cuts land slightly before the speaker starts, as an editor would place them. |
+| Wide shot when people talk over each other for | 1.5 s | Crosstalk longer than this goes to the wide shot. `0` switches that off. |
+| Cutaway when a shot is longer than | 35 s | How long one shot may last before a cutaway. |
+| Cutaway length | 3.5 s | How long the cutaway stays before returning to the speaker. |
+| Speech sensitivity | 0 dB (automatic) | Raise it if quiet speech is missed, lower it if noise is taken for speech. |
+| Microphone bleed rejection | 6 dB | How much louder a voice must be on its own microphone than on the others to count as that person speaking. |
+| Result (multi-camera clip) | New sequence in this project | Or a separate project file. |
+| Unused angles (camera tracks) | Disable | Or delete the clips that are off screen. |
+| Work on a copy of the sequence (camera tracks) | On | Leaves your sequence as it was. |
+
+What the pace presets set:
+
+| Pace | Shortest shot | Ignore remarks shorter than | Cutaway after | Cutaway length |
+| --- | --- | --- | --- | --- |
+| Calm | 3.5 s | 1.8 s | 50 s | 4.5 s |
+| Balanced | 2 s | 1 s | 35 s | 3.5 s |
+| Lively | 1.2 s | 0.6 s | 20 s | 2.5 s |
+
+## Multitrack Switcher vs AutoPod
+
+[AutoPod](https://www.autopod.fm/) is a well-known paid plugin for automatic multicam podcast editing. Multitrack Switcher does the same core job, the multi-camera edit, as a free and open-source project. This is how they compare.
+
+| | Multitrack Switcher | AutoPod |
+| --- | --- | --- |
+| Price | Free | $29 per month, or $313.20 per year; 30-day trial on the monthly plan |
+| Source code | Open, Apache-2.0 | Closed |
+| Licence | None: no key, no account, any number of computers | A licence key, one computer per licence |
+| Controls for the cut | Pace preset, cutaway source, shortest shot, ignored remarks, cut lead, crosstalk to wide shot, cutaway timing and length, speech sensitivity, microphone bleed rejection | Its site lists the editing method, the frequency of wide shots and saved presets |
+| How the cut is applied | New multicam sequence; or razor and disable or delete; or markers only | Standard cutting, multicam, or enable/disable |
+| Speed | 2 h 25 min episode: 90 s to analyse, about 1 s to cut ([measured](#how-fast-is-it)) | No published figures |
+| Camera set-ups | Any number of cameras and microphones; each camera is one speaker's shot or a wide shot | Up to 10 cameras and 10 microphones; solo, two-, three- and four-shots and wide shots |
+| Premiere Pro versions | 27.0 (2027) and newer | 2023 and newer |
+| Other editors | None | DaVinci Resolve |
+| Other tools | None: it does the multicam edit and nothing else | Social Clip Creator, Jump Cut Editor |
+| Kind of plugin | UXP panel (**Window > UXP Plugins**) | Extension panel (**Window > Extensions**) |
+
+In short, choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro or on DaVinci Resolve, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.
+
+<sub>The AutoPod column is taken from autopod.fm and its store page as they were on 21 December 2026. If something there has changed, please open an issue. Multitrack Switcher is an independent project and is not affiliated with AutoPod.</sub>
+
+### How fast is it
+
+Measured on a real episode, not a demo: 2 hours 25 minutes, 25 fps, two cameras and two microphones, on an M3 Max MacBook Pro.
+
+| Step | Time |
 | --- | --- |
-| Pace | Calm, balanced or lively: presets for the four numbers below. |
-| Cutaways | What to show during a long shot: the listener, the wide shot, both in turn, or nothing. |
-| Shortest shot | No shot is shorter than this. |
-| Ignore remarks shorter than | A "yeah" or a laugh does not earn a cut. |
-| Cut ahead of the first word | Cuts land slightly before the speaker starts. |
-| Wide shot when people talk over each other for | Crosstalk longer than this goes to the wide shot; `0` switches that off. |
-| Cutaway when a shot is longer than / Cutaway length | When and for how long to cut away from a monologue. |
-| Speech sensitivity | Raise it if quiet speech is missed, lower it if noise is taken for speech. `0` is automatic. |
-| Microphone bleed rejection | How much louder a voice must be on its own microphone than on the others. |
+| Premiere renders the two microphones | 43 s each |
+| The panel measures each microphone | 2 s each |
+| Planning the 480 changes of camera | Instant |
+| **From pressing Analyze to a finished plan** | **90 s** |
+| Trying another pace or cutaway style | Instant; no audio is rendered again |
+| **Cut it**: 960 razor cuts on two camera tracks, 481 clips switched | **About 1 s** |
 
-## Updates
-
-The panel looks at the [releases of this repository](https://github.com/it-beard/multitrack-switcher/releases) when it starts (at most every 12 hours) and when you press **Updates**. If a release with a higher version carries a `.ccx` file, a banner appears. **Install update** downloads the package and hands it to Creative Cloud, which installs it over the old version; restart Premiere afterwards.
-
-Publishing a new version (maintainers):
-
-```sh
-cd extension
-npm version 2.1.0 --no-git-tag-version      # also becomes the plugin's version
-git commit -am "Multitrack Switcher 2.1.0" && git push
-npm run release -- --notes "What changed"   # tests, builds, creates the GitHub release with the .ccx
-```
-
-`npm run release -- --dry-run` shows what would be published. The repository that is checked for updates is set in `extension/src/config.ts`.
+Almost all of the waiting is Premiere rendering audio. That is why the panel asks for a small 16 kHz mono file per microphone and nothing else. AutoPod publishes no timings to set against this. The author of this project has used both and finds Multitrack Switcher faster; both are free to try, so you can time them on your own footage.
 
 ## How it decides
 
-- **Who is speaking.** Loudness is measured in 10 ms steps with low rumble filtered out. Each microphone gets its own threshold from its own noise floor and speech level, so gain differences between microphones do not matter. A voice that is merely picked up by the neighbour's microphone is recognised by comparing the levels between microphones and is not counted as speech there.
-- **Which camera.** Short pauses are bridged into turns, and remarks that are too short are ignored. One speaker gets their camera, lasting crosstalk gets the wide shot, silence keeps the current shot. Shots that would be too short are merged, and long shots get a cutaway that starts at the end of a phrase.
-- **The cut itself.** Premiere has no scripting call for switching the angle of a multi-camera clip, so the panel edits a copy of the project file, just as the v1 app did, and imports the result. Project objects are located through an index of the file rather than by text search, clip effects are copied to every piece, and anything the panel does not understand is left byte for byte as Premiere wrote it.
+- **Who is speaking.** Loudness is measured in 10 ms steps with low rumble filtered out. Each microphone gets its own threshold from its own noise floor and speech level, so it does not matter if one microphone is set louder than another. A voice that is merely picked up by the neighbour's microphone is recognised by comparing the levels between microphones, and is not counted as speech there.
+- **Which camera.** Short pauses are bridged into turns, and remarks that are too short are ignored. One speaker gets their camera, lasting crosstalk gets the wide shot, and silence keeps the current shot. Shots that would be too short are merged, and long shots get a cutaway that starts at the end of a phrase.
+- **Where the cut lands.** Every cut is snapped to a frame of your sequence and placed a little ahead of the first word.
 
-The same input always gives the same cut: nothing is random.
+## FAQ
 
-## Development
+**Is there a free alternative to AutoPod?**
+Yes, for the multi-camera edit: that is what this project is. It is free, open source, and runs as a panel inside Premiere Pro 27.0 or newer.
 
-Everything lives in [`extension/`](extension/) and is written in TypeScript.
+**Is it really free? What is the catch?**
+It is free and licensed under Apache-2.0. There is no paid tier, no account and no licence key. The catch is its scope: it does the multicam edit only, and it needs a recent Premiere Pro.
 
-| Path | Contents |
-| --- | --- |
-| `src/core/` | Pure logic with no Premiere dependency: WAV reading, speech detection, the director, frame planning, the project-file rewrite, version comparison. |
-| `src/host/` | Everything that talks to Premiere and the UXP runtime: sequences, audio export, applying a plan, updates. |
-| `src/ui/` | The panel. |
-| `src/dev/selftest.ts` | A self-test that runs inside Premiere (see below). |
-| `plugin/` | Manifest, markup, styles, icons and the audio export preset. |
-| `scripts/` | Build, package, install, release. |
-| `test/` | Unit tests, plus an end-to-end test that runs the bundled panel against a stand-in for Premiere. |
+**Can it replace AutoPod?**
+It replaces AutoPod's Multi-Camera Editor. It has no counterpart to the Social Clip Creator or the Jump Cut Editor.
 
-```sh
-npm test            # all tests (Node 24 runs the TypeScript directly)
-npm run typecheck
-npm run watch       # rebuild dist/ on change, for loading with the UXP Developer Tool
-npm run selftest    # see below
-```
+**Which versions of Premiere Pro does it work with?**
+Premiere Pro 27.0 (2027) and newer. Cutting camera tracks directly needs 27.1 or newer; cutting a multi-camera clip and placing markers work in 27.0. For older versions there is the [legacy desktop app](docs/legacy-desktop-app.md), which is far more limited.
 
-`npm run selftest` checks the plugin in the Premiere Pro that is running on your machine. It generates three short test videos with ffmpeg, installs a self-test build, and that build creates a throwaway project, runs the real audio export, speech detection, markers and multicam cut, exports a frame from every shot, and closes the project again. It refuses to start while any project is open. Afterwards the normal build is installed again.
+**Does it work with DaVinci Resolve, Final Cut Pro or CapCut?**
+No, only with Adobe Premiere Pro.
 
-The panel keeps a log of its last session and a note about its environment in the plugin's data folder (macOS: `~/Library/Application Support/Adobe/UXP/PluginsStorage/PPRO/<version>/External/com.itbeard.multitrackswitcher/PluginData/`). **Copy** in the panel's log section puts the same log on the clipboard.
+**Does it work on Windows?**
+It is written for macOS and Windows and is tested on macOS. If something does not work on Windows, please open an issue.
 
-### What has been verified
+**How many cameras and speakers can it handle?**
+There is no fixed limit. Every microphone track can be a speaker and every video track can be a camera. Several cameras can show the same speaker, and a speaker does not need a camera of their own.
 
-- The test suite, including the end-to-end run against the stand-in for Premiere.
-- The project-file rewrite on real project files of up to 67 MB (project format versions 41, 45 and 46; 46 is what Premiere Pro 27.0 writes): well-formed result, no duplicate object ids, no dangling references.
-- In Premiere Pro 27.0.1: installing and removing the package, loading the panel, reading the project state, file access and the update check.
-- Not yet run in a real Premiere session: the audio export with the bundled preset, and importing the cut sequence. `npm run selftest` covers exactly these.
+**Can a camera show two people?**
+A camera is either one speaker's shot or a wide shot of everyone. A two-shot of some of the speakers has no role of its own yet; mark it as the wide shot or as one speaker's camera.
 
-## Legacy desktop app (v1)
+**Do I need one microphone per person?**
+Yes. The panel decides by comparing the microphones, so everyone on one shared microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine; that is what the bleed rejection is for. Remote recordings with one clean track per person work as well.
 
-The original version is a stand-alone .NET app that works on a `.prproj` file and two rendered WAV files. It is still in this repository (`PRProjMulticamCreator/`, `Published/`) and described below; the panel above replaces it.
+**Does it change my original sequence?**
+No. The cut is made in a new sequence, unless you untick **Work on a copy of the sequence** when cutting camera tracks. Markers are added to the open sequence, and one undo removes them.
 
-Multi-cam track switcher for Premier Pro. Helps you switch video tracks for podcasts and two-person interviews shot with two or three cameras.
+**Does my audio leave my computer?**
+No. Premiere renders each microphone to a temporary file on your disk, the panel measures it and deletes it. The only network request is the check for a new version on GitHub.
 
-Technologies used: `Avalonia UI` & `.NET 7`
+**Does it need to be online?**
+No. Without a connection only the update check is skipped.
 
-<img src="https://user-images.githubusercontent.com/45439635/232473909-b7f01408-d5b2-4672-b5be-2e3e24d88b36.png" width="500" />
+## Troubleshooting
 
-#### How it works
-The program analyzes your `.prproj` file and the two audio tracks (from the primary and secondary recording participants). Then, based on this information, the program generates the resulting `.prproj` file with multiple cameras switching in multi-cam sequence.
+- **The panel is not in the menu.** Restart Premiere and look under **Window > UXP Plugins**. If it is still missing, install the `.ccx` again.
+- **"No speech found on ..."** Check that the right audio tracks are ticked, or raise **Speech sensitivity** under **Fine tuning**.
+- **It cuts to the wrong person.** Check under **Cameras** that each camera is assigned to the right microphone. If one microphone picks up a lot of the other voice, raise **Microphone bleed rejection**.
+- **Too many cuts, or too few.** Try another **Pace**, or change **Shortest shot** and **Ignore remarks shorter than**.
+- **"Cut it" is greyed out for camera tracks.** Your Premiere is older than 27.1. Use **Markers only**, or put the cameras into a multi-camera clip and cut that.
+- **A nested sequence is not accepted as a multi-camera clip.** Right-click the clip in the timeline and choose **Multi-Camera > Enable**.
+- **Anything else.** Press **Copy** in the panel's log section and paste the log into a [new issue](https://github.com/it-beard/multitrack-switcher/issues).
 
-Basically, the program switches on the camera from track `V1`, if the primary speaker speaks, and the camera from the track `V2`, if the secondary speaker speaks. If the speakers speak together, the program switches on camera 1 and camera 2 in turn (if the `three cameras` mode is selected, the camera from track `V3` is switched on). Also, the program knows how to split long frames (more than 45 seconds) with plans from other cameras.
+## Updating and removing
 
+The panel looks for a new version when it starts, at most every 12 hours, and when you press **Updates**. If there is one, a banner appears; **Install update** downloads the package and hands it to Creative Cloud. Restart Premiere afterwards.
 
-### How to start
-#### Prerequisite
-* The sequence is `25 frames per second`. This is necessary for proper synchronization. The program does not currently support other frame rates.
+To remove the panel, open the Creative Cloud desktop app, go to **Plugins > Manage plugins** and uninstall it there.
 
-![image](https://user-images.githubusercontent.com/45439635/232479330-0fb90ad2-7ceb-4bcc-a91e-30b4e66f8cb6.png)
+## For developers
 
-* The nested multi-camera sequence is located on track `V1`.
+The panel is written in TypeScript and lives in [`extension/`](extension/). Building, testing and releasing are described in [extension/README.md](extension/README.md). Bug reports and pull requests are welcome.
 
-![image](https://user-images.githubusercontent.com/45439635/231892845-914c03f9-c2c0-4132-964a-94847b95c356.png)
+The first version of this project, a stand-alone .NET app that works on project files, is still in the repository: see [docs/legacy-desktop-app.md](docs/legacy-desktop-app.md).
 
-* Inside the nested multi-cam sequence:
-  * Track `V1` - primary speaker video 
-  * Track `V2` - secondary speaker video
-  * Track `V3` - master-plan video (for `three-camera mode`)
-  ![image](https://user-images.githubusercontent.com/45439635/232479131-2d1ba356-0edf-4c4d-862c-91f77ac34fc4.png)
-* Render the full sound track for the primary speaker (`.wav`, `48000 Hz`)
-* Render the full sound track for the secondary speaker (`.wav`, `48000 Hz`)
-   * Both tracks must have the same duration as the nested multi-camera sequence
-![image](https://user-images.githubusercontent.com/45439635/231892845-914c03f9-c2c0-4132-964a-94847b95c356.png)
-   * You do not need to include these tracks in your `.prprog` as in the picture above - the picture simply illustrates the same duration of the nested tracks and the audio tracks.
+## License
 
-#### Two-camera workflow (good for podcasters)
-* Select your `.prproj` file, `.wav` tracks for primary and secondary speaker. Click to `"Let's CUT IT!"` button. 
-* After a while (10 - 100 seconds) the program will prompt you to save the result to the `.prproj` file. Save it in the `.prproj` folder of the original file. Then open this new `.prproj` file in Premier Pro and have fun! 😎
+[Apache-2.0](LICENSE).
 
-The result multi-cam will be shown smtg like this:
-![image](https://user-images.githubusercontent.com/45439635/231901602-985dc43a-13d4-4591-843f-42d0810d8580.png)
-
-#### Three-camera workflow (good for interviews)
-* Select your `.prproj` file, `.wav` tracks for primary and secondary speakers. Click to `"Let's CUT IT!"` button.
-* Set the `three-camera mode` by pressing the `Three (with master plan)` radio button.
-
-   <img src="https://user-images.githubusercontent.com/45439635/232481189-6257cb08-eb1c-4d32-8c13-8ab9ba90c504.png" width="150" />
-* Select preferred dilute mode
-   * `TwoCameras` - using the plans of one of the speakers to dilute
-   * `ThreeCameras` - using master-plans to dilute
-   * `Random` - using random plans to dilute
-   
-   <img src="https://user-images.githubusercontent.com/45439635/232481481-366c98e3-7c1a-4840-aa71-08c83086c934.png" width="150" />
-* After a while (10 - 100 seconds) the program will prompt you to save the result to the `.prproj` file. Save it in the `.prproj` folder of the original file. Then open this new `.prproj` file in Premier Pro and have fun! 😎
-
-
-#### Tune settings
-* You can change the `detection sensitivity` for the primary and secondary speakers. The value should be between 1 and 0. A higher number means higher sensitivity. We suggest starting with the default value. The value can be fractional (e.g. `0.065`).
-* You can change the `number of dilution iterations`. A dilution iteration is needed to dilute long frames with other plans. A long frame is any frame longer than 45 seconds. At each iteration, the long frames are split in half and diluted with a frame from another camera. Accordingly, it may take several iterations to divide a long monologue. We recommend that you start with value 3.
-   * `Zero` means that you have disabled the dilution process.
-* You can change the `duration` of the `dilution frame` (from 1 to 40 seconds).
-
-
-
-### How to run
-#### On Mac
-* Go to the `multitrack-switcher/Published/Mac/` folder and just run `PRProjMulticamCreator` - this is the compiled Mac version of the program.
-  * Allow apps not from the App Store to open on your Mac ([how to](https://macpaw.com/how-to/unidentified-developer-mac)).
-  * You may need to install [.NET 7 runtime](https://dotnet.microsoft.com/en-us/download/dotnet/7.0 ) on your computer.
-* Compile final program from source files (you will need [.NET 7 environment](https://dotnet.microsoft.com/en-us/download/dotnet/7.0))
-
-#### On Windows or Linux
-* Compile final program from source files (you will need [.NET 7 environment](https://dotnet.microsoft.com/en-us/download/dotnet/7.0))
+Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by either of them.
