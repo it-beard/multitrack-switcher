@@ -1,5 +1,7 @@
 <h1 align="center">Multitrack Switcher<br><sub>Free, open-source AutoPod alternative for Adobe Premiere Pro</sub></h1>
 
+<p align="center"><b>English</b> · <a href="README.be.md">Беларуская</a></p>
+
 <p align="center">
   <b>Automatic multicam editing for podcasts and interviews.</b><br>
   It listens to every microphone and cuts to whoever is talking. No subscription, no licence key, and every decision is yours to tune.

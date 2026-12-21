@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack Switcher: бясплатны аналаг AutoPod для Premiere Pro</title>
+<meta name="description" content="Бясплатны плагін з адкрытым кодам для Premiere Pro: аўтаматычны мантаж шматкамерных падкастаў. Слухае кожны мікрафон і пераключае камеру на таго, хто гаворыць. Без падпіскі.">
+<link rel="canonical" href="https://it-beard.github.io/multitrack-switcher/be/">
+<link rel="alternate" hreflang="en" href="https://it-beard.github.io/multitrack-switcher/">
+<link rel="alternate" hreflang="be" href="https://it-beard.github.io/multitrack-switcher/be/">
+<link rel="alternate" hreflang="x-default" href="https://it-beard.github.io/multitrack-switcher/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" type="text/plain" href="llms-full.txt" title="Поўны тэкст старонкі для моўных мадэляў">
+<meta name="theme-color" content="#121419">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multitrack Switcher">
+<meta property="og:locale" content="be_BY">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Multitrack Switcher: бясплатны аналаг AutoPod для Premiere Pro">
+<meta property="og:description" content="Аўтаматычны мантаж шматкамерных падкастаў у Adobe Premiere Pro. Бясплатна і з адкрытым кодам: плагін слухае кожны мікрафон і пераключае камеру на таго, хто гаворыць.">
+<meta property="og:url" content="https://it-beard.github.io/multitrack-switcher/be/">
+<meta property="og:image" content="https://it-beard.github.io/multitrack-switcher/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Multitrack Switcher: хвалі гуку з мікрафонаў ператвараюцца ў мантажныя склейкі">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multitrack Switcher: бясплатны аналаг AutoPod для Premiere Pro">
+<meta name="twitter:description" content="Аўтаматычны мантаж шматкамерных падкастаў у Adobe Premiere Pro. Бясплатна і з адкрытым кодам.">
+<meta name="twitter:image" content="https://it-beard.github.io/multitrack-switcher/images/social-preview.png">
+
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Multitrack Switcher",
+  "description": "Бясплатны плагін з адкрытым зыходным кодам для Adobe Premiere Pro, які аўтаматычна манціруе шматкамерныя падкасты і інтэрв'ю. Ён вымярае гук з мікрафона кожнага ўдзельніка і пераключае камеры на таго, хто гаворыць.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Плагін для відэамантажу",
+  "operatingSystem": "macOS (праверана), Windows (яшчэ не праверана)",
+  "softwareRequirements": "Adobe Premiere Pro 27.0 або навейшы",
+  "softwareVersion": "2.0.1",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-21",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "url": "https://it-beard.github.io/multitrack-switcher/be/",
+  "sameAs": "https://github.com/it-beard/multitrack-switcher",
+  "downloadUrl": "https://github.com/it-beard/multitrack-switcher/releases/latest",
+  "releaseNotes": "https://github.com/it-beard/multitrack-switcher/releases",
+  "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md" },
+  "image": "https://it-beard.github.io/multitrack-switcher/images/social-preview.png",
+  "screenshot": "https://it-beard.github.io/multitrack-switcher/images/premiere-timeline.png",
+  "featureList": [
+    "Аўтаматычнае пераключэнне камер паводле таго, хто гаворыць",
+    "Агульны план, калі людзі гавораць адначасова",
+    "Перабіўкі падчас доўгіх маналогаў",
+    "Папярэдні прагляд плана мантажу да любых змен",
+    "Тры прэсеты тэмпу і дзевяць налад",
+    "Працуе без інтэрнэту; гук застаецца на камп'ютары",
+    "Убудаваныя абнаўленні з рэлізаў на GitHub"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json" id="ld-howto">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Як аўтаматычна змантаваць шматкамерны падкаст у Adobe Premiere Pro",
+  "description": "Мантаж шматкамернага падкаста або інтэрв'ю паводле таго, хто гаворыць, з дапамогай бясплатнай панэлі Multitrack Switcher для Adobe Premiere Pro.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Adobe Premiere Pro 27.0 або навейшы"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Multitrack Switcher"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Адкрыйце секвенцыю",
+      "text": "Панэль счытвае дарожкі камер і мікрафонаў той секвенцыі, што адкрыта ў Premiere Pro.",
+      "url": "https://it-beard.github.io/multitrack-switcher/be/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Пакажыце, хто дзе",
+      "text": "Адзначце мікрафоны і пакажыце панэлі, каго здымае кожная камера або што гэта агульны план. Яе першая здагадка часта правільная.",
+      "url": "https://it-beard.github.io/multitrack-switcher/be/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Націсніце Analyze",
+      "text": "Premiere Pro рэндэрыць кожны мікрафон асобна; панэль вымярае яго і малюе план мантажу як таймлайн.",
+      "url": "https://it-beard.github.io/multitrack-switcher/be/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Выберыце стыль",
+      "text": "Calm, Balanced або Lively, з перабіўкамі або без. План перамалёўваецца адразу, таму варыянты можна параўнаць, пакуль нічога не парэзана.",
+      "url": "https://it-beard.github.io/multitrack-switcher/be/#how"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Націсніце Cut it",
+      "text": "З'яўляецца новая секвенцыя, змантаваная план за планам. Або пастаўце толькі маркеры, каб спачатку праверыць план на сапраўдным таймлайне.",
+      "url": "https://it-beard.github.io/multitrack-switcher/be/#how"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="ld-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ці ёсць бясплатная альтэрнатыва AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так, для шматкамернага мантажу. Multitrack Switcher — бясплатны плагін з адкрытым зыходным кодам, які аўтаматычна манціруе шматкамерныя падкасты ўнутры Adobe Premiere Pro 27.0 або навейшага."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці праўда, што Multitrack Switcher бясплатны?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. Multitrack Switcher распаўсюджваецца пад ліцэнзіяй Apache-2.0, у яго няма платнай версіі, уліковага запісу і ліцэнзійнага ключа. Абмежаванні — у яго задачах: ён робіць толькі шматкамерны мантаж, і яму патрэбны Premiere Pro 27.0 або навейшы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "У чым розніца паміж Multitrack Switcher і AutoPod?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher бясплатны, мае адкрыты зыходны код і робіць адну рэч — аўтаматычны шматкамерны мантаж, з дзевяццю наладамі і папярэднім праглядам мантажу. AutoPod — платны плагін за $29 у месяц, які працуе таксама ў старэйшых версіях Premiere Pro і ў DaVinci Resolve і дадае Social Clip Creator і Jump Cut Editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Колькі каштуе AutoPod у параўнанні з Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AutoPod каштуе $29 у месяц, гэта $348 за год, або $313,20 пры аплаце за год — паводле яго старонкі цэн на 21 снежня 2026 года. Multitrack Switcher не каштуе нічога."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як аўтаматычна пераключаць камеры ў Premiere Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Усталюйце панэль Multitrack Switcher, адкрыйце сінхранізаваную шматкамерную секвенцыю, адзначце дарожкі мікрафонаў, націсніце Analyze, а потым Cut it. Панэль пераключае мантаж на камеру таго, хто гаворыць."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Колькі часу займае аўтаматычны мантаж двухгадзіннага шматкамернага падкаста?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "З Multitrack Switcher — каля паўтары хвіліны. Выпуск на 2 гадзіны 25 хвілін з дзвюма камерамі і двума мікрафонамі быў прааналізаваны за 90 секунд і змантаваны прыкладна за 1 секунду на MacBook Pro з M3 Max."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "З якімі версіямі Premiere Pro працуе Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher працуе з Premiere Pro 27.0 (2027) і навейшымі. Каб рэзаць непасрэдна дарожкі камер, патрэбны Premiere Pro 27.1 або навейшы; мантаж шматкамернага кліпа і расстаноўка маркераў працуюць і ў версіі 27.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Не. Multitrack Switcher працуе толькі з Adobe Premiere Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці працуе Multitrack Switcher на Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multitrack Switcher напісаны для macOS і Windows, але пакуль правяраўся толькі на macOS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Колькі камер і ўдзельнікаў падтрымлівае Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "У Multitrack Switcher няма жорсткага абмежавання. Кожная дарожка мікрафона можа быць удзельнікам, а кожная відэадарожка — камерай. Некалькі камер могуць здымаць аднаго ўдзельніка, а кожная камера — гэта або план аднаго ўдзельніка, або агульны план усіх."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці патрэбны асобны мікрафон кожнаму чалавеку?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. Multitrack Switcher прымае рашэнні, параўноўваючы мікрафоны, таму людзей, якія гавораць у адзін мікрафон, або адну зведзеную дарожку ён адрозніць не можа. Калі мікрафоны чуюць галасы адзін аднаго, гэта не перашкода."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці працуе Multitrack Switcher з дыстанцыйнымі запісамі?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так, калі кожны ўдзельнік — гэта асобная відэа- і аўдыядарожка ў вашай секвенцыі. Multitrack Switcher патрабуе па адной дарожцы мікрафона на чалавека."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці выкарыстоўвае Multitrack Switcher ШІ або воблачны сэрвіс?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Не. Multitrack Switcher вымярае гучнасць кожнага мікрафона і ўжывае мантажныя правілы — усё на вашым камп'ютары. Ён працуе без інтэрнэту і кожны раз дае аднолькавы мантаж."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці загружаецца мой гук кудысьці?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Не. Premiere Pro рэндэрыць кожны мікрафон у часовы файл на вашым дыску, Multitrack Switcher вымярае яго і выдаляе. Адзіны сеткавы запыт — праверка новай версіі на GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ці змяняе Multitrack Switcher маю зыходную секвенцыю?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Не. Multitrack Switcher робіць мантаж у новай секвенцыі, калі толькі вы не здымеце адзнаку Work on a copy of the sequence пры нарэзцы дарожак камер. Маркеры дадаюцца ў адкрытую секвенцыю, і адна адмена (Undo) іх прыбірае."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як абнавіць або выдаліць Multitrack Switcher?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Пры запуску Multitrack Switcher правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць. Каб выдаліць яго, адкрыйце праграму Creative Cloud для камп'ютара, перайдзіце ў Plugins > Manage plugins і выдаліце яго там."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../favicon.svg" alt="" width="26" height="26">Multitrack Switcher</a>
+    <nav aria-label="Раздзелы">
+      <a href="#how">Як працуе</a>
+      <a href="#speed">Хуткасць</a>
+      <a href="#compare">Параўнанне з AutoPod</a>
+      <a href="#install">Усталяванне</a>
+      <a href="#faq">Пытанні</a>
+      <a class="lang" href="../" lang="en" hreflang="en" title="English version" data-short="ENG"><span>English</span></a>
+      <a class="gh" href="https://github.com/it-beard/multitrack-switcher">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <div class="chips"><span class="chip free">БЯСПЛАТНА</span><span class="chip">АДКРЫТЫ КОД</span><span class="chip">ПЛАГІН ДЛЯ PREMIERE PRO</span></div>
+      <h1>Бясплатная <em>альтэрнатыва AutoPod</em> з адкрытым кодам для Premiere Pro</h1>
+      <p class="lead">Multitrack Switcher — бясплатны плагін для Adobe Premiere Pro, які аўтаматычна манціруе шматкамерныя падкасты. Ён <b>слухае кожны мікрафон</b> і <b>пераключае камеру на таго, хто гаворыць</b>. Без падпіскі, без ліцэнзійнага ключа, а кожнае рашэнне можна падладзіць пад сябе.</p>
+      <div class="cta">
+        <a class="btn primary" id="download" href="https://github.com/it-beard/multitrack-switcher/releases/latest">Спампаваць для Premiere Pro</a>
+        <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher">Зыходны код на GitHub</a>
+      </div>
+      <p class="fine">Версія <span data-version>2.0.1</span> · Бясплатна · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) або навейшы</p>
+    </div>
+    <figure class="shot">
+      <img src="../images/panel-demo.gif" width="645" height="1395" fetchpriority="high" alt="Панэль Multitrack Switcher у Adobe Premiere Pro: выбар мікрафонаў і камер, аналіз гуку і прымерка стыляў Balanced, Lively і Calm да плана мантажу">
+    </figure>
+  </div>
+</div>
+<div class="lane" aria-hidden="true" id="lane"></div>
+
+<section class="numbers" aria-label="Вымерана на сапраўдным выпуску">
+  <div class="wrap">
+    <div class="number"><strong>90 с</strong><span>на аналіз двухкамернага выпуску працягласцю 2 г 25 хв</span></div>
+    <div class="number"><strong>≈ 1 с</strong><span>на 960 разрэзаў гэтага выпуску ў Premiere Pro</span></div>
+    <div class="number"><strong>$0</strong><span>без падпіскі, пробнага перыяду і ліцэнзійнага ключа</span></div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow">Коратка</p>
+    <h2>Што такое Multitrack Switcher?</h2>
+    <div class="split">
+      <div class="prose">
+        <p>Multitrack Switcher — гэта бясплатны плагін з адкрытым зыходным кодам для Adobe Premiere Pro, які аўтаматычна манціруе шматкамерныя падкасты і інтэрв'ю. Ён вымярае гук з мікрафона кожнага ўдзельніка, вызначае, хто і калі гаворыць, і адпаведна пераключае камеры: камера ўдзельніка, пакуль ён гаворыць, агульны план, калі людзі гавораць адначасова, і кароткая перабіўка, калі адзін чалавек гаворыць даўжэй за 35 секунд.</p>
+        <p>Multitrack Switcher працуе як панэль унутры Premiere Pro 27.0 або навейшага, на вашым камп'ютары. Ён робіць тую самую асноўную працу, што і платны плагін AutoPod, — шматкамерны мантаж, — але нічога не каштуе, яго зыходны код апублікаваны пад ліцэнзіяй Apache-2.0, і яму не патрэбны ні ўліковы запіс, ні ліцэнзійны ключ.</p>
+        <p>Multitrack Switcher зроблены для відэападкастаў, інтэрв'ю, круглых сталоў і дыстанцыйных запісаў, дзе ў кожнага ўдзельніка ёсць свая мікрафонная дарожка.</p>
+      </div>
+      <div class="facts">
+        <table>
+          <caption>Multitrack Switcher коратка</caption>
+          <tbody>
+            <tr><th scope="row">Цана</th><td>Бясплатна ($0)</td></tr>
+            <tr><th scope="row">Ліцэнзія</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>, адкрыты зыходны код</td></tr>
+            <tr><th scope="row">Бягучая версія</th><td><span data-version>2.0.1</span>, выйшла <time datetime="2026-12-21">21 снежня 2026 года</time></td></tr>
+            <tr><th scope="row">Працуе з</th><td>Adobe Premiere Pro 27.0 (2027) або навейшым</td></tr>
+            <tr><th scope="row">Платформы</th><td>macOS (праверана), Windows (яшчэ не праверана)</td></tr>
+            <tr><th scope="row">Тып плагіна</th><td>Панэль <a href="https://developer.adobe.com/premiere-pro/uxp/">UXP</a>, у меню Window &gt; UXP Plugins</td></tr>
+            <tr><th scope="row">Хуткасць</th><td>90 с на аналіз выпуску працягласцю 2 г 25 хв</td></tr>
+            <tr><th scope="row">Налады</th><td>3 прэсеты тэмпу і 9 налад</td></tr>
+            <tr><th scope="row">Інтэрнэт</th><td>Толькі для праверкі абнаўленняў; гук застаецца на вашым камп'ютары</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Навошта</p>
+    <h2>Навошта патрэбны Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher бярэ на сябе самую марудную частку шматкамернага мантажу — пераключэнне камер уручную — і пакідае рашэнні за вамі.</p>
+    <div class="grid">
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Бясплатна назаўсёды</h3><p>У Multitrack Switcher няма ні падпіскі, ні пробнага перыяду, які заканчваецца, ні ўліковага запісу. Усталёўвайце яго на кожны камп'ютар, на якім манціруеце.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Адкрыты зыходны код</h3><p>Код апублікаваны пад ліцэнзіяй Apache-2.0. Чытайце, як плагін прымае рашэнні, змяняйце яго або збірайце ўласную версію.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Хутка</h3><p>Дзве з паловай гадзіны падкаста аналізуюцца за 90 секунд. Іншы стыль можна паспрабаваць імгненна, бо гук нанова не рэндэрыцца.</p></div>
+      <div class="card"><div class="dot" style="background: var(--orange)"></div><h3>Гнуткія налады</h3><p>Тры прэсеты тэмпу для пачатку і дзевяць налад за імі: найкарацейшы план, перабіўкі, адначасовая гаворка, адчувальнасць да маўлення, чужы голас у мікрафоне і іншае.</p></div>
+      <div class="card"><div class="dot" style="background: var(--green)"></div><h3>Мантаж відаць загадзя</h3><p>Панэль малюе план мантажу як таймлайн з лічбамі. Ваша секвенцыя застаецца такой, як была; мантаж трапляе ў новую.</p></div>
+      <div class="card"><div class="dot" style="background: var(--blue)"></div><h3>Прыватна і прадказальна</h3><p>Ніякіх мадэляў ШІ і ніякага воблака. Ваш гук не пакідае камп'ютар, а з аднаго і таго ж гуку заўсёды атрымліваецца аднолькавы мантаж.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">Як гэта працуе</p>
+    <h2>Як Multitrack Switcher манціруе шматкамерны падкаст?</h2>
+    <p class="lead">Вы адкрываеце сінхранізаваную секвенцыю, паказваеце панэлі, які мікрафон адпавядае якой камеры, і націскаеце дзве кнопкі. Астатняе Multitrack Switcher робіць сам, за пяць крокаў.</p>
+    <div class="split">
+      <ol class="steps">
+        <li><h3>Адкрыйце секвенцыю</h3><p>Панэль счытвае дарожкі камер і мікрафонаў той секвенцыі, што адкрыта ў Premiere Pro.</p></li>
+        <li><h3>Пакажыце, хто дзе</h3><p>Адзначце мікрафоны і пакажыце панэлі, каго здымае кожная камера або што гэта агульны план. Яе першая здагадка часта правільная.</p></li>
+        <li><h3>Націсніце Analyze</h3><p>Premiere Pro рэндэрыць кожны мікрафон асобна; панэль вымярае яго і малюе план мантажу як таймлайн.</p></li>
+        <li><h3>Выберыце стыль</h3><p>Calm, Balanced або Lively, з перабіўкамі або без. План перамалёўваецца адразу, таму варыянты можна параўнаць, пакуль нічога не парэзана.</p></li>
+        <li><h3>Націсніце Cut it</h3><p>З'яўляецца новая секвенцыя, змантаваная план за планам. Або пастаўце толькі маркеры, каб спачатку праверыць план на сапраўдным таймлайне.</p></li>
+      </ol>
+      <figure class="figure">
+        <img src="../images/cut-diagram.be.png" width="1176" height="720" loading="lazy" decoding="async" alt="Схема: хвалі гуку двух мікрафонаў і мантаж, які з іх атрымліваецца. Камера ўдзельніка, пакуль ён гаворыць, агульны план, калі гавораць абое, кароткая перабіўка на слухача падчас доўгага плана">
+        <figcaption>Камеру вызначае той, хто гаворыць: план самога ўдзельніка, агульны план, калі гавораць адначасова, і кароткая перабіўка, калі план зацягваецца.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <img src="../images/premiere-timeline.png" width="2136" height="590" loading="lazy" decoding="async" alt="Таймлайн Premiere Pro з выпускам падкаста пасля мантажу ў Multitrack Switcher: дзве дарожкі камер разрэзаны на кожнай змене ўдзельніка, камера па-за кадрам адключана">
+      <figcaption>Сапраўдны выпуск на 2 г 25 хв у Premiere Pro адразу пасля <b>Cut it</b>: абедзве дарожкі камер разрэзаны на кожнай змене плана, а камера, якой няма ў кадры, адключана.</figcaption>
+    </figure>
+
+    <h2 class="sub" id="rules">Як Multitrack Switcher вырашае, якую камеру паказаць?</h2>
+    <p class="lead">Multitrack Switcher вымярае гучнасць на кожным мікрафоне і ўжывае сталыя мантажныя правілы. Лічбы ніжэй — значэнні па змаўчанні прэсета Balanced, і кожную з іх можна змяніць.</p>
+    <ul class="rules">
+      <li><b>Крок 10 мс.</b> Гучнасць вымяраецца кожныя 10 мілісекунд, а гул ніжэй за 110 Гц адфільтроўваецца.</li>
+      <li><b>Свой парог для кожнага мікрафона.</b> Парог разлічваецца з уласнага ўзроўню шуму і маўлення кожнага мікрафона, таму няважна, што адзін запісаны гучней за другі.</li>
+      <li><b>6 дБ супраць чужога голасу.</b> Голас лічыцца маўленнем чалавека толькі там, дзе на яго ўласным мікрафоне ён прынамсі на 6 дБ гучнейшы, чым на астатніх.</li>
+      <li><b>Паўзы і рэплікі да 1 секунды.</b> Паўзы, карацейшыя за 1 секунду, не разрываюць выказванне, а рэплікі, карацейшыя за 1 секунду, не выклікаюць пераключэння.</li>
+      <li><b>Найкарацейшы план — 2 секунды.</b> Ніводзін план не бывае карацейшы за 2 секунды, а кожная склейка ставіцца за 150 мс да першага слова.</li>
+      <li><b>1,5 секунды адначасовай гаворкі.</b> Калі людзі гавораць адначасова даўжэй за 1,5 секунды, паказваецца агульны план.</li>
+      <li><b>Планы да 35 секунд.</b> План, даўжэйшы за 35 секунд, атрымлівае перабіўку на 3,5 секунды, якая пачынаецца ў канцы фразы.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="speed">
+  <div class="wrap">
+    <p class="eyebrow">Хуткасць</p>
+    <h2>Наколькі хуткі Multitrack Switcher?</h2>
+    <p class="lead">Multitrack Switcher прааналізаваў двухкамерны выпуск падкаста працягласцю 2 гадзіны 25 хвілін за 90 секунд і зрабіў мантаж прыкладна за 1 секунду.</p>
+    <div class="scroll narrow">
+      <table>
+        <thead><tr><th scope="col">Крок</th><th scope="col">Час</th></tr></thead>
+        <tbody>
+          <tr><td>Premiere Pro рэндэрыць два мікрафоны</td><td>па 43 с на кожны</td></tr>
+          <tr><td>Панэль вымярае кожны мікрафон</td><td>па 2 с на кожны</td></tr>
+          <tr><td>Планаванне 480 змен камеры</td><td>Імгненна</td></tr>
+          <tr><td><b>Ад націскання Analyze да гатовага плана</b></td><td><b>90 с</b></td></tr>
+          <tr><td>Іншы тэмп або стыль перабівак</td><td>Імгненна; гук нанова не рэндэрыцца</td></tr>
+          <tr><td><b>Cut it</b>: 960 разрэзаў на дзвюх дарожках камер, 481 кліп пераключаны</td><td><b>Каля 1 с</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Як гэта вымяралася: <time datetime="2026-12-21">21 снежня 2026 года</time>, Multitrack Switcher 2.0.0 у Premiere Pro 27.2 (бэта) на MacBook Pro з M3 Max. Выпуск сапраўдны: 2 г 25 хв, 25 кадраў/с, дзве камеры, два мікрафоны. Час узяты з журнала самой панэлі. Амаль усё чаканне — гэта рэндэрынг гуку ў Premiere Pro, таму панэль просіць у яго толькі невялікі мона-файл 16 кГц на кожны мікрафон і больш нічога.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <p class="eyebrow">Multitrack Switcher і AutoPod</p>
+    <h2>Чым Multitrack Switcher адрозніваецца ад AutoPod?</h2>
+    <p class="lead">Multitrack Switcher бясплатны і мае адкрыты зыходны код; AutoPod каштуе $29 у месяц. Абодва аўтаматычна манціруюць шматкамерныя падкасты ўнутры Premiere Pro. AutoPod таксама працуе ў старэйшых версіях Premiere Pro і ў DaVinci Resolve, робіць кліпы для сацсетак і выразае паўзы (jump cuts); Multitrack Switcher робіць толькі шматкамерны мантаж.</p>
+    <div class="scroll stack">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="us">Multitrack Switcher</th><th scope="col">AutoPod</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Цана</th><td class="us">Бясплатна</td><td class="them">$29 у месяц або $313,20 у год; 30 дзён пробнага перыяду на месячным плане</td></tr>
+          <tr><th scope="row">Кошт за год</th><td class="us">$0</td><td class="them">$348 на месячным плане, $313,20 на гадавым</td></tr>
+          <tr><th scope="row">Зыходны код</th><td class="us">Адкрыты, Apache-2.0</td><td class="them">Закрыты</td></tr>
+          <tr><th scope="row">Ліцэнзія</th><td class="us">Не патрэбна: без ключа, без уліковага запісу, на любой колькасці камп'ютараў</td><td class="them">Ліцэнзійны ключ, адзін камп'ютар на ліцэнзію</td></tr>
+          <tr><th scope="row">Налады мантажу</th><td class="us">Прэсет тэмпу, крыніца перабівак, найкарацейшы план, ігнараванне кароткіх рэплік, апярэджанне склейкі, агульны план пры адначасовай гаворцы, момант і даўжыня перабіўкі, адчувальнасць да маўлення, адсячэнне чужога голасу ў мікрафоне</td><td class="them">На яго сайце названы метад мантажу, частата агульных планаў і захаваныя прэсеты</td></tr>
+          <tr><th scope="row">Як робіцца мантаж</th><td class="us">Новая шматкамерная секвенцыя; або разрэзаць і адключыць ці выдаліць; або толькі маркеры</td><td class="them">Звычайная нарэзка, шматкамерны рэжым або ўключэнне/адключэнне</td></tr>
+          <tr><th scope="row">Хуткасць</th><td class="us">Выпуск на 2 г 25 хв: 90 с на аналіз, каля 1 с на мантаж (<a href="#speed">вымерана</a>)</td><td class="them">Апублікаваных лічбаў няма</td></tr>
+          <tr><th scope="row">Камеры</th><td class="us">Любая колькасць камер і мікрафонаў; кожная камера — гэта план аднаго ўдзельніка або агульны план</td><td class="them">Да 10 камер і 10 мікрафонаў; планы на аднаго, двух, трох і чатырох чалавек і агульныя планы</td></tr>
+          <tr><th scope="row">Версіі Premiere Pro</th><td class="us">27.0 (2027) і навейшыя</td><td class="them">2023 і навейшыя</td></tr>
+          <tr><th scope="row">Іншыя рэдактары</th><td class="us">Няма</td><td class="them">DaVinci Resolve</td></tr>
+          <tr><th scope="row">Іншыя інструменты</th><td class="us">Няма: толькі шматкамерны мантаж і больш нічога</td><td class="them">Social Clip Creator, Jump Cut Editor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Выбірайце Multitrack Switcher, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі ў вас старэйшы Premiere Pro або DaVinci Resolve, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз, або калі вашы камеры здымаюць адразу двух ці трох чалавек і для гэтага вам патрэбна асобная роля камеры.</p>
+    <p class="small">Крыніцы: слупок AutoPod узяты са <a href="https://www.autopod.fm/pricing">старонкі цэн</a>, <a href="https://www.autopod.fm/">галоўнай старонкі</a> і <a href="https://autopod.lemonsqueezy.com/">крамы</a> AutoPod у тым выглядзе, які яны мелі <time datetime="2026-12-21">21 снежня 2026 года</time>; $348 — гэта дванаццаць месячных плацяжоў па $29. Multitrack Switcher — незалежны праект, не звязаны з AutoPod.</p>
+  </div>
+</section>
+
+<section class="alt" id="settings">
+  <div class="wrap">
+    <p class="eyebrow">Налады</p>
+    <h2>Што можна наладзіць у Multitrack Switcher?</h2>
+    <p class="lead">У Multitrack Switcher тры прэсеты тэмпу — Calm (спакойны), Balanced (ураўнаважаны) і Lively (жвавы) — і дзевяць налад за імі. Пры змене любой з іх план адразу перамалёўваецца.</p>
+    <div class="split">
+      <figure class="figure narrow">
+        <img src="../images/panel-settings.png" width="860" height="988" loading="lazy" decoding="async" alt="Тонкія налады Multitrack Switcher: найкарацейшы план, ігнараванне кароткіх рэплік, апярэджанне склейкі, агульны план пры адначасовай гаворцы, момант і даўжыня перабіўкі, адчувальнасць да маўлення і адсячэнне чужога голасу ў мікрафоне">
+      </figure>
+      <div class="scroll grow stack">
+        <table class="compact">
+          <thead><tr><th scope="col">Налада</th><th scope="col">Па змаўчанні</th><th scope="col">Што робіць</th></tr></thead>
+          <tbody>
+            <tr><td>Cutaways</td><td>Listener and wide shot</td><td>Што паказваць падчас доўгага плана: слухача, агульны план, абодва па чарзе або нічога</td></tr>
+            <tr><td>Shortest shot</td><td>2 с</td><td>Ніводзін план не бывае карацейшы</td></tr>
+            <tr><td>Ignore remarks shorter than</td><td>1 с</td><td>«Ага» або смех не выклікаюць пераключэння</td></tr>
+            <tr><td>Cut ahead of the first word</td><td>150 мс</td><td>Склейка ставіцца крыху раней, чым чалавек пачынае гаварыць</td></tr>
+            <tr><td>Wide shot on crosstalk longer than</td><td>1,5 с</td><td>Калі людзі гавораць адначасова; 0 выключае гэта</td></tr>
+            <tr><td>Cutaway when a shot is longer than</td><td>35 с</td><td>Колькі можа доўжыцца адзін план</td></tr>
+            <tr><td>Cutaway length</td><td>3,5 с</td><td>Колькі доўжыцца перабіўка</td></tr>
+            <tr><td>Speech sensitivity</td><td>0 дБ (аўтаматычна)</td><td>Павялічце, калі прапускаецца ціхае маўленне</td></tr>
+            <tr><td>Microphone bleed rejection</td><td>6 дБ</td><td>Наколькі гучнейшы мусіць быць голас у сваім мікрафоне</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small">Прэсет Calm ставіць найкарацейшы план 3,5 с і перабіўку пасля 50 с; Balanced — 2 с і 35 с; Lively — 1,2 с і 20 с. Сама панэль пакуль толькі на англійскай мове, таму назвы кнопак і налад пададзены тут так, як яны напісаны ў ёй.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Усталяванне</p>
+    <h2>Як усталяваць Multitrack Switcher у Premiere Pro?</h2>
+    <p class="lead">Спампуйце файл <code>.ccx</code>, двойчы пстрыкніце па ім і адкрыйце панэль з меню Window. Патрэбны Adobe Premiere Pro 27.0 (2027) або навейшы і праграма Creative Cloud для камп'ютара.</p>
+    <div class="install">
+      <div class="card"><div class="n">КРОК 1</div><h3>Спампуйце плагін</h3><p>Вазьміце файл <code>.ccx</code> з <a href="https://github.com/it-beard/multitrack-switcher/releases/latest">апошняга рэліза</a> на GitHub.</p></div>
+      <div class="card"><div class="n">КРОК 2</div><h3>Двойчы пстрыкніце па файле</h3><p>Creative Cloud папросіць пацвярджэння і ўсталюе панэль.</p></div>
+      <div class="card"><div class="n">КРОК 3</div><h3>Адкрыйце панэль</h3><p>У Premiere Pro выберыце <kbd>Window &gt; UXP Plugins &gt; Multitrack Switcher</kbd>.</p></div>
+    </div>
+    <p class="note">Multitrack Switcher распрацоўваецца і правяраецца на macOS. Ён напісаны так, каб працаваць і на Windows, але там яшчэ не правяраўся. Поўная інструкцыя і парады на выпадак праблем — у <a href="https://github.com/it-beard/multitrack-switcher/blob/main/README.be.md">README на GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Пытанні</p>
+    <h2>Частыя пытанні</h2>
+    <div class="faq">
+      <details open><summary>Ці ёсць бясплатная альтэрнатыва AutoPod?</summary><p>Так, для шматкамернага мантажу. Multitrack Switcher — бясплатны плагін з адкрытым зыходным кодам, які аўтаматычна манціруе шматкамерныя падкасты ўнутры Adobe Premiere Pro 27.0 або навейшага.</p></details>
+      <details><summary>Ці праўда, што Multitrack Switcher бясплатны?</summary><p>Так. Multitrack Switcher распаўсюджваецца пад ліцэнзіяй Apache-2.0, у яго няма платнай версіі, уліковага запісу і ліцэнзійнага ключа. Абмежаванні — у яго задачах: ён робіць толькі шматкамерны мантаж, і яму патрэбны Premiere Pro 27.0 або навейшы.</p></details>
+      <details><summary>У чым розніца паміж Multitrack Switcher і AutoPod?</summary><p>Multitrack Switcher бясплатны, мае адкрыты зыходны код і робіць адну рэч — аўтаматычны шматкамерны мантаж, з дзевяццю наладамі і папярэднім праглядам мантажу. AutoPod — платны плагін за $29 у месяц, які працуе таксама ў старэйшых версіях Premiere Pro і ў DaVinci Resolve і дадае Social Clip Creator і Jump Cut Editor.</p></details>
+      <details><summary>Колькі каштуе AutoPod у параўнанні з Multitrack Switcher?</summary><p>AutoPod каштуе $29 у месяц, гэта $348 за год, або $313,20 пры аплаце за год — паводле яго старонкі цэн на 21 снежня 2026 года. Multitrack Switcher не каштуе нічога.</p></details>
+      <details><summary>Як аўтаматычна пераключаць камеры ў Premiere Pro?</summary><p>Усталюйце панэль Multitrack Switcher, адкрыйце сінхранізаваную шматкамерную секвенцыю, адзначце дарожкі мікрафонаў, націсніце Analyze, а потым Cut it. Панэль пераключае мантаж на камеру таго, хто гаворыць.</p></details>
+      <details><summary>Колькі часу займае аўтаматычны мантаж двухгадзіннага шматкамернага падкаста?</summary><p>З Multitrack Switcher — каля паўтары хвіліны. Выпуск на 2 гадзіны 25 хвілін з дзвюма камерамі і двума мікрафонамі быў прааналізаваны за 90 секунд і змантаваны прыкладна за 1 секунду на MacBook Pro з M3 Max.</p></details>
+      <details><summary>З якімі версіямі Premiere Pro працуе Multitrack Switcher?</summary><p>Multitrack Switcher працуе з Premiere Pro 27.0 (2027) і навейшымі. Каб рэзаць непасрэдна дарожкі камер, патрэбны Premiere Pro 27.1 або навейшы; мантаж шматкамернага кліпа і расстаноўка маркераў працуюць і ў версіі 27.0.</p></details>
+      <details><summary>Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?</summary><p>Не. Multitrack Switcher працуе толькі з Adobe Premiere Pro.</p></details>
+      <details><summary>Ці працуе Multitrack Switcher на Windows?</summary><p>Multitrack Switcher напісаны для macOS і Windows, але пакуль правяраўся толькі на macOS.</p></details>
+      <details><summary>Колькі камер і ўдзельнікаў падтрымлівае Multitrack Switcher?</summary><p>У Multitrack Switcher няма жорсткага абмежавання. Кожная дарожка мікрафона можа быць удзельнікам, а кожная відэадарожка — камерай. Некалькі камер могуць здымаць аднаго ўдзельніка, а кожная камера — гэта або план аднаго ўдзельніка, або агульны план усіх.</p></details>
+      <details><summary>Ці патрэбны асобны мікрафон кожнаму чалавеку?</summary><p>Так. Multitrack Switcher прымае рашэнні, параўноўваючы мікрафоны, таму людзей, якія гавораць у адзін мікрафон, або адну зведзеную дарожку ён адрозніць не можа. Калі мікрафоны чуюць галасы адзін аднаго, гэта не перашкода.</p></details>
+      <details><summary>Ці працуе Multitrack Switcher з дыстанцыйнымі запісамі?</summary><p>Так, калі кожны ўдзельнік — гэта асобная відэа- і аўдыядарожка ў вашай секвенцыі. Multitrack Switcher патрабуе па адной дарожцы мікрафона на чалавека.</p></details>
+      <details><summary>Ці выкарыстоўвае Multitrack Switcher ШІ або воблачны сэрвіс?</summary><p>Не. Multitrack Switcher вымярае гучнасць кожнага мікрафона і ўжывае мантажныя правілы — усё на вашым камп'ютары. Ён працуе без інтэрнэту і кожны раз дае аднолькавы мантаж.</p></details>
+      <details><summary>Ці загружаецца мой гук кудысьці?</summary><p>Не. Premiere Pro рэндэрыць кожны мікрафон у часовы файл на вашым дыску, Multitrack Switcher вымярае яго і выдаляе. Адзіны сеткавы запыт — праверка новай версіі на GitHub.</p></details>
+      <details><summary>Ці змяняе Multitrack Switcher маю зыходную секвенцыю?</summary><p>Не. Multitrack Switcher робіць мантаж у новай секвенцыі, калі толькі вы не здымеце адзнаку Work on a copy of the sequence пры нарэзцы дарожак камер. Маркеры дадаюцца ў адкрытую секвенцыю, і адна адмена (Undo) іх прыбірае.</p></details>
+      <details><summary>Як абнавіць або выдаліць Multitrack Switcher?</summary><p>Пры запуску Multitrack Switcher правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць. Каб выдаліць яго, адкрыйце праграму Creative Cloud для камп'ютара, перайдзіце ў Plugins &gt; Manage plugins і выдаліце яго там.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Хопіць пераключаць камеры ўручную</h2>
+    <p class="lead">Спампуйце панэль, адкрыйце наступны выпуск і паглядзіце на мантаж да таго, як яго зрабіць.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/it-beard/multitrack-switcher/releases/latest">Спампаваць для Premiere Pro</a>
+      <a class="btn ghost" href="https://github.com/it-beard/multitrack-switcher">Паставіць зорку на GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="../llms.txt">llms.txt</a> · <a href="../" lang="en" hreflang="en">English</a></p>
+    <p>Гэтая старонка апісвае версію <span data-version>2.0.1</span> і апошні раз абнаўлялася <time datetime="2026-12-21">21 снежня 2026 года</time>.</p>
+    <p>Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

@@ -57,6 +57,11 @@ try {
   capture("hero.html", "art", 588, 360, join(out, "cut-diagram.png"));
   console.log("cut-diagram.png");
 
+  // The banner and the diagram once more, in Belarusian, for README.be.md and docs/be.
+  capture("hero.html", "lang=be", 1280, 520, join(out, "hero.be.png"));
+  capture("hero.html", "art&lang=be", 588, 360, join(out, "cut-diagram.be.png"));
+  console.log("hero.be.png, cut-diagram.be.png");
+
   // The fine tuning, opened.
   capture("panel.html", "stage=setup&tuning&scroll=style", PANEL_WIDTH, 494, join(out, "panel-settings.png"));
   console.log("panel-settings.png");

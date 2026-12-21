@@ -23,6 +23,12 @@ Key facts, for version 2.0.1 (released 21 December 2026; this file was last upda
 - [Latest release](https://github.com/it-beard/multitrack-switcher/releases/latest): the `.ccx` package that installs the panel into Premiere Pro
 - [Source code](https://github.com/it-beard/multitrack-switcher): TypeScript, Apache-2.0
 
+## In Belarusian
+
+- [The website in Belarusian as Markdown](https://it-beard.github.io/multitrack-switcher/be/llms-full.txt): the same content as the English page, translated into Belarusian
+- [README in Belarusian](https://raw.githubusercontent.com/it-beard/multitrack-switcher/main/README.be.md): the user guide, translated into Belarusian
+- [Website in Belarusian](https://it-beard.github.io/multitrack-switcher/be/): the same content as a web page
+
 ## Optional
 
 - [Developer notes](https://raw.githubusercontent.com/it-beard/multitrack-switcher/main/extension/README.md): building, testing and releasing the panel

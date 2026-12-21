@@ -7,6 +7,9 @@
  *   - ../docs/llms-full.txt, the whole page as Markdown for language models,
  *   - the version number on the page and in ../docs/llms.txt (from package.json).
  *
+ * The same is done for every translation of the page (LOCALES below), which
+ * lives in a folder of its own: ../docs/be/index.html and ../docs/be/llms-full.txt.
+ *
  *   node scripts/site-sync.ts           rewrite the files
  *   node scripts/site-sync.ts --check   change nothing, fail if they are out of date
  */
@@ -16,6 +19,44 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const SITE = "https://it-beard.github.io/multitrack-switcher/";
+
+/** One language of the website. */
+export interface Locale {
+  /** The language code, as in <html lang>. */
+  lang: string;
+  /** The page's folder inside docs, with a trailing slash; empty for the main page. */
+  dir: string;
+  /** The words of the HowTo data that are not on the page itself. */
+  howTo: { name: string; description: string; tools: string[] };
+  /** The first line of llms-full.txt. */
+  preface: (url: string) => string;
+}
+
+export const LOCALES: Locale[] = [
+  {
+    lang: "en",
+    dir: "",
+    howTo: {
+      name: "How to edit a multicam podcast automatically in Adobe Premiere Pro",
+      description: "Cutting a multi-camera podcast or interview by who is speaking, with the free Multitrack Switcher panel for Adobe Premiere Pro.",
+      tools: ["Adobe Premiere Pro 27.0 or newer", "Multitrack Switcher"],
+    },
+    preface: (url) => `The full text of ${url} as Markdown, generated from the page.`,
+  },
+  {
+    lang: "be",
+    dir: "be/",
+    howTo: {
+      name: "Як аўтаматычна змантаваць шматкамерны падкаст у Adobe Premiere Pro",
+      description: "Мантаж шматкамернага падкаста або інтэрв'ю паводле таго, хто гаворыць, з дапамогай бясплатнай панэлі Multitrack Switcher для Adobe Premiere Pro.",
+      tools: ["Adobe Premiere Pro 27.0 або навейшы", "Multitrack Switcher"],
+    },
+    preface: (url) => `Поўны тэкст старонкі ${url} у фармаце Markdown, згенераваны з самой старонкі.`,
+  },
+];
+
+/** The address of a language's page. */
+export const urlOf = (locale: Locale) => `${SITE}${locale.dir}`;
 
 /* ------------------------------ a small HTML reader ------------------------------ */
 
@@ -107,7 +148,7 @@ export function stepsOf(page: Element): Array<{ name: string; text: string }> {
   return list.children.filter((c): c is Element => isElement(c) && c.tag === "li").map((item) => ({ name: text(child(item, "h3") ?? ""), text: text(child(item, "p") ?? "") }));
 }
 
-function structuredData(page: Element): Record<string, unknown> {
+function structuredData(page: Element, locale: Locale): Record<string, unknown> {
   return {
     "ld-faq": {
       "@context": "https://schema.org",
@@ -117,21 +158,21 @@ function structuredData(page: Element): Record<string, unknown> {
     "ld-howto": {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "How to edit a multicam podcast automatically in Adobe Premiere Pro",
-      description: "Cutting a multi-camera podcast or interview by who is speaking, with the free Multitrack Switcher panel for Adobe Premiere Pro.",
-      tool: [
-        { "@type": "HowToTool", name: "Adobe Premiere Pro 27.0 or newer" },
-        { "@type": "HowToTool", name: "Multitrack Switcher" },
-      ],
-      step: stepsOf(page).map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text, url: `${SITE}#how` })),
+      name: locale.howTo.name,
+      description: locale.howTo.description,
+      tool: locale.howTo.tools.map((name) => ({ "@type": "HowToTool", name })),
+      step: stepsOf(page).map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text, url: `${urlOf(locale)}#how` })),
     },
   };
 }
 
 /* ---------------------------------- Markdown ---------------------------------- */
 
+/** The address of the page being turned into Markdown; its relative links are resolved against it. */
+let pageUrl = SITE;
+
 function absolute(href: string): string {
-  return /^[a-z]+:/i.test(href) ? href : new URL(href, SITE).href;
+  return /^[a-z]+:/i.test(href) ? href : new URL(href, pageUrl).href;
 }
 
 function inline(node: Element | string): string {
@@ -213,14 +254,15 @@ function block(node: Element | string, out: string[]): void {
 }
 
 /** The page as one Markdown document. */
-export function markdown(page: Element): string {
+export function markdown(page: Element, locale: Locale = LOCALES[0]): string {
+  pageUrl = urlOf(locale);
   const out: string[] = [];
   for (const part of ["main", "footer"]) {
     const node = find(page, (n) => n.tag === part)[0];
     if (node) block(node, out);
   }
   const isItem = (text: string) => /^(-|\d+\.) /.test(text) && !text.includes("\n");
-  let result = `> The full text of ${SITE} as Markdown, generated from the page.\n`;
+  let result = `> ${locale.preface(pageUrl)}\n`;
   out.forEach((piece, i) => {
     // Cards and numbers come one by one; keep them together as one list.
     result += i > 0 && isItem(piece) && isItem(out[i - 1]) ? `\n${piece}` : `\n\n${piece}`;
@@ -237,52 +279,67 @@ export interface SiteFiles {
 }
 
 /** What the files should contain, given the page's own text and the plugin version. */
-export function sync(files: SiteFiles, version: string): SiteFiles {
+export function sync(files: SiteFiles, version: string, locale: Locale = LOCALES[0]): SiteFiles {
   // The version, wherever the page marks it.
   let html = files.html.replace(/(<span data-version>)[^<]*(<\/span>)/g, `$1${version}$2`).replace(/("softwareVersion": ")[^"]*(")/, `$1${version}$2`);
 
-  const data = structuredData(parse(html));
+  const data = structuredData(parse(html), locale);
   for (const [id, value] of Object.entries(data)) {
     const json = JSON.stringify(value, null, 2).replace(/<\//g, "<\\/");
     const slot = new RegExp(`(<script type="application/ld\\+json" id="${id}">)[\\s\\S]*?(</script>)`);
-    if (!slot.test(html)) throw new Error(`docs/index.html has no <script type="application/ld+json" id="${id}">.`);
+    if (!slot.test(html)) throw new Error(`docs/${locale.dir}index.html has no <script type="application/ld+json" id="${id}">.`);
     html = html.replace(slot, (_, open: string, close: string) => `${open}\n${json}\n${close}`);
   }
 
   return {
     html,
     llms: files.llms.replace(/version \d+\.\d+\.\d+/, `version ${version}`),
-    llmsFull: markdown(parse(html)),
+    llmsFull: markdown(parse(html), locale),
   };
 }
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "docs");
-const paths = { html: join(docs, "index.html"), llms: join(docs, "llms.txt"), llmsFull: join(docs, "llms-full.txt") };
 
-export function readSite(): { files: SiteFiles; version: string } {
-  const read = (path: string) => {
+/** Where a language's files are. Only the main page has an llms.txt; the translations share it. */
+function pathsOf(locale: Locale): Partial<Record<keyof SiteFiles, string>> {
+  const own = { html: join(docs, locale.dir, "index.html"), llmsFull: join(docs, locale.dir, "llms-full.txt") };
+  return locale.dir === "" ? { ...own, llms: join(docs, "llms.txt") } : own;
+}
+
+export function readSite(locale: Locale = LOCALES[0]): { files: SiteFiles; version: string } {
+  const read = (path: string | undefined) => {
+    if (!path) return "";
     try {
       return readFileSync(path, "utf8");
     } catch {
       return "";
     }
   };
+  const paths = pathsOf(locale);
   const { version } = JSON.parse(readFileSync(join(docs, "..", "extension", "package.json"), "utf8")) as { version: string };
   return { files: { html: read(paths.html), llms: read(paths.llms), llmsFull: read(paths.llmsFull) }, version };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { files, version } = readSite();
-  const wanted = sync(files, version);
-  const stale = (Object.keys(paths) as Array<keyof SiteFiles>).filter((key) => wanted[key] !== files[key]);
-  if (process.argv.includes("--check")) {
+  const check = process.argv.includes("--check");
+  const stale: string[] = [];
+  for (const locale of LOCALES) {
+    const paths = pathsOf(locale);
+    const { files, version } = readSite(locale);
+    const wanted = sync(files, version, locale);
+    for (const key of Object.keys(paths) as Array<keyof SiteFiles>) {
+      if (wanted[key] === files[key]) continue;
+      stale.push(paths[key]!);
+      if (!check) writeFileSync(paths[key]!, wanted[key]);
+    }
+  }
+  if (check) {
     if (stale.length > 0) {
-      console.error(`Out of date: ${stale.map((key) => paths[key]).join(", ")}\nRun "npm run site:sync" in extension/.`);
+      console.error(`Out of date: ${stale.join(", ")}\nRun "npm run site:sync" in extension/.`);
       process.exit(1);
     }
     console.log("The website's structured data and llms files are up to date.");
   } else {
-    for (const key of stale) writeFileSync(paths[key], wanted[key]);
-    console.log(stale.length > 0 ? `Updated ${stale.map((key) => paths[key]).join(", ")}` : "Nothing to update.");
+    console.log(stale.length > 0 ? `Updated ${stale.join(", ")}` : "Nothing to update.");
   }
 }

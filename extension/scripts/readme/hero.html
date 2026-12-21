@@ -53,6 +53,26 @@
 <script>
   if (location.search.includes("social")) document.documentElement.classList.add("social");
   if (location.search.includes("art")) document.documentElement.classList.add("art");
+
+  // The same pictures in Belarusian, for README.be.md and docs/be: add lang=be to the address.
+  const BE = new URLSearchParams(location.search).get("lang") === "be";
+  const WORDS = BE
+    ? {
+        host: "Вядоўца", guest: "Госць", wide: "Агульны", mic: "МІК", cut: "МАНТАЖ",
+        legend: ["Камера 1 · вядоўца", "Камера 2 · госць", "Камера 3 · агульны план"],
+        notes: [["Гаворыць адзін:", "яго камера"], ["Гавораць абое:", "агульны план"], ["Доўгі план: кароткая", "перабіўка на слухача"]],
+      }
+    : {
+        host: "Host", guest: "Guest", wide: "Wide", mic: "MIC", cut: "THE CUT",
+        legend: ["Camera 1 · host", "Camera 2 · guest", "Camera 3 · wide"],
+        notes: [["Speaker talks:", "their camera"], ["Both talk:", "the wide shot"], ["Long take: a short", "cutaway to the listener"]],
+      };
+  if (BE) {
+    document.documentElement.lang = "be";
+    document.querySelector(".chips").innerHTML = '<span class="chip free">БЯСПЛАТНА</span><span class="chip">АДКРЫТЫ КОД</span><span class="chip">ПЛАГІН ДЛЯ PREMIERE PRO</span>';
+    document.querySelector("p.sub").innerHTML = "Аўтаматычны шматкамерны мантаж падкастаў. <b>Слухае кожны мікрафон</b> і <b>пераключае камеру на таго, хто гаворыць</b>.";
+    document.querySelector(".foot").innerHTML = "<b>Бясплатная альтэрнатыва AutoPod</b> · github.com/it-beard/multitrack-switcher";
+  }
   const NS = "http://www.w3.org/2000/svg";
   const art = document.getElementById("art");
   const el = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; art.appendChild(n); return n; };
@@ -65,12 +85,12 @@
     guest: [[10.3, 20.2], [27.6, 44]],
   };
   const shots = [
-    [0, 10, BLUE, "Host"], [10, 20.6, ORANGE, "Guest"], [20.6, 27.3, BLUE, "Host"], [27.3, 30.5, ORANGE, ""],
-    [30.5, 34.6, GREEN, "Wide"], [34.6, 44.2, ORANGE, "Guest"], [44.2, 50.6, BLUE, "Host"], [50.6, 53.6, ORANGE, ""], [53.6, 60, BLUE, "Host"],
+    [0, 10, BLUE, WORDS.host], [10, 20.6, ORANGE, WORDS.guest], [20.6, 27.3, BLUE, WORDS.host], [27.3, 30.5, ORANGE, ""],
+    [30.5, 34.6, GREEN, WORDS.wide], [34.6, 44.2, ORANGE, WORDS.guest], [44.2, 50.6, BLUE, WORDS.host], [50.6, 53.6, ORANGE, ""], [53.6, 60, BLUE, WORDS.host],
   ];
 
   // Legend
-  [[BLUE, "Camera 1 · host"], [ORANGE, "Camera 2 · guest"], [GREEN, "Camera 3 · wide"]].forEach(([c, label], i) => {
+  [[BLUE, WORDS.legend[0]], [ORANGE, WORDS.legend[1]], [GREEN, WORDS.legend[2]]].forEach(([c, label], i) => {
     const lx = 28 + i * 178;
     el("rect", { x: lx, y: 27, width: 11, height: 11, rx: 2.5, fill: c });
     el("text", { x: lx + 18, y: 37, class: "t-head" }, label);
@@ -89,16 +109,19 @@
       el("rect", { x: x(t).toFixed(2), y: (cy - h / 2).toFixed(2), width: 1.35, height: h.toFixed(2), rx: 0.6, fill: talking ? color : "#4a505c" });
     }
   };
-  wave(100, speech.host, BLUE, "MIC 1");
-  wave(160, speech.guest, ORANGE, "MIC 2");
+  wave(100, speech.host, BLUE, `${WORDS.mic} 1`);
+  wave(160, speech.guest, ORANGE, `${WORDS.mic} 2`);
 
   // The cut
   el("line", { x1: 28, y1: 204, x2: 560, y2: 204, stroke: "#2f3440", "stroke-dasharray": "3 4" });
-  el("text", { x: 28, y: 250, class: "t-label" }, "THE CUT");
+  el("text", { x: 28, y: 250, class: "t-label" }, WORDS.cut);
   for (const [a, b, c, label] of shots) {
     const w = x(b) - x(a) - 2;
     el("rect", { x: (x(a) + 1).toFixed(2), y: 228, width: w.toFixed(2), height: 36, rx: 4, fill: c });
-    if (label && w > 38) el("text", { x: (x(a) + 9).toFixed(2), y: 250.5, class: "t-shot" }, label);
+    if (!label) continue;
+    // A name is written only on a shot that is long enough to hold it.
+    const name = el("text", { x: (x(a) + 9).toFixed(2), y: 250.5, class: "t-shot" }, label);
+    if (name.getComputedTextLength() + 14 > w) name.remove();
   }
   // Cut lines up through the lanes, faint
   for (const [a] of shots.slice(1)) el("line", { x1: x(a).toFixed(2), y1: 70, x2: x(a).toFixed(2), y2: 226, stroke: "rgba(255,255,255,0.09)" });
@@ -110,9 +133,9 @@
     el("circle", { cx, cy: 268, r: 2.5, fill: "#aab1bf" });
     lines.forEach((line, i) => el("text", { x: cx, y: 318 + i * 17, class: "t-note", "text-anchor": anchor || "middle" }, line));
   };
-  note(5, 0, ["Speaker talks:", "their camera"], "start");
-  note(32.55, 0, ["Both talk:", "the wide shot"]);
-  note(52.1, 0, ["Long take: a short", "cutaway to the listener"]);
+  note(5, 0, WORDS.notes[0], "start");
+  note(32.55, 0, WORDS.notes[1]);
+  note(52.1, 0, WORDS.notes[2]);
 </script>
 </body>
 </html>

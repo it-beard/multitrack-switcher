@@ -68,7 +68,7 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 
 `npm run release -- --dry-run` shows what would be published. The repository that is checked for updates is set in `src/config.ts`.
 
-The version is also written in two places that people read: the "At a glance" table of the main README, by hand, and the website, with `npm run site:sync`. Both carry the release date too. The tests fail until the version matches, so `npm run release` will not publish with an old one.
+The version is also written in two places that people read: the "At a glance" table of the main README, by hand, and the website, with `npm run site:sync`. Both carry the release date too, and both exist in English and in Belarusian (see [Translations](#translations)). The tests fail until the version matches, so `npm run release` will not publish with an old one.
 
 ## Website
 
@@ -77,20 +77,22 @@ The version is also written in two places that people read: the "At a glance" ta
 | File | What it is | How it changes |
 | --- | --- | --- |
 | `docs/index.html` | The page. All of its text is in the markup, so it reads the same with scripts off | By hand |
-| `FAQPage` and `HowTo` data inside `index.html` | The questions and the five steps again, as Schema.org JSON-LD for search engines | `npm run site:sync` |
-| `docs/llms-full.txt` | The whole page as Markdown, for language models | `npm run site:sync` |
+| `docs/be/index.html` | The same page in Belarusian | By hand, together with the English one |
+| `docs/site.css`, `docs/site.js` | The look of the page and its small script, shared by every language | By hand |
+| `FAQPage` and `HowTo` data inside each `index.html` | The questions and the five steps again, as Schema.org JSON-LD for search engines | `npm run site:sync` |
+| `docs/llms-full.txt`, `docs/be/llms-full.txt` | The whole page as Markdown, for language models, once per language | `npm run site:sync` |
 | `docs/llms.txt` | A short summary with links, in the [llms.txt](https://llmstxt.org/) format | By hand; `site:sync` only sets the version |
-| `docs/sitemap.xml` | The one address of the site and the day it last changed | By hand |
+| `docs/sitemap.xml` | The address of each language's page and the day it last changed | By hand |
 | `docs/google3d1a670e8adfb24a.html` | Proof of ownership for Google Search Console | Never: Google checks it again from time to time, and removing it loses the verification |
 
 ```sh
-npm run site:sync             # after any change to docs/index.html, and after a version bump
+npm run site:sync             # after any change to a page (docs/index.html, docs/be/index.html), and after a version bump
 npm run site:sync -- --check  # says whether anything is out of date, changes nothing
 ```
 
-`site:sync` (`scripts/site-sync.ts`) reads the visible page and writes the derived forms from it, so the three cannot say different things. It also puts the version from `package.json` wherever the page shows one. `test/site.test.ts` fails when any of this is out of date, when a link inside the page leads nowhere, or when a file the page uses is missing.
+`site:sync` (`scripts/site-sync.ts`) reads each visible page and writes the derived forms from it, so the three cannot say different things. It also puts the version from `package.json` wherever a page shows one. `test/site.test.ts` fails when any of this is out of date, when a link inside a page leads nowhere, or when a file a page uses is missing.
 
-Still by hand, in `index.html`, `llms.txt` and `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
+Still by hand, in both `index.html` files, `llms.txt` and `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
 
 ### Telling search engines about a change
 
@@ -101,10 +103,26 @@ Bing, Yandex and the other engines behind [IndexNow](https://www.indexnow.org/) 
 ```sh
 curl -sS -o /dev/null -w '%{http_code}\n' https://api.indexnow.org/indexnow \
   -H 'Content-Type: application/json; charset=utf-8' \
-  -d '{"host":"it-beard.github.io","key":"2d2c730e2f1b648d25f1de7affa39038","keyLocation":"https://it-beard.github.io/multitrack-switcher/2d2c730e2f1b648d25f1de7affa39038.txt","urlList":["https://it-beard.github.io/multitrack-switcher/"]}'
+  -d '{"host":"it-beard.github.io","key":"2d2c730e2f1b648d25f1de7affa39038","keyLocation":"https://it-beard.github.io/multitrack-switcher/2d2c730e2f1b648d25f1de7affa39038.txt","urlList":["https://it-beard.github.io/multitrack-switcher/","https://it-beard.github.io/multitrack-switcher/be/"]}'
 ```
 
 `200` or `202` means it was accepted. Send it only when the page really changed.
+
+## Translations
+
+The main README and the website exist in English and in Belarusian. English is the original; the Belarusian text is a translation of it and is changed in the same commit.
+
+| English | Belarusian |
+| --- | --- |
+| `README.md` | `README.be.md` |
+| `docs/index.html` | `docs/be/index.html` |
+| `docs/images/hero.png`, `cut-diagram.png` | `docs/images/hero.be.png`, `cut-diagram.be.png` |
+
+- The Belarusian text follows the official orthography (the 2008 rules, "наркамаўка"), not the classical one.
+- The panel itself is in English only, so the names of its buttons, menus and settings stay in English in the translation, exactly as the panel shows them.
+- Each page lists every language in `<link rel="alternate" hreflang>` and offers the other one in its top bar; each README links to the other at the top. A language is named by its own name there ("Беларуская", "English"), not shown as a flag.
+- `test/site.test.ts` and `test/readme.test.ts` compare the translation with the English original and fail when the two no longer have the same sections, questions, table rows, pictures, prices or version numbers. They cannot tell whether the words still mean the same, so read the translated paragraph again when you change the English one.
+- To add another language: copy `docs/be/` and `README.be.md`, translate them, add the language to `LOCALES` in `scripts/site-sync.ts`, to `EXPECTED` in `test/site.test.ts` and to `READMES` in `test/readme.test.ts`, list its page in `docs/sitemap.xml`, and add its `hreflang` link to every page.
 
 ## Pictures in the main README and on the website
 
@@ -112,7 +130,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://api.indexnow.org/indexnow \
 npm run readme:images    # needs Google Chrome and ffmpeg
 ```
 
-This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
+This writes `../docs/images/hero.png`, `social-preview.png`, `cut-diagram.png`, `panel-settings.png` and `panel-demo.gif`, and the banner and the diagram once more in Belarusian (`hero.be.png`, `cut-diagram.be.png`; their words are in `scripts/readme/hero.html`). The version shown in the panel comes from `package.json`. The panel pictures are the real panel: the bundle from `dist/`, run in headless Chrome against a stand-in for Premiere (`scripts/readme/host.ts`) that supplies a made-up twenty minute conversation. Only the widgets that UXP draws itself (buttons, dropdowns) are approximated with CSS, so run the script again after changing the panel.
 
 `../docs/images/premiere-timeline.png` is a screenshot from Premiere and is not generated.
 

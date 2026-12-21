@@ -200,7 +200,7 @@ No. Multitrack Switcher makes the cut in a new sequence, unless you untick Work 
 
 Multitrack Switcher checks GitHub for a new version when it starts and offers to install it. To remove it, open the Creative Cloud desktop app, go to Plugins > Manage plugins and uninstall it there.
 
-Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt)
+Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/)
 
 This page describes version 2.0.1 and was last updated on 21 December 2026.
 
