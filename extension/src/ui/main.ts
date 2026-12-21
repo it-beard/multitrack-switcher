@@ -367,8 +367,13 @@ function replan(): void {
   renderPlan();
 }
 
+const planReady = (ready: CutPlan) => `Plan ready: ${ready.stats.cuts} cuts. Adjust the style if you like, then press “Cut it”.`;
+
 function renderPlan(): void {
   visible("preview", plan !== null && source !== null);
+  // The line under the buttons follows the plan when the style changes.
+  const line = $("status");
+  if ((line.textContent ?? "").startsWith("Plan ready:")) line.textContent = plan ? planReady(plan) : "";
   visible("remeasure", source !== null && source.mapping.mics.some((mic) => envelopes.has(envelopeKey(source!.layout, mic))));
   if (!plan || !source || !activity) return;
   const { layout, mapping } = source;
@@ -464,7 +469,7 @@ async function analyze(forceMeasure: boolean): Promise<void> {
   }
   activity = null;
   replan();
-  if (plan) status(`Plan ready: ${plan.stats.cuts} cuts. Adjust the style if you like, then press “Cut it”.`, "ok");
+  if (plan) status(planReady(plan), "ok");
 }
 
 async function cut(): Promise<void> {

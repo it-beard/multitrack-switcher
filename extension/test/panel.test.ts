@@ -435,6 +435,10 @@ test("multicam: from a button press to a cut project that Premiere imports", asy
     await panel.choose("pace", "lively");
     assert.equal($("minShotSec").value, "1.2");
     assert.deepEqual(log.exports, [0, 1]);
+    // The line under the buttons must not keep announcing the old plan.
+    await panel.choose("minShotSec", "20");
+    assert.notEqual(cutsOf($("stats").textContent), cuts, "a much longer shortest shot changes the plan");
+    assert.equal(cutsOf($("status").textContent), cutsOf($("stats").textContent), "the status line follows the plan");
     await panel.choose("pace", "balanced");
 
     await click("apply");
