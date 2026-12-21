@@ -15,7 +15,8 @@
     "plugin:remove": "node scripts/install.mjs --remove",
     "selftest": "node scripts/selftest.mjs",
     "release": "node scripts/release.mjs",
-    "readme:images": "node scripts/readme-images.mjs"
+    "readme:images": "node scripts/readme-images.mjs",
+    "site:sync": "node scripts/site-sync.ts"
   },
   "dependencies": {
     "fflate": "^0.8.2"

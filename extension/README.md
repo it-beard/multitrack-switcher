@@ -70,7 +70,24 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 
 ## Website
 
-[it-beard.github.io/multitrack-switcher](https://it-beard.github.io/multitrack-switcher/) is the single file `../docs/index.html`, served by GitHub Pages from the `docs/` folder of `main`. There is no build step: edit the file and push. It repeats the comparison table and the FAQ of the main README, so change them in both places, and keep the version in its `SoftwareApplication` data in step with releases.
+[it-beard.github.io/multitrack-switcher](https://it-beard.github.io/multitrack-switcher/) is served by GitHub Pages from the `../docs/` folder of `main`. Pushing to `main` publishes it.
+
+| File | What it is | How it changes |
+| --- | --- | --- |
+| `docs/index.html` | The page. All of its text is in the markup, so it reads the same with scripts off | By hand |
+| `FAQPage` and `HowTo` data inside `index.html` | The questions and the five steps again, as Schema.org JSON-LD for search engines | `npm run site:sync` |
+| `docs/llms-full.txt` | The whole page as Markdown, for language models | `npm run site:sync` |
+| `docs/llms.txt` | A short summary with links, in the [llms.txt](https://llmstxt.org/) format | By hand; `site:sync` only sets the version |
+| `docs/sitemap.xml` | The one address of the site and the day it last changed | By hand |
+
+```sh
+npm run site:sync             # after any change to docs/index.html, and after a version bump
+npm run site:sync -- --check  # says whether anything is out of date, changes nothing
+```
+
+`site:sync` (`scripts/site-sync.ts`) reads the visible page and writes the derived forms from it, so the three cannot say different things. It also puts the version from `package.json` wherever the page shows one. `test/site.test.ts` fails when any of this is out of date, when a link inside the page leads nowhere, or when a file the page uses is missing.
+
+Still by hand, in `index.html`, `llms.txt` and `sitemap.xml`: the release date, the "last updated" date, and the speed figures, which are measurements and should be taken again from the panel's log when they are replaced. The comparison with AutoPod says which day its facts were read on; check its site again before changing that date. The main README repeats the comparison and part of the FAQ, so change them in both places.
 
 ## Pictures in the main README and on the website
 

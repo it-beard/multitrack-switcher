@@ -1,0 +1,29 @@
+# Multitrack Switcher
+
+> Multitrack Switcher is a free, open-source plugin (a UXP panel) for Adobe Premiere Pro 27.0 and newer that automatically edits multi-camera podcasts and interviews. It measures each speaker's microphone and cuts the cameras to whoever is talking. For the multi-camera edit it is an alternative to the paid plugin AutoPod.
+
+Key facts, for version 2.0.0 (released 20 December 2026; this file was last updated on 21 December 2026):
+
+- Price: free. License: Apache-2.0. No account and no licence key.
+- Requirements: Adobe Premiere Pro 27.0 (2027) or newer and the Creative Cloud desktop app. Tested on macOS; written for Windows as well, but not yet tested there.
+- Measured speed: a 2 h 25 min episode with two cameras and two microphones took 90 seconds to analyse and about 1 second to cut (960 razor cuts), on an M3 Max MacBook Pro with Premiere Pro 27.2 (beta).
+- Controls: three pace presets (Calm, Balanced, Lively) and nine settings, with a preview of the planned cut.
+- It runs on the user's computer: no AI model, no cloud, and the audio is not uploaded.
+- Not included: social clips, jump cuts, DaVinci Resolve, and Premiere Pro versions older than 27.0.
+- Each speaker needs a microphone track of their own.
+
+## Documentation
+
+- [The website as Markdown](https://it-beard.github.io/multitrack-switcher/llms-full.txt): what it is, how it works, how it decides, measured speed, comparison with AutoPod, settings, installation and the FAQ
+- [README](https://raw.githubusercontent.com/it-beard/multitrack-switcher/main/README.md): the user guide: installation, quick start, every setting, troubleshooting
+- [Website](https://it-beard.github.io/multitrack-switcher/): the same content as a web page
+
+## Download and source
+
+- [Latest release](https://github.com/it-beard/multitrack-switcher/releases/latest): the `.ccx` package that installs the panel into Premiere Pro
+- [Source code](https://github.com/it-beard/multitrack-switcher): TypeScript, Apache-2.0
+
+## Optional
+
+- [Developer notes](https://raw.githubusercontent.com/it-beard/multitrack-switcher/main/extension/README.md): building, testing and releasing the panel
+- [Legacy desktop app (v1)](https://raw.githubusercontent.com/it-beard/multitrack-switcher/main/docs/legacy-desktop-app.md): the older stand-alone .NET app, for Premiere Pro versions before 27

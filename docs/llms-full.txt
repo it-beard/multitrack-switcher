@@ -1,0 +1,207 @@
+> The full text of https://it-beard.github.io/multitrack-switcher/ as Markdown, generated from the page.
+
+# A free, open-source AutoPod alternative for Premiere Pro
+
+Multitrack Switcher is a free plugin for Adobe Premiere Pro that edits multicam podcasts automatically. It **listens to every microphone** and **cuts the cameras to whoever is talking**. No subscription, no licence key, and every decision is yours to tune.
+
+Version 2.0.0 · Free · Apache-2.0 · Adobe Premiere Pro 27.0 (2027) or newer
+
+- **90 s** to analyse a 2 h 25 min two-camera episode
+- **≈ 1 s** to make its 960 razor cuts in Premiere Pro
+- **$0** no subscription, no trial, no licence key
+
+## What is Multitrack Switcher?
+
+Multitrack Switcher is a free, open-source plugin for Adobe Premiere Pro that automatically edits multi-camera podcasts and interviews. It measures each speaker's microphone, works out who is talking when, and cuts the cameras to match: the speaker's camera while they talk, the wide shot when people talk over each other, and a short cutaway when one person talks for more than 35 seconds.
+
+Multitrack Switcher runs as a panel inside Premiere Pro 27.0 or newer, on your own computer. It does the same core job as the paid plugin AutoPod, the multi-camera edit, but it costs nothing, publishes its source code under the Apache-2.0 license, and needs no account or licence key.
+
+Multitrack Switcher is made for video podcasts, interviews, round tables and remote recordings in which every speaker has a microphone track of their own.
+
+**Multitrack Switcher at a glance**
+
+|  |  |
+| --- | --- |
+| Price | Free ($0) |
+| License | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), open source |
+| Current version | 2.0.0, released 20 December 2026 |
+| Works with | Adobe Premiere Pro 27.0 (2027) or newer |
+| Platforms | macOS (tested), Windows (not yet tested) |
+| Kind of plugin | [UXP](https://developer.adobe.com/premiere-pro/uxp/) panel, under Window > UXP Plugins |
+| Speed | 90 s to analyse a 2 h 25 min episode |
+| Controls | 3 pace presets and 9 settings |
+| Internet | Only to check for updates; audio stays on your computer |
+
+## Why use Multitrack Switcher?
+
+Multitrack Switcher takes over the slowest part of a multi-camera edit, switching angles by hand, and leaves the decisions to you.
+
+- **Free, for good.** Multitrack Switcher has no subscription, no trial that runs out and no account. Install it on every computer you edit on.
+- **Open source.** The code is public under Apache-2.0. Read how it decides, change it, or build your own version of it.
+- **Fast.** Two and a half hours of podcast are analysed in 90 seconds. Trying another style is instant, because no audio is rendered again.
+- **Tunable.** Three pace presets to start with and nine settings behind them: shortest shot, cutaways, crosstalk, speech sensitivity, microphone bleed and more.
+- **See the cut before it is made.** The panel draws the planned cut as a timeline with numbers. Your sequence stays as it was; the cut goes into a new one.
+- **Private and predictable.** No AI model and no cloud. Your audio never leaves your computer, and the same input always gives the same cut.
+
+## How does Multitrack Switcher edit a multicam podcast?
+
+You open a synced sequence, tell the panel which microphone belongs to which camera, and press two buttons. Multitrack Switcher does the rest in five steps.
+
+1. **Open your sequence.** The panel reads the camera and microphone tracks of the sequence that is open in Premiere Pro.
+2. **Say who is where.** Tick the microphones and tell the panel which speaker each camera shows, or that it is the wide shot. Its first guess is often right.
+3. **Press Analyze.** Premiere Pro renders each microphone on its own; the panel measures it and draws the planned cut as a timeline.
+4. **Pick a style.** Choose Calm, Balanced or Lively, with or without cutaways. The plan redraws at once, so you can compare before anything is cut.
+5. **Press Cut it.** A new sequence appears, cut shot by shot. Or drop markers only, to check the plan on the real timeline first.
+
+*Who talks decides the camera: the speaker's own shot, the wide shot for crosstalk, a short cutaway when a take runs long.*
+
+*A real 2 h 25 min episode in Premiere Pro right after **Cut it**: both camera tracks are razored at every change of shot, and the camera that is off screen is disabled.*
+
+## How does Multitrack Switcher decide which camera to show?
+
+Multitrack Switcher decides by measuring loudness on each microphone and applying fixed editing rules. The numbers below are the defaults of the Balanced preset, and each of them can be changed.
+
+- **10 ms steps.** Loudness is measured every 10 milliseconds, with rumble below 110 Hz filtered out.
+- **A threshold per microphone.** Each microphone gets its own threshold from its own noise floor and speech level, so it does not matter if one is set louder than another.
+- **6 dB bleed rejection.** A voice counts as someone's speech only where it is at least 6 dB louder on their own microphone than on the others.
+- **1 second pauses and remarks.** Pauses shorter than 1 second are bridged into one turn, and remarks shorter than 1 second do not earn a cut.
+- **2 second shortest shot.** No shot is shorter than 2 seconds, and every cut lands 150 ms ahead of the first word.
+- **1.5 seconds of crosstalk.** When people talk over each other for longer than 1.5 seconds, the wide shot is shown.
+- **35 second takes.** A shot longer than 35 seconds gets a 3.5 second cutaway that starts at the end of a phrase.
+
+## How fast is Multitrack Switcher?
+
+Multitrack Switcher analysed a 2 hour 25 minute two-camera podcast episode in 90 seconds and applied the cut in about 1 second.
+
+| Step | Time |
+| --- | --- |
+| Premiere Pro renders the two microphones | 43 s each |
+| The panel measures each microphone | 2 s each |
+| Planning the 480 changes of camera | Instant |
+| **From pressing Analyze to a finished plan** | **90 s** |
+| Trying another pace or cutaway style | Instant; no audio is rendered again |
+| **Cut it**: 960 razor cuts on two camera tracks, 481 clips switched | **About 1 s** |
+
+How this was measured: on 21 December 2026, with Multitrack Switcher 2.0.0 in Premiere Pro 27.2 (beta) on an M3 Max MacBook Pro. The episode is a real one: 2 h 25 min, 25 fps, two cameras, two microphones. The times are taken from the panel's own log. Almost all of the waiting is Premiere Pro rendering audio, which is why the panel asks it for a small 16 kHz mono file per microphone and nothing else.
+
+## How does Multitrack Switcher compare with AutoPod?
+
+Multitrack Switcher is free and open source; AutoPod costs $29 per month. Both edit multi-camera podcasts automatically inside Premiere Pro. AutoPod also covers older Premiere Pro versions, DaVinci Resolve, social clips and jump cuts; Multitrack Switcher does the multi-camera edit only.
+
+|  | Multitrack Switcher | AutoPod |
+| --- | --- | --- |
+| Price | Free | $29 per month, or $313.20 per year; 30-day trial on the monthly plan |
+| Cost over a year | $0 | $348 on the monthly plan, $313.20 on the yearly plan |
+| Source code | Open, Apache-2.0 | Closed |
+| Licence | None: no key, no account, any number of computers | A licence key, one computer per licence |
+| Controls for the cut | Pace preset, cutaway source, shortest shot, ignored remarks, cut lead, crosstalk to wide shot, cutaway timing and length, speech sensitivity, microphone bleed rejection | Its site lists the editing method, the frequency of wide shots and saved presets |
+| How the cut is applied | New multicam sequence; or razor and disable or delete; or markers only | Standard cutting, multicam, or enable/disable |
+| Speed | 2 h 25 min episode: 90 s to analyse, about 1 s to cut (measured) | No published figures |
+| Camera set-ups | Any number of cameras and microphones; each camera is one speaker's shot or a wide shot | Up to 10 cameras and 10 microphones; solo, two-, three- and four-shots and wide shots |
+| Premiere Pro versions | 27.0 (2027) and newer | 2023 and newer |
+| Other editors | None | DaVinci Resolve |
+| Other tools | None: it does the multicam edit and nothing else | Social Clip Creator, Jump Cut Editor |
+
+Choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro or on DaVinci Resolve, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.
+
+Sources: the AutoPod column is taken from AutoPod's [pricing page](https://www.autopod.fm/pricing), [home page](https://www.autopod.fm/) and [store](https://autopod.lemonsqueezy.com/) as they were on 21 December 2026; $348 is twelve monthly payments of $29. Multitrack Switcher is an independent project and is not affiliated with AutoPod.
+
+## What can you adjust in Multitrack Switcher?
+
+Multitrack Switcher has three pace presets, Calm, Balanced and Lively, and nine settings behind them. Changing any of them redraws the plan at once.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Cutaways | Listener and wide shot | What to show during a long take: the listener, the wide shot, both in turn, or nothing |
+| Shortest shot | 2 s | No shot is shorter than this |
+| Ignore remarks shorter than | 1 s | A "yeah" or a laugh does not earn a cut |
+| Cut ahead of the first word | 150 ms | Cuts land slightly before the speaker starts |
+| Wide shot on crosstalk longer than | 1.5 s | When people talk over each other; 0 switches it off |
+| Cutaway when a shot is longer than | 35 s | How long one shot may last |
+| Cutaway length | 3.5 s | How long the cutaway stays |
+| Speech sensitivity | 0 dB (automatic) | Raise it if quiet speech is missed |
+| Microphone bleed rejection | 6 dB | How much louder a voice must be on its own microphone |
+
+The Calm preset sets the shortest shot to 3.5 s and a cutaway after 50 s; Balanced sets 2 s and 35 s; Lively sets 1.2 s and 20 s.
+
+## How do I install Multitrack Switcher in Premiere Pro?
+
+Download the `.ccx` file, double-click it, and open the panel from the Window menu. You need Adobe Premiere Pro 27.0 (2027) or newer and the Creative Cloud desktop app.
+
+- **Download the plugin.** Get the `.ccx` file from the [latest release](https://github.com/it-beard/multitrack-switcher/releases/latest) on GitHub.
+- **Double-click it.** Creative Cloud asks for confirmation and installs the panel.
+- **Open the panel.** In Premiere Pro choose `Window > UXP Plugins > Multitrack Switcher`.
+
+Multitrack Switcher is developed and tested on macOS. It is written to run on Windows as well, but has not been tested there yet. The full guide and troubleshooting are in the [README on GitHub](https://github.com/it-beard/multitrack-switcher#readme).
+
+## Frequently asked questions
+
+### Is there a free alternative to AutoPod?
+
+Yes, for the multi-camera edit. Multitrack Switcher is a free, open-source plugin that cuts multicam podcasts automatically inside Adobe Premiere Pro 27.0 or newer.
+
+### Is Multitrack Switcher really free?
+
+Yes. Multitrack Switcher is licensed under Apache-2.0 and has no paid tier, no account and no licence key. Its limits are its scope: it does the multicam edit only, and it needs Premiere Pro 27.0 or newer.
+
+### What is the difference between Multitrack Switcher and AutoPod?
+
+Multitrack Switcher is free, open source and does one thing, the automatic multi-camera edit, with nine adjustable settings and a preview of the cut. AutoPod is a paid plugin at $29 per month that also works in older Premiere Pro versions and in DaVinci Resolve, and adds a Social Clip Creator and a Jump Cut Editor.
+
+### How much does AutoPod cost compared with Multitrack Switcher?
+
+AutoPod costs $29 per month, which is $348 over a year, or $313.20 with yearly billing, according to its pricing page on 21 December 2026. Multitrack Switcher costs nothing.
+
+### How do I switch cameras automatically in Premiere Pro?
+
+Install the Multitrack Switcher panel, open your synced multi-camera sequence, tick the microphone tracks, press Analyze and then Cut it. The panel cuts to the camera of whoever is speaking.
+
+### How long does it take to edit a two-hour multicam podcast automatically?
+
+About a minute and a half with Multitrack Switcher. A 2 hour 25 minute episode with two cameras and two microphones took 90 seconds to analyse and about 1 second to cut on an M3 Max MacBook Pro.
+
+### Which versions of Premiere Pro does Multitrack Switcher work with?
+
+Multitrack Switcher works with Premiere Pro 27.0 (2027) and newer. Cutting camera tracks directly needs Premiere Pro 27.1 or newer; cutting a multi-camera clip and placing markers work in 27.0.
+
+### Does Multitrack Switcher work with DaVinci Resolve, Final Cut Pro or CapCut?
+
+No. Multitrack Switcher works only with Adobe Premiere Pro.
+
+### Does Multitrack Switcher work on Windows?
+
+Multitrack Switcher is written for macOS and Windows, but so far it has been tested on macOS only.
+
+### How many cameras and speakers can Multitrack Switcher handle?
+
+Multitrack Switcher has no fixed limit. Every microphone track can be a speaker and every video track can be a camera. Several cameras can show the same speaker, and each camera is either one speaker's shot or a wide shot of everyone.
+
+### Do I need one microphone per person?
+
+Yes. Multitrack Switcher decides by comparing the microphones, so people who share one microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine.
+
+### Does Multitrack Switcher work with remote recordings?
+
+Yes, as long as every participant is a separate video and audio track in your sequence. Multitrack Switcher needs one microphone track per person.
+
+### Does Multitrack Switcher use AI or a cloud service?
+
+No. Multitrack Switcher measures how loud each microphone is and applies editing rules, all on your own computer. It works offline and gives the same cut every time.
+
+### Is my audio uploaded anywhere?
+
+No. Premiere Pro renders each microphone to a temporary file on your disk, Multitrack Switcher measures it and deletes it. The only network request is the check for a new version on GitHub.
+
+### Does Multitrack Switcher change my original sequence?
+
+No. Multitrack Switcher makes the cut in a new sequence, unless you untick Work on a copy of the sequence when cutting camera tracks. Markers are added to the open sequence, and one undo removes them.
+
+### How do I update or remove Multitrack Switcher?
+
+Multitrack Switcher checks GitHub for a new version when it starts and offers to install it. To remove it, open the Creative Cloud desktop app, go to Plugins > Manage plugins and uninstall it there.
+
+Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt)
+
+This page describes version 2.0.0 and was last updated on 21 December 2026.
+
+Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by either of them.
