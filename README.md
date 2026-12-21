@@ -312,7 +312,7 @@ To remove the panel, open the Creative Cloud desktop app, go to **Plugins > Mana
 
 The panel is written in TypeScript and lives in [`extension/`](extension/). Building, testing and releasing are described in [extension/README.md](extension/README.md). Bug reports and pull requests are welcome.
 
-The first version of this project, a stand-alone .NET app that works on project files, is still in the repository: see [docs/legacy-desktop-app.md](docs/legacy-desktop-app.md).
+The first version of this project, a stand-alone .NET app that works on project files, is no longer on the main branch. It is kept at the [`v1.2` tag](https://github.com/it-beard/multitrack-switcher/tree/v1.2) and described in [docs/legacy-desktop-app.md](docs/legacy-desktop-app.md).
 
 ## Help others find it
 

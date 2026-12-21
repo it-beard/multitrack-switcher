@@ -1,6 +1,8 @@
 # Legacy desktop app (v1)
 
-The first version of Multitrack Switcher is a stand-alone .NET app that works on a `.prproj` file and two rendered WAV files. It is still in this repository (`PRProjMulticamCreator/`, `Published/`) and is described below as it was. The [Premiere Pro panel](../README.md) replaces it; use the app only if your Premiere Pro is older than version 27.
+The first version of Multitrack Switcher is a stand-alone .NET app that works on a `.prproj` file and two rendered WAV files. The [Premiere Pro panel](../README.md) replaces it; use the app only if your Premiere Pro is older than version 27.
+
+The app was removed from the main branch on 21 December 2026. Its source (`PRProjMulticamCreator/`) and the compiled macOS build (`Published/Mac/`) are kept unchanged at the [`v1.2` tag](https://github.com/it-beard/multitrack-switcher/tree/v1.2): [download that version as a zip](https://github.com/it-beard/multitrack-switcher/archive/refs/tags/v1.2.zip) and follow the description below, which is left as it was written for it.
 
 Multi-cam track switcher for Premier Pro. Helps you switch video tracks for podcasts and two-person interviews shot with two or three cameras.
 

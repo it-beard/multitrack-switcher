@@ -7,7 +7,8 @@ export const END = DEFAULT_END;
 
 /**
  * A miniature project in the shape Premiere writes: the object fragments are
- * taken from a real project (see PRProjMulticamCreator/SampleData.xml).
+ * taken from a real project (PRProjMulticamCreator/SampleData.xml of the first
+ * version of this tool, at the v1.2 tag).
  */
 export function project(options: { withCopy?: boolean; withEffect?: boolean; omitZeroStart?: boolean; end?: bigint } = {}): string {
   const END = options.end ?? DEFAULT_END;
