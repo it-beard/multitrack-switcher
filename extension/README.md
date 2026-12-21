@@ -79,6 +79,7 @@ npm run release -- --notes "What changed"   # tests, builds, creates the GitHub 
 | `docs/llms-full.txt` | The whole page as Markdown, for language models | `npm run site:sync` |
 | `docs/llms.txt` | A short summary with links, in the [llms.txt](https://llmstxt.org/) format | By hand; `site:sync` only sets the version |
 | `docs/sitemap.xml` | The one address of the site and the day it last changed | By hand |
+| `docs/google3d1a670e8adfb24a.html` | Proof of ownership for Google Search Console | Never: Google checks it again from time to time, and removing it loses the verification |
 
 ```sh
 npm run site:sync             # after any change to docs/index.html, and after a version bump
