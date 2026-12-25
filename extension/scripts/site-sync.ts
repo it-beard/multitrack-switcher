@@ -3,6 +3,7 @@
  * visitor reads. The page itself, ../docs/index.html, is the only place
  * where the text is edited; from it this script derives
  *
+ *   - ../docs/sitemap.xml, dated from the page footer,
  *   - the FAQPage and HowTo structured data inside the page,
  *   - ../docs/llms-full.txt, the whole page as Markdown for language models,
  *   - the version number on the page and in ../docs/llms.txt (from package.json).
@@ -29,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import { lacinka } from "../src/i18n/lacinka.ts";
 
 export const SITE = "https://it-beard.github.io/multitrack-switcher/";
+const RESOLVE_SITE = "https://it-beard.github.io/multitrack-switcher-davinci/";
 
 /** One language of the website. */
 export interface Locale {
@@ -273,7 +275,7 @@ function table(node: Element, out: string[]): void {
 }
 
 /** Things that are decoration or navigation, not content. */
-const SKIPPED = ["chips", "cta", "eyebrow", "lane", "dot", "n", "closing"];
+const SKIPPED = ["editors", "cta", "eyebrow", "lane", "dot", "n", "closing"];
 
 function block(node: Element | string, out: string[]): void {
   if (!isElement(node)) return;
@@ -450,6 +452,7 @@ export function latinPage(html: string, locale: Locale): string {
     [`<html lang="${source.lang}">`, `<html lang="${locale.lang}">`],
     [`"inLanguage": "${source.lang}"`, `"inLanguage": "${locale.lang}"`],
     [urlOf(source), urlOf(locale)],
+    [`${RESOLVE_SITE}${source.dir}`, `${RESOLVE_SITE}${locale.dir}`],
     // The pictures with words in them, and the README, exist in this alphabet too.
     [".be.png", ".be-latn.png"],
     [".be.gif", ".be-latn.gif"],
@@ -472,6 +475,7 @@ export const README_LATIN_NOTE = '<!-- Made from README.be.md by extension/scrip
 /** README.be.md in łacinka. */
 export function latinReadme(readme: string): string {
   const made = latin(readme, [
+    ["/blob/main/README.be.md", "/blob/main/README.be-latn.md"],
     // The line that offers the other languages: this one is now the current one.
     ['<a href="README.md">English</a> · <b>Беларуская</b> · <a href="README.be-latn.md">Łacinka</a>', '<a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <b>Łacinka</b>'],
     [PANEL_LANGUAGE_FIELD, PANEL_LANGUAGE_FIELD],
@@ -492,6 +496,23 @@ export function latinReadme(readme: string): string {
     if (guessed !== real) fixed = fixed.split(`(#${guessed})`).join(`(#${real})`);
   }
   return `${README_LATIN_NOTE}\n${fixed}`;
+}
+
+/* ----------------------------------- the sitemap ----------------------------------- */
+
+/** The day the page says it was last updated: the last date of its footer. */
+function updatedOn(html: string): string {
+  const footer = /<footer>[\s\S]*<\/footer>/.exec(html)?.[0] ?? "";
+  const date = [...footer.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})">/g)].pop()?.[1];
+  if (!date) throw new Error("Missing update date in the page footer");
+  return date;
+}
+
+/** Every address of the website: the page in each language, each naming all the others. */
+function sitemap(): string {
+  const alternates = [...LOCALES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other.lang}" href="${urlOf(other)}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(LOCALES[0])}"/>`].join("\n");
+  const entries = LOCALES.map((locale) => `  <url>\n    <loc>${urlOf(locale)}</loc>\n    <lastmod>${updatedOn(audit(locale).wanted.html)}</lastmod>\n${alternates}\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
 }
 
 /* ----------------------------------- syncing ----------------------------------- */
@@ -572,6 +593,18 @@ export function auditReadme(): { path: string; text: string; wanted: string } {
   return { path, text: onDisk, wanted: latinReadme(readFileSync(join(root, "README.be.md"), "utf8")) };
 }
 
+/** The same for the sitemap. */
+export function auditSitemap(): { path: string; text: string; wanted: string } {
+  const path = join(docs, "sitemap.xml");
+  let onDisk = "";
+  try {
+    onDisk = readFileSync(path, "utf8");
+  } catch {
+    // Not made yet.
+  }
+  return { path, text: onDisk, wanted: sitemap() };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
   const stale: string[] = [];
@@ -587,6 +620,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { paths, files, wanted } = audit(locale);
     for (const key of Object.keys(paths) as Array<keyof SiteFiles>) put(paths[key]!, wanted[key], files[key]);
   }
+  const map = auditSitemap();
+  put(map.path, map.wanted, map.text);
   const readme = auditReadme();
   put(readme.path, readme.wanted, readme.text);
   if (check) {

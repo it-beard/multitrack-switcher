@@ -100,10 +100,10 @@ Multitrack Switcher biaspłatny i maje adkryty zychodny kod; AutoPod kaštuje $2
 | Chutkaść | Vypusk na 2 h 25 chv: 90 s na analiz, kala 1 s na mantaž (vymierana) | Apublikavanych ličbaŭ niama |
 | Kamiery | Lubaja kolkaść kamier i mikrafonaŭ; kožnaja kamiera — heta płan adnaho ŭdzielnika abo ahulny płan | Da 10 kamier i 10 mikrafonaŭ; płany na adnaho, dvuch, troch i čatyroch čałaviek i ahulnyja płany |
 | Viersii Premiere Pro | 27.0 (2027) i naviejšyja | 2023 i naviejšyja |
-| Inšyja redaktary | Niama | DaVinci Resolve |
+| Inšyja redaktary | [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) | DaVinci Resolve |
 | Inšyja instrumienty | Niama: tolki šmatkamierny mantaž i bolš ničoha | Social Clip Creator, Jump Cut Editor |
 
-Vybirajcie Multitrack Switcher, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali ŭ vas starejšy Premiere Pro abo DaVinci Resolve, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz, abo kali vašy kamiery zdymajuć adrazu dvuch ci troch čałaviek i dla hetaha vam patrebna asobnaja rola kamiery.
+Vybirajcie Multitrack Switcher, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali ŭ vas starejšy Premiere Pro, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz, abo kali vašy kamiery zdymajuć adrazu dvuch ci troch čałaviek i dla hetaha vam patrebna asobnaja rola kamiery.
 
 Krynicy: słupok AutoPod uziaty sa [staronki cen](https://www.autopod.fm/pricing), [hałoŭnaj staronki](https://www.autopod.fm/) i [kramy](https://autopod.lemonsqueezy.com/) AutoPod u tym vyhladzie, jaki jany mieli 21 śniežnia 2026 hoda; $348 — heta dvanaccać miesiačnych płaciažoŭ pa $29. Multitrack Switcher — niezaležny prajekt, nie źviazany z AutoPod.
 
@@ -167,7 +167,7 @@ Multitrack Switcher pracuje z Premiere Pro 27.0 (2027) i naviejšymi. Kab rezać
 
 ### Ci pracuje Multitrack Switcher z DaVinci Resolve, Final Cut Pro abo CapCut?
 
-Nie. Multitrack Switcher pracuje tolki z Adobe Premiere Pro.
+Dla [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) jość dźvie mahčymaści. U biaspłatnaj viersii karystajciesia veb-prahramaj, a ŭ Resolve Studio — płahinam. Multitrack Switcher nie padtrymlivaje Final Cut Pro i CapCut.
 
 ### Ci pracuje Multitrack Switcher na Windows?
 
@@ -201,8 +201,8 @@ Nie. Multitrack Switcher robić mantaž u novaj siekviencyi, kali tolki vy nie z
 
 Pry zapusku Multitrack Switcher praviaraje na GitHub, ci jość novaja viersija, i prapanuje jaje ŭstalavać. Kab vydalić jaho, adkryjcie prahramu Creative Cloud dla kampjutara, pierajdzicie ŭ Plugins > Manage plugins i vydalicie jaho tam.
 
-Multitrack Switcher — prajekt z adkrytym zychodnym kodam pad [licenzijaj Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Zychodny kod](https://github.com/it-beard/multitrack-switcher) · [Relizy](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
+Multitrack Switcher — prajekt z adkrytym zychodnym kodam pad [licenzijaj Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Zychodny kod](https://github.com/it-beard/multitrack-switcher) · [Relizy](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [Dla DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be-latn/) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
 
-Hetaja staronka apisvaje viersiju 2.2.1 i apošni raz abnaŭlałasia 21 śniežnia 2026 hoda.
+Hetaja staronka apisvaje viersiju 2.2.1 i apošni raz abnaŭlałasia 25 śniežnia 2026 hoda.
 
 Adobe i Premiere Pro — tavarnyja znaki Adobe Inc. AutoPod — tavarny znak jaho ŭładalnika. Hety prajekt nie źviazany ni z adnym ź ich, nie finansujecca i nie ŭchvaleny imi.

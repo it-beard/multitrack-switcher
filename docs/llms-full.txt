@@ -100,10 +100,10 @@ Multitrack Switcher is free and open source; AutoPod costs $29 per month. Both e
 | Speed | 2 h 25 min episode: 90 s to analyse, about 1 s to cut (measured) | No published figures |
 | Camera set-ups | Any number of cameras and microphones; each camera is one speaker's shot or a wide shot | Up to 10 cameras and 10 microphones; solo, two-, three- and four-shots and wide shots |
 | Premiere Pro versions | 27.0 (2027) and newer | 2023 and newer |
-| Other editors | None | DaVinci Resolve |
+| Other editors | [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/) | DaVinci Resolve |
 | Other tools | None: it does the multicam edit and nothing else | Social Clip Creator, Jump Cut Editor |
 
-Choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro or on DaVinci Resolve, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.
+Choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.
 
 Sources: the AutoPod column is taken from AutoPod's [pricing page](https://www.autopod.fm/pricing), [home page](https://www.autopod.fm/) and [store](https://autopod.lemonsqueezy.com/) as they were on 21 December 2026; $348 is twelve monthly payments of $29. Multitrack Switcher is an independent project and is not affiliated with AutoPod.
 
@@ -167,7 +167,7 @@ Multitrack Switcher works with Premiere Pro 27.0 (2027) and newer. Cutting camer
 
 ### Does Multitrack Switcher work with DaVinci Resolve, Final Cut Pro or CapCut?
 
-No. Multitrack Switcher works only with Adobe Premiere Pro.
+For [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/), use the web app with the free edition or the plugin with Resolve Studio. Multitrack Switcher does not support Final Cut Pro or CapCut.
 
 ### Does Multitrack Switcher work on Windows?
 
@@ -201,8 +201,8 @@ No. Multitrack Switcher makes the cut in a new sequence, unless you untick Work 
 
 Multitrack Switcher checks GitHub for a new version when it starts and offers to install it. To remove it, open the Creative Cloud desktop app, go to Plugins > Manage plugins and uninstall it there.
 
-Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
+Multitrack Switcher is open source under the [Apache-2.0 license](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Source](https://github.com/it-beard/multitrack-switcher) · [Releases](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [For DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
 
-This page describes version 2.2.1 and was last updated on 21 December 2026.
+This page describes version 2.2.1 and was last updated on 25 December 2026.
 
 Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by either of them.

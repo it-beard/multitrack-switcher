@@ -1,5 +1,10 @@
 <h1 align="center">Multitrack Switcher<br><sub>Darmowa alternatywa dla AutoPod z otwartym kodem dla Adobe Premiere Pro</sub></h1>
 
+<p align="center">
+  <img src="docs/images/premiere.svg" alt="Wybrany program — Premiere Pro">
+  <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md"><img src="docs/images/resolve.svg" alt="Multitrack Switcher · DaVinci Resolve ↗"></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <a href="README.be-latn.md">Łacinka</a> · <b>Polski</b></p>
 
 <p align="center">
@@ -184,11 +189,11 @@ Multitrack Switcher jest darmowy i ma otwarty kod; [AutoPod](https://www.autopod
 | Szybkość | Odcinek 2 godz. 25 min: 90 s na analizę, około 1 s na montaż ([zmierzono](#jak-szybki-jest-multitrack-switcher)) | Brak opublikowanych danych |
 | Układy kamer | Dowolna liczba kamer i mikrofonów; każda kamera to ujęcie jednego rozmówcy albo plan ogólny | Do 10 kamer i 10 mikrofonów; ujęcia jednej, dwóch, trzech i czterech osób oraz plany ogólne |
 | Wersje Premiere Pro | 27.0 (2027) i nowsze | 2023 i nowsze |
-| Inne programy montażowe | Brak | DaVinci Resolve |
+| Inne programy montażowe | [DaVinci Resolve](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md) | DaVinci Resolve |
 | Inne narzędzia | Brak: robi montaż wielokamerowy i nic więcej | Social Clip Creator, Jump Cut Editor |
 | Rodzaj wtyczki | Panel UXP (**Window > UXP Plugins**) | Panel rozszerzenia (**Window > Extensions**) |
 
-Wybierz Multitrack Switcher, jeśli chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli pracujesz na starszym Premiere Pro albo w DaVinci Resolve, potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo twoje kamery kadrują dwie lub trzy osoby naraz i chcesz mieć dla nich osobną rolę kamery.
+Wybierz Multitrack Switcher, jeśli chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli pracujesz na starszym Premiere Pro, potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo twoje kamery kadrują dwie lub trzy osoby naraz i chcesz mieć dla nich osobną rolę kamery.
 
 <sub>Źródła: kolumna AutoPod pochodzi ze <a href="https://www.autopod.fm/pricing">strony z cennikiem</a>, <a href="https://www.autopod.fm/">strony głównej</a> i <a href="https://autopod.lemonsqueezy.com/">sklepu</a> AutoPod w stanie z 21 grudnia 2026; $348 to dwanaście miesięcznych płatności po $29. Jeśli coś się tam zmieniło, zgłoś to, proszę. Multitrack Switcher jest niezależnym projektem i nie jest powiązany z AutoPod.</sub>
 
@@ -258,7 +263,7 @@ Multitrack Switcher działa z Premiere Pro 27.0 (2027) i nowszymi. Bezpośrednie
 
 ### Czy Multitrack Switcher działa z DaVinci Resolve, Final Cut Pro lub CapCut?
 
-Nie. Multitrack Switcher działa tylko z Adobe Premiere Pro.
+W bezpłatnej wersji [DaVinci Resolve](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.pl.md) skorzystaj z aplikacji internetowej, a w Resolve Studio z wtyczki. Multitrack Switcher nie obsługuje Final Cut Pro ani CapCut.
 
 ### Czy Multitrack Switcher działa na Windows?
 

@@ -100,10 +100,10 @@ Multitrack Switcher бясплатны і мае адкрыты зыходны �
 | Хуткасць | Выпуск на 2 г 25 хв: 90 с на аналіз, каля 1 с на мантаж (вымерана) | Апублікаваных лічбаў няма |
 | Камеры | Любая колькасць камер і мікрафонаў; кожная камера — гэта план аднаго ўдзельніка або агульны план | Да 10 камер і 10 мікрафонаў; планы на аднаго, двух, трох і чатырох чалавек і агульныя планы |
 | Версіі Premiere Pro | 27.0 (2027) і навейшыя | 2023 і навейшыя |
-| Іншыя рэдактары | Няма | DaVinci Resolve |
+| Іншыя рэдактары | [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be/) | DaVinci Resolve |
 | Іншыя інструменты | Няма: толькі шматкамерны мантаж і больш нічога | Social Clip Creator, Jump Cut Editor |
 
-Выбірайце Multitrack Switcher, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі ў вас старэйшы Premiere Pro або DaVinci Resolve, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз, або калі вашы камеры здымаюць адразу двух ці трох чалавек і для гэтага вам патрэбна асобная роля камеры.
+Выбірайце Multitrack Switcher, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі ў вас старэйшы Premiere Pro, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз, або калі вашы камеры здымаюць адразу двух ці трох чалавек і для гэтага вам патрэбна асобная роля камеры.
 
 Крыніцы: слупок AutoPod узяты са [старонкі цэн](https://www.autopod.fm/pricing), [галоўнай старонкі](https://www.autopod.fm/) і [крамы](https://autopod.lemonsqueezy.com/) AutoPod у тым выглядзе, які яны мелі 21 снежня 2026 года; $348 — гэта дванаццаць месячных плацяжоў па $29. Multitrack Switcher — незалежны праект, не звязаны з AutoPod.
 
@@ -167,7 +167,7 @@ Multitrack Switcher працуе з Premiere Pro 27.0 (2027) і навейшым
 
 ### Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?
 
-Не. Multitrack Switcher працуе толькі з Adobe Premiere Pro.
+Для [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be/) ёсць дзве магчымасці. У бясплатнай версіі карыстайцеся вэб-праграмай, а ў Resolve Studio — плагінам. Multitrack Switcher не падтрымлівае Final Cut Pro і CapCut.
 
 ### Ці працуе Multitrack Switcher на Windows?
 
@@ -201,8 +201,8 @@ Multitrack Switcher напісаны для macOS і Windows, але пакул�
 
 Пры запуску Multitrack Switcher правярае на GitHub, ці ёсць новая версія, і прапануе яе ўсталяваць. Каб выдаліць яго, адкрыйце праграму Creative Cloud для камп'ютара, перайдзіце ў Plugins > Manage plugins і выдаліце яго там.
 
-Multitrack Switcher — праект з адкрытым зыходным кодам пад [ліцэнзіяй Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Зыходны код](https://github.com/it-beard/multitrack-switcher) · [Рэлізы](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
+Multitrack Switcher — праект з адкрытым зыходным кодам пад [ліцэнзіяй Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Зыходны код](https://github.com/it-beard/multitrack-switcher) · [Рэлізы](https://github.com/it-beard/multitrack-switcher/releases) · [Issues](https://github.com/it-beard/multitrack-switcher/issues) · [Для DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/be/) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/) · [Polski](https://it-beard.github.io/multitrack-switcher/pl/)
 
-Гэтая старонка апісвае версію 2.2.1 і апошні раз абнаўлялася 21 снежня 2026 года.
+Гэтая старонка апісвае версію 2.2.1 і апошні раз абнаўлялася 25 снежня 2026 года.
 
 Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.

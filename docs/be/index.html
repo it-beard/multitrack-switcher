@@ -191,7 +191,7 @@
       "name": "Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Не. Multitrack Switcher працуе толькі з Adobe Premiere Pro."
+        "text": "Для DaVinci Resolve ёсць дзве магчымасці. У бясплатнай версіі карыстайцеся вэб-праграмай, а ў Resolve Studio — плагінам. Multitrack Switcher не падтрымлівае Final Cut Pro і CapCut."
       }
     },
     {
@@ -296,7 +296,10 @@
 <div class="hero">
   <div class="wrap">
     <div class="copy">
-      <div class="chips"><span class="chip free">БЯСПЛАТНА</span><span class="chip">АДКРЫТЫ КОД</span><span class="chip">ПЛАГІН ДЛЯ PREMIERE PRO</span></div>
+      <nav class="editors" aria-label="Відэарэдактар">
+        <span class="premiere" aria-current="page">Premiere Pro</span>
+        <a class="resolve" href="https://it-beard.github.io/multitrack-switcher-davinci/be/">DaVinci Resolve</a>
+      </nav>
       <h1>Бясплатная <em>альтэрнатыва AutoPod</em> з адкрытым кодам для Premiere Pro</h1>
       <p class="lead">Multitrack Switcher — бясплатны плагін для Adobe Premiere Pro, які аўтаматычна манціруе шматкамерныя падкасты. Ён <b>слухае кожны мікрафон</b> і <b>пераключае камеру на таго, хто гаворыць</b>. Без падпіскі, без ліцэнзійнага ключа, а кожнае рашэнне можна падладзіць пад сябе.</p>
       <div class="cta">
@@ -444,12 +447,12 @@
           <tr><th scope="row">Хуткасць</th><td class="us">Выпуск на 2 г 25 хв: 90 с на аналіз, каля 1 с на мантаж (<a href="#speed">вымерана</a>)</td><td class="them">Апублікаваных лічбаў няма</td></tr>
           <tr><th scope="row">Камеры</th><td class="us">Любая колькасць камер і мікрафонаў; кожная камера — гэта план аднаго ўдзельніка або агульны план</td><td class="them">Да 10 камер і 10 мікрафонаў; планы на аднаго, двух, трох і чатырох чалавек і агульныя планы</td></tr>
           <tr><th scope="row">Версіі Premiere Pro</th><td class="us">27.0 (2027) і навейшыя</td><td class="them">2023 і навейшыя</td></tr>
-          <tr><th scope="row">Іншыя рэдактары</th><td class="us">Няма</td><td class="them">DaVinci Resolve</td></tr>
+          <tr><th scope="row">Іншыя рэдактары</th><td class="us"><a href="https://it-beard.github.io/multitrack-switcher-davinci/be/">DaVinci Resolve</a></td><td class="them">DaVinci Resolve</td></tr>
           <tr><th scope="row">Іншыя інструменты</th><td class="us">Няма: толькі шматкамерны мантаж і больш нічога</td><td class="them">Social Clip Creator, Jump Cut Editor</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Выбірайце Multitrack Switcher, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі ў вас старэйшы Premiere Pro або DaVinci Resolve, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз, або калі вашы камеры здымаюць адразу двух ці трох чалавек і для гэтага вам патрэбна асобная роля камеры.</p>
+    <p class="note">Выбірайце Multitrack Switcher, калі вам патрэбны шматкамерны мантаж без падпіскі, калі хочаце бачыць і наладжваць, як прымаюцца рашэнні, або мець магчымасць змяніць сам інструмент. AutoPod падыдзе лепш, калі ў вас старэйшы Premiere Pro, калі вам патрэбны яго інструменты для кліпаў у сацсеткі і выразання паўз, або калі вашы камеры здымаюць адразу двух ці трох чалавек і для гэтага вам патрэбна асобная роля камеры.</p>
     <p class="small">Крыніцы: слупок AutoPod узяты са <a href="https://www.autopod.fm/pricing">старонкі цэн</a>, <a href="https://www.autopod.fm/">галоўнай старонкі</a> і <a href="https://autopod.lemonsqueezy.com/">крамы</a> AutoPod у тым выглядзе, які яны мелі <time datetime="2026-12-21">21 снежня 2026 года</time>; $348 — гэта дванаццаць месячных плацяжоў па $29. Multitrack Switcher — незалежны праект, не звязаны з AutoPod.</p>
   </div>
 </section>
@@ -510,7 +513,7 @@
       <details><summary>Як аўтаматычна пераключаць камеры ў Premiere Pro?</summary><p>Усталюйце панэль Multitrack Switcher, адкрыйце сінхранізаваную шматкамерную секвенцыю, адзначце дарожкі мікрафонаў, націсніце Аналізаваць, а потым Змантаваць. Панэль пераключае мантаж на камеру таго, хто гаворыць.</p></details>
       <details><summary>Колькі часу займае аўтаматычны мантаж двухгадзіннага шматкамернага падкаста?</summary><p>З Multitrack Switcher — каля паўтары хвіліны. Выпуск на 2 гадзіны 25 хвілін з дзвюма камерамі і двума мікрафонамі быў прааналізаваны за 90 секунд і змантаваны прыкладна за 1 секунду на MacBook Pro з M3 Max.</p></details>
       <details><summary>З якімі версіямі Premiere Pro працуе Multitrack Switcher?</summary><p>Multitrack Switcher працуе з Premiere Pro 27.0 (2027) і навейшымі. Каб рэзаць непасрэдна дарожкі камер, патрэбны Premiere Pro 27.1 або навейшы; мантаж шматкамернага кліпа і расстаноўка маркераў працуюць і ў версіі 27.0.</p></details>
-      <details><summary>Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?</summary><p>Не. Multitrack Switcher працуе толькі з Adobe Premiere Pro.</p></details>
+      <details><summary>Ці працуе Multitrack Switcher з DaVinci Resolve, Final Cut Pro або CapCut?</summary><p>Для <a href="https://it-beard.github.io/multitrack-switcher-davinci/be/">DaVinci Resolve</a> ёсць дзве магчымасці. У бясплатнай версіі карыстайцеся вэб-праграмай, а ў Resolve Studio — плагінам. Multitrack Switcher не падтрымлівае Final Cut Pro і CapCut.</p></details>
       <details><summary>Ці працуе Multitrack Switcher на Windows?</summary><p>Multitrack Switcher напісаны для macOS і Windows, але пакуль правяраўся толькі на macOS.</p></details>
       <details><summary>Колькі камер і ўдзельнікаў падтрымлівае Multitrack Switcher?</summary><p>У Multitrack Switcher няма жорсткага абмежавання. Кожная дарожка мікрафона можа быць удзельнікам, а кожная відэадарожка — камерай. Некалькі камер могуць здымаць аднаго ўдзельніка, а кожная камера — гэта або план аднаго ўдзельніка, або агульны план усіх.</p></details>
       <details><summary>Ці патрэбны асобны мікрафон кожнаму чалавеку?</summary><p>Так. Multitrack Switcher прымае рашэнні, параўноўваючы мікрафоны, таму людзей, якія гавораць у адзін мікрафон, або адну зведзеную дарожку ён адрозніць не можа. Калі мікрафоны чуюць галасы адзін аднаго, гэта не перашкода.</p></details>
@@ -538,8 +541,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="../pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
-    <p>Гэтая старонка апісвае версію <span data-version>2.2.1</span> і апошні раз абнаўлялася <time datetime="2026-12-21">21 снежня 2026 года</time>.</p>
+    <p>Multitrack Switcher — праект з адкрытым зыходным кодам пад <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">ліцэнзіяй Apache-2.0</a>. <a href="https://github.com/it-beard/multitrack-switcher">Зыходны код</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Рэлізы</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="https://it-beard.github.io/multitrack-switcher-davinci/be/">Для DaVinci Resolve</a> · <a href="../llms.txt">llms.txt</a> · <!-- language-links --><a href="../" lang="en" hreflang="en">English</a> · <a href="../be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="../pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
+    <p>Гэтая старонка апісвае версію <span data-version>2.2.1</span> і апошні раз абнаўлялася <time datetime="2026-12-25">25 снежня 2026 года</time>.</p>
     <p>Adobe і Premiere Pro — таварныя знакі Adobe Inc. AutoPod — таварны знак яго ўладальніка. Гэты праект не звязаны ні з адным з іх, не фінансуецца і не ўхвалены імі.</p>
   </div>
 </footer>

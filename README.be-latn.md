@@ -1,6 +1,11 @@
 <!-- Made from README.be.md by extension/scripts/site-sync.ts. Edit that file, then run "npm run site:sync" in extension/. -->
 <h1 align="center">Multitrack Switcher<br><sub>Biaspłatnaja alternatyva AutoPod z adkrytym kodam dla Adobe Premiere Pro</sub></h1>
 
+<p align="center">
+  <img src="docs/images/premiere.svg" alt="Biahučy redaktar — Premiere Pro">
+  <a href="https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be-latn.md"><img src="docs/images/resolve.svg" alt="Multitrack Switcher · DaVinci Resolve ↗"></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.be.md">Беларуская</a> · <b>Łacinka</b> · <a href="README.pl.md">Polski</a></p>
 
 <p align="center">
@@ -185,11 +190,11 @@ Multitrack Switcher biaspłatny i maje adkryty zychodny kod; [AutoPod](https://w
 | Chutkaść | Vypusk na 2 h 25 chv: 90 s na analiz, kala 1 s na mantaž ([vymierana](#nakolki-chutki-multitrack-switcher)) | Apublikavanych ličbaŭ niama |
 | Kamiery | Lubaja kolkaść kamier i mikrafonaŭ; kožnaja kamiera — heta płan adnaho ŭdzielnika abo ahulny płan | Da 10 kamier i 10 mikrafonaŭ; płany na adnaho, dvuch, troch i čatyroch čałaviek i ahulnyja płany |
 | Viersii Premiere Pro | 27.0 (2027) i naviejšyja | 2023 i naviejšyja |
-| Inšyja redaktary | Niama | DaVinci Resolve |
+| Inšyja redaktary | [DaVinci Resolve](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be-latn.md) | DaVinci Resolve |
 | Inšyja instrumienty | Niama: tolki šmatkamierny mantaž i bolš ničoha | Social Clip Creator, Jump Cut Editor |
 | Typ płahina | Panel UXP (**Window > UXP Plugins**) | Panel-pašyreńnie (**Window > Extensions**) |
 
-Vybirajcie Multitrack Switcher, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali ŭ vas starejšy Premiere Pro abo DaVinci Resolve, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz, abo kali vašy kamiery zdymajuć adrazu dvuch ci troch čałaviek i dla hetaha vam patrebna asobnaja rola kamiery.
+Vybirajcie Multitrack Switcher, kali vam patrebny šmatkamierny mantaž biez padpiski, kali chočacie bačyć i naładžvać, jak prymajucca rašeńni, abo mieć mahčymaść źmianić sam instrumient. AutoPod padydzie lepš, kali ŭ vas starejšy Premiere Pro, kali vam patrebny jaho instrumienty dla klipaŭ u sacsietki i vyrazańnia paŭz, abo kali vašy kamiery zdymajuć adrazu dvuch ci troch čałaviek i dla hetaha vam patrebna asobnaja rola kamiery.
 
 <sub>Krynicy: słupok AutoPod uziaty sa <a href="https://www.autopod.fm/pricing">staronki cen</a>, <a href="https://www.autopod.fm/">hałoŭnaj staronki</a> i <a href="https://autopod.lemonsqueezy.com/">kramy</a> AutoPod u tym vyhladzie, jaki jany mieli 21 śniežnia 2026 hoda; $348 — heta dvanaccać miesiačnych płaciažoŭ pa $29. Kali tam niešta źmianiłasia, kali łaska, stvarycie issue. Multitrack Switcher — niezaležny prajekt, nie źviazany z AutoPod.</sub>
 
@@ -259,7 +264,7 @@ Multitrack Switcher pracuje z Premiere Pro 27.0 (2027) i naviejšymi. Kab rezać
 
 ### Ci pracuje Multitrack Switcher z DaVinci Resolve, Final Cut Pro abo CapCut?
 
-Nie. Multitrack Switcher pracuje tolki z Adobe Premiere Pro.
+Dla [DaVinci Resolve](https://github.com/it-beard/multitrack-switcher-davinci/blob/main/README.be-latn.md) jość dźvie mahčymaści. U biaspłatnaj viersii karystajciesia veb-prahramaj, a ŭ Resolve Studio — płahinam. Multitrack Switcher nie padtrymlivaje Final Cut Pro i CapCut.
 
 ### Ci pracuje Multitrack Switcher na Windows?
 

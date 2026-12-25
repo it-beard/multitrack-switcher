@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="36" viewBox="0 0 154 36">
+  <rect width="154" height="36" rx="9" fill="#20242d"/>
+  <path d="M130 22l9-9m-9 0h9v9" fill="none" stroke="#79d9ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="67" y="23" text-anchor="middle" fill="#eef0f4" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold">DaVinci Resolve</text>
+</svg>

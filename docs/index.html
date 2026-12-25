@@ -220,7 +220,7 @@
       "name": "Does Multitrack Switcher work with DaVinci Resolve, Final Cut Pro or CapCut?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Multitrack Switcher works only with Adobe Premiere Pro."
+        "text": "For DaVinci Resolve, use the web app with the free edition or the plugin with Resolve Studio. Multitrack Switcher does not support Final Cut Pro or CapCut."
       }
     },
     {
@@ -325,7 +325,10 @@
 <div class="hero">
   <div class="wrap">
     <div class="copy">
-      <div class="chips"><span class="chip free">FREE</span><span class="chip">OPEN SOURCE</span><span class="chip">PREMIERE PRO PLUGIN</span></div>
+      <nav class="editors" aria-label="Video editor">
+        <span class="premiere" aria-current="page">Premiere Pro</span>
+        <a class="resolve" href="https://it-beard.github.io/multitrack-switcher-davinci/">DaVinci Resolve</a>
+      </nav>
       <h1>A free, open-source <em>AutoPod alternative</em> for Premiere Pro</h1>
       <p class="lead">Multitrack Switcher is a free plugin for Adobe Premiere Pro that edits multicam podcasts automatically. It <b>listens to every microphone</b> and <b>cuts the cameras to whoever is talking</b>. No subscription, no licence key, and every decision is yours to tune.</p>
       <div class="cta">
@@ -473,12 +476,12 @@
           <tr><th scope="row">Speed</th><td class="us">2 h 25 min episode: 90 s to analyse, about 1 s to cut (<a href="#speed">measured</a>)</td><td class="them">No published figures</td></tr>
           <tr><th scope="row">Camera set-ups</th><td class="us">Any number of cameras and microphones; each camera is one speaker's shot or a wide shot</td><td class="them">Up to 10 cameras and 10 microphones; solo, two-, three- and four-shots and wide shots</td></tr>
           <tr><th scope="row">Premiere Pro versions</th><td class="us">27.0 (2027) and newer</td><td class="them">2023 and newer</td></tr>
-          <tr><th scope="row">Other editors</th><td class="us">None</td><td class="them">DaVinci Resolve</td></tr>
+          <tr><th scope="row">Other editors</th><td class="us"><a href="https://it-beard.github.io/multitrack-switcher-davinci/">DaVinci Resolve</a></td><td class="them">DaVinci Resolve</td></tr>
           <tr><th scope="row">Other tools</th><td class="us">None: it does the multicam edit and nothing else</td><td class="them">Social Clip Creator, Jump Cut Editor</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro or on DaVinci Resolve, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.</p>
+    <p class="note">Choose Multitrack Switcher if you want the multicam edit without a subscription, want to see and tune how the cut is decided, or want to be able to change the tool itself. AutoPod is the better fit if you are on an older Premiere Pro, if you need its social-clip and jump-cut tools, or if your cameras frame two or three people at once and you want a camera role for that.</p>
     <p class="small">Sources: the AutoPod column is taken from AutoPod's <a href="https://www.autopod.fm/pricing">pricing page</a>, <a href="https://www.autopod.fm/">home page</a> and <a href="https://autopod.lemonsqueezy.com/">store</a> as they were on <time datetime="2026-12-21">21 December 2026</time>; $348 is twelve monthly payments of $29. Multitrack Switcher is an independent project and is not affiliated with AutoPod.</p>
   </div>
 </section>
@@ -539,7 +542,7 @@
       <details><summary>How do I switch cameras automatically in Premiere Pro?</summary><p>Install the Multitrack Switcher panel, open your synced multi-camera sequence, tick the microphone tracks, press Analyze and then Cut it. The panel cuts to the camera of whoever is speaking.</p></details>
       <details><summary>How long does it take to edit a two-hour multicam podcast automatically?</summary><p>About a minute and a half with Multitrack Switcher. A 2 hour 25 minute episode with two cameras and two microphones took 90 seconds to analyse and about 1 second to cut on an M3 Max MacBook Pro.</p></details>
       <details><summary>Which versions of Premiere Pro does Multitrack Switcher work with?</summary><p>Multitrack Switcher works with Premiere Pro 27.0 (2027) and newer. Cutting camera tracks directly needs Premiere Pro 27.1 or newer; cutting a multi-camera clip and placing markers work in 27.0.</p></details>
-      <details><summary>Does Multitrack Switcher work with DaVinci Resolve, Final Cut Pro or CapCut?</summary><p>No. Multitrack Switcher works only with Adobe Premiere Pro.</p></details>
+      <details><summary>Does Multitrack Switcher work with DaVinci Resolve, Final Cut Pro or CapCut?</summary><p>For <a href="https://it-beard.github.io/multitrack-switcher-davinci/">DaVinci Resolve</a>, use the web app with the free edition or the plugin with Resolve Studio. Multitrack Switcher does not support Final Cut Pro or CapCut.</p></details>
       <details><summary>Does Multitrack Switcher work on Windows?</summary><p>Multitrack Switcher is written for macOS and Windows, but so far it has been tested on macOS only.</p></details>
       <details><summary>How many cameras and speakers can Multitrack Switcher handle?</summary><p>Multitrack Switcher has no fixed limit. Every microphone track can be a speaker and every video track can be a camera. Several cameras can show the same speaker, and each camera is either one speaker's shot or a wide shot of everyone.</p></details>
       <details><summary>Do I need one microphone per person?</summary><p>Yes. Multitrack Switcher decides by comparing the microphones, so people who share one microphone, or a single mixed track, cannot be told apart. Microphones that pick up each other's voices are fine.</p></details>
@@ -567,8 +570,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Multitrack Switcher is open source under the <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">Apache-2.0 license</a>. <a href="https://github.com/it-beard/multitrack-switcher">Source</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Releases</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="llms.txt">llms.txt</a> · <!-- language-links --><a href="be/" lang="be" hreflang="be">Беларуская</a> · <a href="be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
-    <p>This page describes version <span data-version>2.2.1</span> and was last updated on <time datetime="2026-12-21">21 December 2026</time>.</p>
+    <p>Multitrack Switcher is open source under the <a href="https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE">Apache-2.0 license</a>. <a href="https://github.com/it-beard/multitrack-switcher">Source</a> · <a href="https://github.com/it-beard/multitrack-switcher/releases">Releases</a> · <a href="https://github.com/it-beard/multitrack-switcher/issues">Issues</a> · <a href="https://it-beard.github.io/multitrack-switcher-davinci/">For DaVinci Resolve</a> · <a href="llms.txt">llms.txt</a> · <!-- language-links --><a href="be/" lang="be" hreflang="be">Беларуская</a> · <a href="be-latn/" lang="be-Latn" hreflang="be-Latn">Łacinka</a> · <a href="pl/" lang="pl" hreflang="pl">Polski</a><!-- /language-links --></p>
+    <p>This page describes version <span data-version>2.2.1</span> and was last updated on <time datetime="2026-12-25">25 December 2026</time>.</p>
     <p>Adobe and Premiere Pro are trademarks of Adobe Inc. AutoPod is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by either of them.</p>
   </div>
 </footer>

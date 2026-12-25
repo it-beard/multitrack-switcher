@@ -100,10 +100,10 @@ Multitrack Switcher jest darmowy i ma otwarty kod; AutoPod kosztuje $29 miesięc
 | Szybkość | Odcinek 2 godz. 25 min: 90 s na analizę, około 1 s na montaż (zmierzono) | Brak opublikowanych danych |
 | Układy kamer | Dowolna liczba kamer i mikrofonów; każda kamera to ujęcie jednego rozmówcy albo plan ogólny | Do 10 kamer i 10 mikrofonów; ujęcia jednej, dwóch, trzech i czterech osób oraz plany ogólne |
 | Wersje Premiere Pro | 27.0 (2027) i nowsze | 2023 i nowsze |
-| Inne programy montażowe | Brak | DaVinci Resolve |
+| Inne programy montażowe | [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/pl/) | DaVinci Resolve |
 | Inne narzędzia | Brak: robi montaż wielokamerowy i nic więcej | Social Clip Creator, Jump Cut Editor |
 
-Wybierz Multitrack Switcher, jeśli chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli pracujesz na starszym Premiere Pro albo w DaVinci Resolve, potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo twoje kamery kadrują dwie lub trzy osoby naraz i chcesz mieć dla nich osobną rolę kamery.
+Wybierz Multitrack Switcher, jeśli chcesz montażu wielokamerowego bez subskrypcji, chcesz widzieć i regulować to, jak zapadają decyzje o cięciach, albo chcesz móc zmienić samo narzędzie. AutoPod pasuje lepiej, jeśli pracujesz na starszym Premiere Pro, potrzebujesz jego narzędzi do klipów społecznościowych i jump cutów albo twoje kamery kadrują dwie lub trzy osoby naraz i chcesz mieć dla nich osobną rolę kamery.
 
 Źródła: kolumna AutoPod pochodzi ze [strony z cennikiem](https://www.autopod.fm/pricing), [strony głównej](https://www.autopod.fm/) i [sklepu](https://autopod.lemonsqueezy.com/) AutoPod w stanie z 21 grudnia 2026; $348 to dwanaście miesięcznych płatności po $29. Multitrack Switcher jest niezależnym projektem i nie jest powiązany z AutoPod.
 
@@ -167,7 +167,7 @@ Multitrack Switcher działa z Premiere Pro 27.0 (2027) i nowszymi. Bezpośrednie
 
 ### Czy Multitrack Switcher działa z DaVinci Resolve, Final Cut Pro lub CapCut?
 
-Nie. Multitrack Switcher działa tylko z Adobe Premiere Pro.
+W bezpłatnej wersji [DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/pl/) skorzystaj z aplikacji internetowej, a w Resolve Studio z wtyczki. Multitrack Switcher nie obsługuje Final Cut Pro ani CapCut.
 
 ### Czy Multitrack Switcher działa na Windows?
 
@@ -201,8 +201,8 @@ Nie. Multitrack Switcher robi montaż w nowej sekwencji, chyba że odznaczysz op
 
 Multitrack Switcher przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja, i proponuje jej instalację. Aby go usunąć, otwórz aplikację Creative Cloud na komputer, przejdź do Plugins > Manage plugins i odinstaluj go tam.
 
-Multitrack Switcher to projekt open source na [licencji Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Kod źródłowy](https://github.com/it-beard/multitrack-switcher) · [Wydania](https://github.com/it-beard/multitrack-switcher/releases) · [Zgłoszenia](https://github.com/it-beard/multitrack-switcher/issues) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/)
+Multitrack Switcher to projekt open source na [licencji Apache-2.0](https://github.com/it-beard/multitrack-switcher/blob/main/LICENSE). [Kod źródłowy](https://github.com/it-beard/multitrack-switcher) · [Wydania](https://github.com/it-beard/multitrack-switcher/releases) · [Zgłoszenia](https://github.com/it-beard/multitrack-switcher/issues) · [Dla DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/pl/) · [llms.txt](https://it-beard.github.io/multitrack-switcher/llms.txt) · [English](https://it-beard.github.io/multitrack-switcher/) · [Беларуская](https://it-beard.github.io/multitrack-switcher/be/) · [Łacinka](https://it-beard.github.io/multitrack-switcher/be-latn/)
 
-Ta strona opisuje wersję 2.2.1 i była ostatnio aktualizowana 21 grudnia 2026.
+Ta strona opisuje wersję 2.2.1 i była ostatnio aktualizowana 25 grudnia 2026.
 
 Adobe i Premiere Pro są znakami towarowymi Adobe Inc. AutoPod jest znakiem towarowym swojego właściciela. Ten projekt nie jest z nimi powiązany, nie jest przez nie sponsorowany ani zatwierdzony.

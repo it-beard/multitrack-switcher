@@ -18,7 +18,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-import { LANGUAGE_KEY, LOCALES, audit, autoLanguage, faqOf, markdown, parse, readSite, stepsOf, text, urlOf } from "../scripts/site-sync.ts";
+import { LANGUAGE_KEY, LOCALES, audit, auditSitemap, autoLanguage, faqOf, markdown, parse, readSite, stepsOf, text, urlOf } from "../scripts/site-sync.ts";
 
 const docs = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "docs");
 
@@ -101,6 +101,12 @@ for (const locale of LOCALES) {
     // The content is in the markup itself, not written by a script.
     const page = parse(files.html.replace(/<script[\s\S]*?<\/script>/g, ""));
     assert.match(text(page), EXPECTED[locale.lang].definition);
+  });
+
+  test(`${name}: switching editors keeps the page language`, () => {
+    const editors = /<nav class="editors"[\s\S]*?<\/nav>/.exec(files.html)?.[0] ?? "";
+    assert.ok(editors.includes('aria-current="page">Premiere Pro</span>'));
+    assert.ok(editors.includes(`href="https://it-beard.github.io/multitrack-switcher-davinci/${locale.dir}">DaVinci Resolve</a>`));
   });
 
   test(`${name}: the language switcher offers every language and marks this one`, () => {
@@ -237,6 +243,7 @@ test("every translation has the same sections, questions, tables and figures as 
 
 test("the sitemap lists every language of the page, each with all its translations", () => {
   const sitemap = readFileSync(join(docs, "sitemap.xml"), "utf8");
+  assert.equal(sitemap, auditSitemap().wanted, "run npm run site:sync to update the sitemap");
   const entries = [...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
   assert.equal(entries.length, LOCALES.length);
   for (const locale of LOCALES) {

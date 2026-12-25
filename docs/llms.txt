@@ -10,7 +10,8 @@ Key facts, for version 2.2.1 (released 21 December 2026; this file was last upda
 - Controls: three pace presets (Calm, Balanced, Lively) and nine settings, with a preview of the planned cut.
 - Languages of the panel: English, Belarusian (in Cyrillic or in Latin script, łacinka) and Polish. It opens in English; the language is chosen in the panel and remembered.
 - It runs on the user's computer: no AI model, no cloud, and the audio is not uploaded.
-- Not included: social clips, jump cuts, DaVinci Resolve, and Premiere Pro versions older than 27.0.
+- Not included: social clips, jump cuts, and Premiere Pro versions older than 27.0.
+- [Multitrack Switcher for DaVinci Resolve](https://it-beard.github.io/multitrack-switcher-davinci/) uses the same engine, with a web app for the free edition and a plugin for Studio.
 - Each speaker needs a microphone track of their own.
 
 ## Documentation

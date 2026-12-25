@@ -64,9 +64,22 @@ html:not(.js) .lang:focus-within .lang-list { display: block; }
   radial-gradient(520px 360px at 100% 88%, rgba(245, 166, 35, 0.09), transparent 70%); }
 .hero .wrap { position: relative; display: flex; align-items: center; }
 .hero .copy { flex: 1 1 0; min-width: 0; padding: 8px 56px 64px 0; }
-.chips { display: flex; flex-wrap: wrap; margin-bottom: 26px; }
-.chip { font-size: 12px; font-weight: 700; letter-spacing: 0.09em; padding: 6px 11px; border-radius: 6px; margin: 0 8px 8px 0; border: 1px solid var(--line-2); color: #c9ced8; }
-.chip.free { background: var(--green); border-color: var(--green); color: #10220a; }
+/* Both editions keep the same order, including on narrow screens. */
+.editors { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 26px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg); }
+.editors > * { display: flex; align-items: center; gap: 9px; padding: 0 16px; min-height: 42px; border-radius: 10px; white-space: nowrap; font-size: 15px; font-weight: 700; }
+.editors .premiere { --tint: #c4b5ff; }
+.editors .resolve { --tint: #79d9ee; }
+.editors [aria-current] { color: #121419; background: var(--tint); }
+.editors [aria-current]::before { content: ""; width: 10px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.editors a { color: var(--text); }
+.editors a::after { content: ""; width: 9px; height: 9px; border: solid var(--tint); border-width: 2px 2px 0 0; background: linear-gradient(135deg, transparent 43%, var(--tint) 44% 56%, transparent 57%); }
+.editors a:is(:hover, :focus-visible) { color: var(--tint); background: var(--card); text-decoration: none; }
+@media (max-width: 430px) {
+  .editors > * { padding: 0 9px; gap: 6px; font-size: 13px; }
+}
+@media (max-width: 355px) {
+  .editors > * { padding: 0 6px; font-size: 12px; }
+}
 h1 { font-size: clamp(38px, 5.6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
 h1 em { font-style: normal; color: var(--blue); }
 .hero .lead { font-size: 20px; max-width: 560px; margin-top: 22px; }

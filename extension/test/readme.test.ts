@@ -38,6 +38,12 @@ for (const { file, versionRow } of READMES) {
   const readme = readFileSync(join(root, file), "utf8");
   const headings = headingsOf(readme);
 
+  test(`${file}: the other editor opens the corresponding README`, () => {
+    const repo = "https://github.com/it-beard/multitrack-switcher-davinci";
+    const target = file === "README.md" ? repo : `${repo}/blob/main/${file}`;
+    assert.ok(readme.includes(`href="${target}"><img src="docs/images/resolve.svg"`));
+  });
+
   test(`${file} names the current version`, () => {
     assert.ok(readme.includes(`| ${versionRow} | ${version},`), `the "${versionRow}" row says version ${version}`);
   });
